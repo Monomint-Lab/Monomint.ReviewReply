@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MonoMint">
+  <rect width="64" height="64" rx="14" fill="#060809"/>
+  <path d="M14 47V17h7.6l10.4 15.8L42.4 17H50v30h-7.3V29.4L32 45.6 21.3 29.4V47H14Z" fill="#38f2c7"/>
+  <circle cx="49" cy="47" r="3.4" fill="#38f2c7"/>
+</svg>
