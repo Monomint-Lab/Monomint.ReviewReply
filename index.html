@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#060809">
 
 <title>계약서 독소조항 체크기 ClauseGuard — 전월세·외주·알바 특약 위험도 검사 | MonoMint</title>
-<meta name="description" content="전·월세 특약, 프리랜서 외주 계약, 알바 근로계약서 문구를 붙여넣으면 브라우저 안에서 독소조항을 찾아 위험도(높음·주의·안전)와 수정 요청 문구를 정리합니다. 회원가입·로그인 없이 무료, 입력한 문구는 서버로 전송되지 않습니다.">
+<meta name="description" content="전·월세 특약, 프리랜서 외주 계약, 알바 근로계약서 문구를 붙여넣으면 브라우저 안에서 독소조항을 찾아 100점 만점 안전 점수·리스크 분포·법적 근거·안전 문구 교체까지 정리하고 PDF 리포트로 저장합니다. 회원가입 없이 무료, 입력한 문구는 서버로 전송되지 않습니다.">
 <meta name="author" content="MonoMint by Carpe.diem">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://monomint-lab.github.io/Monomint.ReviewReply/">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="MonoMint">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="계약서 독소조항 체크기 ClauseGuard — 서명 전 3분 점검">
-<meta property="og:description" content="전월세 특약·외주 용역·알바 근로계약서의 위험 문구를 브라우저에서 바로 검사하고, 상대방에게 보낼 수정 요청 문구까지 복사하세요.">
+<meta property="og:description" content="전월세 특약·외주 용역·알바 근로계약서의 위험 문구를 브라우저에서 검사하고, 안전 점수·법적 근거·안전 문구 교체·PDF 리포트까지 한 번에.">
 <meta property="og:url" content="https://monomint-lab.github.io/Monomint.ReviewReply/">
 <meta property="og:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
 <meta name="twitter:card" content="summary">
@@ -45,6 +45,7 @@
       "name": "ClauseGuard — 계약서 독소조항 체크기",
       "url": "https://monomint-lab.github.io/Monomint.ReviewReply/",
       "applicationCategory": "BusinessApplication",
+      "softwareVersion": "2.0",
       "operatingSystem": "Web",
       "browserRequirements": "모던 브라우저(자바스크립트 필요)",
       "inLanguage": "ko",
@@ -174,7 +175,7 @@
   .privacy svg{width:16px;height:16px;flex:0 0 auto}
 
   /* ---------- checker ---------- */
-  .checker{position:relative;z-index:1;margin:28px 0 0}
+  .checker{position:relative;z-index:1;margin:28px auto 0}
   .tabs{display:flex;gap:6px;padding:5px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2)}
   .tab{
     flex:1 1 0;min-width:0;min-height:var(--tap);display:flex;align-items:center;justify-content:center;gap:6px;
@@ -354,6 +355,73 @@
   }
   .toast.on{opacity:1;transform:translate(-50%,0)}
 
+  /* ---------- v2.0 dashboard ---------- */
+  :root{--r-balance:#ffc857; --r-money:#ff9f6e; --r-rights:#ff7b7b}
+  .dash{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0 0 12px}
+  .dash__score{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:var(--r);background:var(--bg-2);padding:14px;min-width:0}
+  @media (min-width:700px){ .dash{grid-template-columns:minmax(280px,340px) minmax(0,1fr)} }
+  .gauge{width:108px;height:108px;flex:0 0 auto;display:block}
+  .gauge__num{fill:var(--ink);font-size:31px;font-weight:800;font-family:inherit;letter-spacing:-.02em}
+  .gauge__unit{fill:var(--dim);font-size:11px;font-weight:700;font-family:inherit}
+  .gauge__val{transition:stroke-dashoffset .55s ease}
+  .grade{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;letter-spacing:.02em;white-space:nowrap}
+  .grade--high{background:var(--high-bg);color:var(--high);box-shadow:inset 0 0 0 1px rgba(255,123,123,.4)}
+  .grade--warn{background:var(--warn-bg);color:var(--warn);box-shadow:inset 0 0 0 1px rgba(255,200,87,.4)}
+  .grade--safe{background:rgba(56,242,199,.1);color:var(--mint);box-shadow:inset 0 0 0 1px rgba(56,242,199,.4)}
+  .dash__title{margin:7px 0 0;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+  .dash__title b{font-size:19px;color:var(--ink);margin:0 2px}
+  .dash__desc{margin:4px 0 0;font-size:11.8px;color:var(--dim);line-height:1.6}
+  .score-note{margin:8px 0 0}
+  .score-note summary{cursor:pointer;font-size:11.5px;color:var(--dim);min-height:var(--tap);display:flex;align-items:center;gap:5px}
+  .score-note summary::marker{color:var(--mint)}
+  .score-note p{margin:6px 0 0;font-size:11.5px;color:var(--dim);line-height:1.65}
+  .dash__dist{border:1px solid var(--line);border-radius:var(--r);background:var(--bg-2);padding:14px;min-width:0}
+  .dash__h{margin:0 0 11px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .dist-row{display:grid;grid-template-columns:82px minmax(0,1fr) 36px;gap:9px;align-items:center;margin:0 0 9px;font-size:12.5px}
+  .dist-row:last-child{margin:0}
+  .dist-row b{font-weight:700;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dist-row .bar{height:8px;border-radius:4px;min-width:0}
+  .dist-row em{font-style:normal;color:var(--dim);text-align:right;font-variant-numeric:tabular-nums;font-size:11.5px;font-weight:700}
+  .risk-tag{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:6px;white-space:nowrap;letter-spacing:.02em}
+  .risk--balance{background:rgba(255,200,87,.13);color:var(--r-balance)}
+  .risk--money{background:rgba(255,159,110,.14);color:var(--r-money)}
+  .risk--rights{background:rgba(255,123,123,.13);color:var(--r-rights)}
+  .tone-bar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2)}
+  .tone-bar > p{font-size:11.5px;font-weight:800;color:var(--dim);letter-spacing:.04em}
+  .tone-seg{display:flex;gap:6px;flex-wrap:wrap}
+  .tone-btn{min-height:var(--tap);padding:0 13px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);color:var(--soft);font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+  .tone-btn:hover{border-color:rgba(56,242,199,.4);color:var(--ink)}
+  .tone-btn.is-on{background:rgba(56,242,199,.14);border-color:rgba(56,242,199,.46);color:var(--mint)}
+  .tone-hint{margin:0;font-size:11px;color:var(--dim)}
+  .lawbox{margin:10px 0 0;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02);padding:0}
+  .lawbox summary{cursor:pointer;padding:0 12px;min-height:var(--tap);display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--soft);list-style:none}
+  .lawbox summary::-webkit-details-marker{display:none}
+  .lawbox summary::before{content:"§";color:var(--mint);font-weight:800}
+  .lawbox summary span{font-weight:600;color:var(--dim);font-size:11px}
+  .lawbox[open] summary{border-bottom:1px solid var(--line)}
+  .lawbox__body{padding:11px 12px 12px;font-size:12.5px;color:var(--soft);line-height:1.72}
+  .lawbox__body p{margin:0}
+  .lawbox__body a{color:var(--mint);text-decoration:none;border-bottom:1px solid rgba(56,242,199,.4);font-size:11.5px;display:inline-flex;align-items:center;min-height:var(--tap)}
+  .report-actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0;padding:12px;border:1px dashed rgba(56,242,199,.3);border-radius:12px;background:rgba(56,242,199,.045)}
+  .report-actions .btn{flex:1 1 165px;font-size:13px}
+  .hist{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--r);background:var(--bg-2);padding:12px 14px}
+  .hist__head{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+  .hist__head h3{font-size:13.5px;font-weight:800}
+  .hist__head p{font-size:11.5px;color:var(--dim);margin:0}
+  .hist__list{list-style:none;margin:8px 0 0;padding:0}
+  .hist__list li{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:9px 0;border-top:1px solid var(--line)}
+  .hist__list li:first-child{border-top:0}
+  .hist__empty{color:var(--dim);font-size:12.5px;justify-content:flex-start!important}
+  .hist__meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--soft);min-width:0}
+  .hist__meta b{color:var(--ink);font-weight:700}
+  .hist__score{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .hs--high{background:var(--high-bg);color:var(--high)}
+  .hs--warn{background:var(--warn-bg);color:var(--warn)}
+  .hs--safe{background:rgba(56,242,199,.1);color:var(--mint)}
+  .file-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 0}
+  .file-row label.btn{cursor:pointer}
+  .file-note{font-size:11.5px;color:var(--dim)}
+
   @media (max-width:560px){
     :root{--pad:15px}
     .hero{padding-top:34px}
@@ -365,6 +433,16 @@
     .brand-txt i{display:none}
     .issue__law{margin:0}
     .verdict{gap:11px}
+    .dash__score{padding:12px;gap:11px}
+    .gauge{width:92px;height:92px}
+    .dash__dist{padding:12px}
+    .dist-row{grid-template-columns:74px minmax(0,1fr) 32px;gap:7px;font-size:12px}
+    .report-actions .btn{flex:1 1 100%}
+    .tone-bar > p{width:100%}
+  }
+  @media (max-width:360px){
+    .gauge{width:82px;height:82px}
+    .dist-row{grid-template-columns:66px minmax(0,1fr) 30px}
   }
   @media (max-width:360px){
     body{font-size:15px}
@@ -375,6 +453,42 @@
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *{transition:none!important;animation:none!important}
+  }
+
+  /* ---------- print / PDF report (white sheet) ---------- */
+  #print-doc{display:none}
+  @media print{
+    @page{size:A4;margin:13mm 12mm}
+    html,body{background:#fff!important;color:#111!important;overflow:visible!important}
+    .glow,.top,footer,.toast,main > section{display:none!important}
+    #print-doc{display:block!important;font-size:10pt;line-height:1.55;color:#111;font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+    #print-doc *{color:#111}
+    .p-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:2px solid #111;padding-bottom:8px}
+    .p-brand{margin:0;font-size:8pt;letter-spacing:.18em;text-transform:uppercase;color:#0a7a63!important;font-weight:700}
+    .p-title{margin:4px 0 0;font-size:19pt;font-weight:800;letter-spacing:-.02em}
+    .p-meta{margin:0;text-align:right;font-size:8.5pt;color:#555!important}
+    .p-meta p{margin:0}
+    .p-score{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;margin:12px 0 0;padding:10px 12px;border:1px solid #cfd6d4;border-radius:6px;background:#f6f9f8}
+    .p-score__num{font-size:26pt;font-weight:800;line-height:1;letter-spacing:-.03em}
+    .p-score__unit{font-size:9pt;color:#555!important;font-weight:700}
+    .p-score__grade{font-size:9pt;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid #111}
+    .p-score__line{margin:0 0 0 auto;font-size:9pt;color:#333!important}
+    .p-h2{margin:14px 0 6px;font-size:11pt;font-weight:800;border-left:3px solid #0a7a63;padding-left:7px}
+    .p-table{width:100%;border-collapse:collapse;font-size:9pt;margin:0 0 4px}
+    .p-table th,.p-table td{border:1px solid #d5dcda;padding:4px 7px;text-align:left}
+    .p-table th{width:38%;font-weight:700;background:#f4f7f6}
+    .p-issue{border:1px solid #d5dcda;border-radius:5px;padding:8px 10px;margin:0 0 7px;break-inside:avoid;page-break-inside:avoid}
+    .p-issue__top{display:flex;justify-content:space-between;gap:10px;margin:0 0 5px;font-size:9.5pt}
+    .p-issue__top b{font-weight:800}
+    .p-issue__top span{font-weight:800;font-size:8pt;border:1px solid #111;border-radius:3px;padding:0 5px;height:16px;line-height:15px;white-space:nowrap}
+    .p-quote{margin:0 0 5px;padding:5px 8px;background:#f6f9f8;border-left:2px solid #999;font-size:8.8pt}
+    .p-issue p{margin:0 0 4px}
+    .p-law{font-size:8pt;color:#555!important}
+    .p-list{margin:0 0 6px;padding-left:16px;font-size:9pt}
+    .p-list li{margin:0 0 3px}
+    .p-foot{margin-top:12px;border-top:1px solid #bbb;padding-top:7px;font-size:7.8pt;color:#555!important;line-height:1.5}
+    .p-note{margin:10px 0 0;padding:7px 9px;border:1px solid #e0cfa0;background:#fdf8ea;font-size:8.3pt}
+    #print-doc:empty::before{content:"ClauseGuard — 계약서를 검사한 뒤 인쇄하면 검토 리포트가 출력됩니다.";font-size:10pt}
   }
 </style>
 </head>
@@ -403,7 +517,8 @@
     <h1>계약서, 서명 전에<br><em>독소조항</em>부터.</h1>
     <p class="lede">
       전·월세 특약, 프리랜서 외주 계약, 알바 근로계약서 문구를 그대로 붙여넣으세요.
-      위험한 문구를 찾아 <b>위험도</b>와 <b>왜 문제인지</b>, 상대방에게 보낼 <b>수정 요청 문구</b>까지 한 번에 정리합니다.
+      <b>100점 만점 안전 점수</b>와 위험 문구 하이라이트, 조항별 <b>법적 근거</b>,
+      원문을 바로 고치는 <b>안전 문구 교체</b>, 인쇄·<b>PDF 리포트</b>까지 한 번에 정리합니다.
     </p>
     <p class="privacy">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>
@@ -438,6 +553,12 @@
         <span>검사는 기기에서 실행 · 최대 20,000자</span>
       </div>
 
+      <div class="file-row">
+        <label class="btn btn--ghost btn--sm" for="file-input">계약서 파일 불러오기 (.txt·.md)</label>
+        <input type="file" id="file-input" accept=".txt,.md,text/plain,text/markdown" hidden>
+        <span class="file-note">파일은 브라우저에서만 읽습니다 · 서버 업로드 없음</span>
+      </div>
+
       <div class="actions">
         <button class="btn btn--solid" type="button" id="run">독소조항 검사하기</button>
         <button class="btn btn--ghost" type="button" id="clear">비우기</button>
@@ -446,6 +567,15 @@
     </div>
 
     <div class="result" id="result" aria-live="polite"></div>
+
+    <section class="hist" id="hist" aria-labelledby="hist-title">
+      <div class="hist__head">
+        <h3 id="hist-title">내 검토 이력</h3>
+        <p>최근 5건 · 이 브라우저에만 저장됩니다</p>
+        <button class="btn btn--ghost btn--sm" type="button" id="hist-clear">이력 지우기</button>
+      </div>
+      <ul class="hist__list" id="hist-list"></ul>
+    </section>
   </section>
 
   <section class="shell sec" id="checklist" aria-labelledby="cl-title">
@@ -614,12 +744,31 @@
         이 도구는 ③④⑤를 돕고, ①②는 직접 확인해야 합니다.
       </div>
 
+      <h3 id="g-v2">v2.0 — 점수·자동 수정·리포트</h3>
+      <p>
+        검사 결과는 이제 <b>계약서 안전 점수(100점 만점)</b>로 요약됩니다. 위험 조항 1건당 18점, 주의 조항 1건당 9점,
+        빠진 보호 조항 1건당 4점을 100점에서 빼고 남은 점수이며, 점수와 함께 <b>고위험·주의·안전</b> 등급과
+        <b>카테고리별 리스크 분포</b>(법적 불균형·금전 손실·권리 침해)를 함께 보여 줍니다. 점수는 위험을 한눈에 비교하기 위한 참고 지표이고,
+        점수가 높아도 금액·날짜·상대방 신분은 직접 확인해야 합니다.
+      </p>
+      <p>
+        발견된 조항 카드의 <b>✨ 이 조항 안전 문구로 교체</b>를 누르면, 붙여넣은 원문에서 해당 문구가 표준 문구로 바로 바뀝니다.
+        ○○로 표시된 금액·기한만 직접 채우면 되고, 마지막에 <b>📄 수정 완료된 계약서 전체 복사</b>로 완성본을 가져갈 수 있습니다.
+        수정본은 <b>🖨 인쇄 / PDF 저장</b>으로 흰 배경 보고서 형태로 남길 수 있어 상대방이나 가족에게 그대로 보여 주기 좋습니다.
+      </p>
+      <p>
+        상대방에게 보낼 메시지는 <b>부드러운 요청</b>과 <b>단호한 수정 요구</b> 중에서 고를 수 있습니다. 처음에는 부드러운 요청으로,
+        상대가 응하지 않으면 단호한 문구로 단계를 올리는 식으로 쓰세요. 검토한 계약서는 최근 5건까지 이 브라우저에 남아
+        언제든 다시 불러올 수 있고, 파일(.txt·.md)로 가지고 있는 계약서도 서버 업로드 없이 바로 열 수 있습니다.
+      </p>
+
       <h3 id="g-how">이 도구를 쓰는 방법</h3>
       <ol>
         <li>계약서 종류 탭을 고릅니다. 전·월세, 프리랜서·외주, 근로·알바 중 하나입니다.</li>
-        <li>계약서나 특약 문구를 붙여넣거나, 예시 문구를 눌러 동작을 확인합니다.</li>
-        <li>검사하기를 누르면 위험 문구가 표시되고 위험도(높음·주의·안전)가 나옵니다.</li>
-        <li>각 항목의 “수정 요청 문구 복사”를 눌러 카톡·문자로 그대로 보냅니다. 문장은 정중한 요청 형태로 준비되어 있습니다.</li>
+        <li>계약서나 특약 문구를 붙여넣거나, 파일을 불러오거나, 예시 문구를 눌러 동작을 확인합니다.</li>
+        <li>검사하기를 누르면 안전 점수와 등급, 위험 문구 하이라이트, 리스크 분포가 한 화면에 나옵니다.</li>
+        <li>카드의 <b>✨ 안전 문구로 교체</b>를 눌러 원문을 고치고, 남은 위험 조항이 0건이 될 때까지 반복합니다.</li>
+        <li>협상 메시지 톤을 고르고 <b>문구 복사</b>로 카톡·문자에 붙여넣습니다. 필요하면 <b>인쇄 / PDF 저장</b>으로 보고서를 남깁니다.</li>
         <li>“빠진 보호 조항”은 계약서에 없어서 생기는 위험입니다. 추가 문구를 복사해 특약란에 넣으세요.</li>
       </ol>
 
@@ -677,7 +826,7 @@
     <div class="shell foot">
       <div>
         <p><b>MonoMint</b> — 설치 없이 바로 쓰는 무료 웹 도구함 · by Carpe.diem</p>
-        <p style="margin-top:6px">ClauseGuard v1.0 · 입력한 계약 문구는 서버로 전송되지 않습니다.</p>
+        <p style="margin-top:6px">ClauseGuard v2.0 · 안전 점수·자동 수정·PDF 리포트 · 입력한 계약 문구는 서버로 전송되지 않습니다.</p>
       </div>
       <div class="foot-links">
         <a href="https://monomint-lab.github.io/">MonoMint 허브</a>
@@ -688,6 +837,8 @@
     </div>
   </footer>
 </main>
+
+<div id="print-doc"></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -707,7 +858,7 @@
       ],
       rules: [
         {
-          id: "deposit-waiver", level: "high", law: "주택임대차보호법 제3조의2·제10조",
+          id: "deposit-waiver", risk: "money", basis: "주택임대차보호법 제3조의2는 임차인이 경매·공매에서 보증금을 우선 변제받을 권리를 정하고, 제10조는 이 법에 반하는 특약 중 임차인에게 불리한 부분의 효력을 부정합니다.", demand: "보증금 반환 책임을 면제하는 특약은 삭제해 주세요. '계약 종료일로부터 14일 이내 보증금 전액 반환'으로 수정하지 않으면 서명할 수 없습니다.", level: "high", law: "주택임대차보호법 제3조의2·제10조",
           title: "보증금 반환 책임을 면제하는 특약",
           re: [/보증금\s*반환[^\n]{0,30}(?:책임|의무)[^\n]{0,12}(?:없|지지\s*않|면제)/, /보증금[^\n]{0,12}(?:반환하지\s*않|돌려주지\s*않)/],
           why: "보증금 반환 의무는 임차인 보호의 핵심이라, 이를 없애는 특약은 효력을 인정받기 어렵습니다. 다만 무효를 다투는 데 시간과 비용이 들고, 임대인에게 반환할 돈이 없으면 승소해도 회수하지 못합니다.",
@@ -715,7 +866,7 @@
           ask: "안녕하세요. 특약 중 '보증금 반환에 대한 책임을 지지 않는다'는 문구는 임차인 보호 규정과 맞지 않아 삭제하고 싶습니다. '계약 종료일로부터 14일 이내 보증금 전액 반환'으로 바꿔 주실 수 있을까요? 확인 부탁드립니다."
         },
         {
-          id: "renewal-waiver", level: "high", law: "주택임대차보호법 제6조의3",
+          id: "renewal-waiver", risk: "rights", basis: "주택임대차보호법 제6조의3은 임차인의 계약갱신요구권과 임대인의 거절 사유를 제1항 각 호로 한정하고, 제10조에 따라 이를 미리 포기하는 특약은 효력이 부정됩니다.", demand: "계약갱신요구권은 법에서 정한 권리라 특약으로 뺄 수 없습니다. 해당 문구를 삭제하고 '주택임대차보호법 제6조의3에 따른 갱신요구권을 행사할 수 있다'로 수정해 주세요.", level: "high", law: "주택임대차보호법 제6조의3",
           title: "계약갱신요구권 포기 특약",
           re: [/계약\s*갱신\s*(?:요구)?권[^\n]{0,15}(?:포기|행사하지\s*않|없)/, /갱신[^\n]{0,10}거절[^\n]{0,10}이의\s*없/],
           why: "계약갱신요구권은 임차인이 미리 포기할 수 없는 권리로 해석됩니다. 포기 특약이 있어도 권리가 사라지는 것은 아니지만, 임대인이 이를 근거로 갱신을 거절하면 다툼이 길어지고 이사 비용은 임차인이 떠안게 됩니다.",
@@ -723,7 +874,7 @@
           ask: "특약에 계약갱신요구권 포기 문구가 있는데, 법에서 정한 권리라 삭제하는 게 맞다고 이해했습니다. '주택임대차보호법 제6조의3에 따른 갱신요구권을 행사할 수 있다'로 수정 가능할까요?"
         },
         {
-          id: "senior-waiver", level: "high", law: "주택임대차보호법 제3조의2",
+          id: "senior-waiver", risk: "rights", basis: "주택임대차보호법 제3조의2 제2항은 확정일자를 갖춘 임차인의 우선변제권을, 제3조 제1항은 인도와 주민등록을 갖춘 임차인의 대항력을 정합니다.", demand: "'선순위 권리에 이의하지 않는다'는 문구는 삭제해 주세요. 계약 전 채권최고액을 서면으로 고지하고, 보증금과 선순위 채권최고액의 합이 시세 70%를 넘으면 계약을 해제할 수 있다는 조항으로 수정 부탁드립니다.", level: "high", law: "주택임대차보호법 제3조의2",
           title: "선순위 권리·근저당에 이의하지 않는다는 특약",
           re: [/(?:선순위|근저당|권리관계)[^\n]{0,25}(?:이의|이견)[^\n]{0,10}(?:없|제기하지)/, /(?:근저당|가압류|선순위)[^\n]{0,20}(?:설정|변경)[^\n]{0,12}동의/],
           why: "보증금을 지키는 힘은 대항력과 확정일자 순위에서 나옵니다. 선순위 근저당 채권최고액이 보증금과 집값을 합친 금액에 가까우면 경매 때 보증금을 다 받지 못할 수 있습니다. '이의하지 않는다'는 특약은 그 위험을 미리 감수하겠다는 뜻이 됩니다.",
@@ -731,7 +882,7 @@
           ask: "계약 전에 선순위 근저당 채권최고액을 확인하고 싶습니다. 특약의 '이의를 제기하지 않는다' 문구는 삭제하고, '선순위 권리관계를 서면 고지하고 70% 초과 시 계약을 해제할 수 있다'로 넣어 주실 수 있을까요?"
         },
         {
-          id: "movein-block", level: "high", law: "주택임대차보호법 제3조·제3조의2",
+          id: "movein-block", risk: "rights", basis: "주택임대차보호법 제3조 제1항은 인도와 주민등록을 갖춘 임차인에게 대항력을, 제3조의2 제2항은 확정일자를 갖춘 임차인에게 우선변제권을 부여합니다.", demand: "전입신고와 확정일자를 제한하는 문구는 삭제해야 합니다. '입주와 동시에 전입신고하고 확정일자를 받으며 임대인이 협조한다'로 수정해 주세요. 이 문구가 남으면 계약을 진행하지 않겠습니다.", level: "high", law: "주택임대차보호법 제3조·제3조의2",
           title: "전입신고·확정일자를 막는 특약",
           re: [/(?:전입신고|주민등록)[^\n]{0,35}(?:하지\s*않|불가|금지|제한)/, /확정일자[^\n]{0,30}(?:불가|받지\s*않|포기|제한)/],
           why: "대항력은 인도와 주민등록(전입신고)으로 생기고, 우선변제권은 확정일자를 받아야 완성됩니다. 두 가지를 막는 특약은 임차인의 법정 권리를 사실상 없애는 것으로, 실제로는 임대인이 세금·등기 문제를 피하려는 경우가 많습니다.",
@@ -739,7 +890,7 @@
           ask: "전입신고와 확정일자는 임차인 권리 보호를 위해 꼭 필요합니다. 관련 제한 문구를 삭제하고 '임차인은 입주와 동시에 전입신고·확정일자를 받으며 임대인은 협조한다'로 바꿔 주세요."
         },
         {
-          id: "repair-shift", level: "high", law: "민법 제623조·제626조",
+          id: "repair-shift", risk: "money", basis: "민법 제623조는 임대인이 계약 존속 중 사용·수익에 필요한 상태를 유지할 의무를, 제626조는 임차인이 지출한 필요비의 상환을 청구할 권리를 정합니다.", demand: "수리비 전부를 임차인 부담으로 하는 조항은 수정해 주세요. '건물 구조·설비 수선은 임대인 부담, 임차인의 고의·과실 파손만 부담'으로 바꾸고, 7일 내 미조치 시 직접 수리 후 비용을 청구할 수 있다는 문구를 넣어 주세요.", level: "high", law: "민법 제623조·제626조",
           title: "모든 수리·보수를 임차인 부담으로 돌리는 특약",
           re: [/(?:모든|일체의?|전부)\s*(?:수리|보수|수선)[^\n]{0,22}임차인[^\n]{0,10}(?:부담|책임)/, /(?:수리|보수|수선)[^\n]{0,22}(?:비용|비)[^\n]{0,12}임차인[^\n]{0,10}(?:부담|책임)/, /임차인[^\n]{0,12}(?:수리|보수|수선)\s*비[^\n]{0,10}(?:부담|책임)/],
           why: "민법 제623조는 임대인에게 사용·수익에 필요한 상태를 유지할 의무를 지우고, 제626조는 임차인이 지출한 필요비의 상환을 청구할 수 있게 합니다. 노후 배관·보일러·결로 같은 건물 자체의 문제까지 임차인 부담으로 돌리는 특약은 무효로 판단될 여지가 크지만, 그전에 수리비를 먼저 내게 됩니다.",
@@ -747,7 +898,7 @@
           ask: "수리비를 전부 임차인 부담으로 하는 문구는 조정이 필요해 보입니다. '건물 구조·설비 수선은 임대인 부담, 임차인의 고의·과실 파손만 임차인 부담'으로 바꾸고, 7일 내 미조치 시 직접 수리 후 청구할 수 있다는 문구를 넣어 주실 수 있을까요?"
         },
         {
-          id: "deposit-forfeit", level: "warn", law: "민법 제565조·제398조",
+          id: "deposit-forfeit", risk: "money", basis: "민법 제565조는 계약금을 해약금으로 볼 수 있게 하고, 제398조 제2항은 위약금이 부당히 과다하면 법원이 감액할 수 있게 합니다.", demand: "해약 시 계약금을 반환하지 않는 조항은 위약금이 과도합니다. '임차인 사정으로 해지 시 계약금은 해약금, 보증금은 원상복구 확인 후 반환 / 임대인 사정으로 해지 시 계약금 2배 배상'으로 수정해 주세요.", level: "warn", law: "민법 제565조·제398조",
           title: "계약금·보증금 몰취 특약",
           re: [/(?:계약금|해약금)[^\n]{0,15}(?:반환하지\s*않|몰취|돌려주지\s*않)/, /(?:중도\s*해지|해약)[^\n]{0,15}(?:보증금|계약금)[^\n]{0,12}(?:몰수|몰취)/],
           why: "계약금은 해약금으로 쓰일 수 있지만, 계약금과 보증금을 모두 몰취하는 약정은 위약금 성격이 강해 실제 손해보다 과하면 법원이 감액할 수 있습니다. 문제는 감액을 다투기 전까지 돈이 묶인다는 점입니다.",
@@ -755,7 +906,7 @@
           ask: "해약 시 계약금을 반환하지 않는 조항은 위약금이 과도할 수 있다고 들었습니다. '임차인 사정으로 해지 시 계약금은 해약금, 보증금은 원상복구 확인 후 반환 / 임대인 사정으로 해지 시 계약금 2배 배상'으로 수정 요청드립니다."
         },
         {
-          id: "fee-unilateral", level: "warn", law: "민법 제618조·제623조",
+          id: "fee-unilateral", risk: "money", basis: "민법 제618조는 임대차를 목적물의 사용·수익과 대가 지급의 계약으로 정하고, 관리비는 계약으로 정한 범위와 산정 근거 안에서만 청구할 수 있습니다.", demand: "관리비를 임대인이 일방적으로 정하는 문구는 삭제해 주세요. '월 ○○원(항목 명시), 인상 시 30일 전 항목별 내역 통지, 연 5% 이내'로 수정 부탁드립니다.", level: "warn", law: "민법 제618조·제623조",
           title: "관리비를 임대인 마음대로 정하는 특약",
           re: [/관리비[^\n]{0,30}(?:임의|일방|별도\s*통지\s*없이|정하는\s*대로)/],
           why: "관리비는 월세와 별개로 매달 나가는 고정비라 인상 규칙이 없으면 1년 사이 수십만 원 차이가 납니다. 공과금·청소비·수도요금이 뭉뚱그려져 있으면 나중에 항목별 근거를 요구하기 어렵습니다.",
@@ -763,7 +914,7 @@
           ask: "관리비를 임대인이 일방적으로 정하는 문구는 항목과 인상 기준을 정해 두고 싶습니다. '관리비 월 ○○원(항목 명시), 인상 시 30일 전 항목별 내역 통지, 연 5% 이내'로 바꿔 주실 수 있을까요?"
         },
         {
-          id: "landlord-terminate", level: "warn", law: "주택임대차보호법 제6조의3·민법 제618조",
+          id: "landlord-terminate", risk: "balance", basis: "주택임대차보호법 제6조는 임대차 기간을 2년 이상으로 정하고, 제6조의3은 갱신거절 사유를 제한합니다. 기간 중 임대인의 일방 해지는 원칙적으로 인정되지 않습니다.", demand: "'임대인이 언제든 해지·퇴거를 요구할 수 있다'는 조항은 삭제해 주세요. '임차인 귀책이 없는 한 해지 불가, 임대인 사정으로 해지 시 3개월 전 통지와 이사비용 부담'으로 수정해야 합니다.", level: "warn", law: "주택임대차보호법 제6조의3·민법 제618조",
           title: "임대인이 언제든 해지·퇴거를 요구할 수 있는 특약",
           re: [/임대인[^\n]{0,20}(?:언제든|사정에\s*따라|일방적)[^\n]{0,15}(?:해지|퇴거|명도)/],
           why: "임대차 기간 중 임대인의 일방 해지는 원칙적으로 불가능하고, 임차인의 귀책이 있어야 합니다. '언제든' 해지할 수 있게 해 두면 이사 비용과 중개보수를 임차인이 떠안게 됩니다.",
@@ -771,7 +922,7 @@
           ask: "계약 기간 중 임대인이 언제든 해지할 수 있다는 문구는 삭제하고 싶습니다. '임차인 귀책이 없는 한 해지 불가, 임대인 사정으로 해지 시 3개월 전 통지와 이사비용 부담'으로 수정 가능할까요?"
         },
         {
-          id: "restore-overreach", level: "warn", law: "민법 제615조·제623조",
+          id: "restore-overreach", risk: "money", basis: "민법 제615조는 임차인의 원상복구 의무를 정하면서 통상적인 사용에 따른 마모·손모는 제외하고, 제623조·제626조는 수선과 필요비 상환의 기준이 됩니다.", demand: "원상복구비를 보증금에서 공제하는 범위를 명확히 해 주세요. '통상 사용에 따른 마모 제외, 임차인 귀책 파손만 실비 정산, 공제 시 항목별 견적서 첨부'로 수정 부탁드립니다.", level: "warn", law: "민법 제615조·제623조",
           title: "원상복구 비용을 보증금에서 공제하는 특약",
           re: [/원상복구[^\n]{0,25}(?:비용|공제)[^\n]{0,12}(?:임차인|보증금)/, /(?:도배|장판|청소)[^\n]{0,12}비용[^\n]{0,12}임차인\s*부담/],
           why: "통상적인 사용으로 생긴 마모(생활 얼룩, 도배 변색)는 임차인이 원상복구할 의무가 없습니다. '원상복구비 명목으로 보증금에서 공제' 같은 조항은 공제 범위를 미리 정해 두는 것이라 퇴실 때 협상력이 크게 떨어집니다.",
@@ -779,7 +930,7 @@
           ask: "퇴실 시 원상복구비를 보증금에서 공제하는 범위를 정하고 싶습니다. '통상 사용에 따른 마모는 제외, 임차인 귀책 파손만 실비 정산, 공제 시 항목별 견적서 첨부'로 문구를 바꿔 주세요."
         },
         {
-          id: "pet-penalty", level: "warn", law: "민법 제398조",
+          id: "pet-penalty", risk: "balance", basis: "민법 제398조는 손해배상액의 예정을 허용하면서 부당히 과다한 경우 법원이 감액할 수 있게 하고, 위약금은 실제 손해와 형평이 맞아야 합니다.", demand: "'반려동물·흡연 위반 시 즉시 해지·보증금 몰취' 조항은 과도합니다. '사전 서면 동의, 위반 시 원상복구와 실제 손해 배상'으로 수정해 주세요.", level: "warn", law: "민법 제398조",
           title: "반려동물·흡연 위반 즉시 해지·위약금 특약",
           re: [/(?:반려동물|애완동물|흡연|담배)[^\n]{0,25}(?:즉시|위약금|손해배상|퇴거|몰취)/],
           why: "금지 자체는 임대인의 권리지만, 위반 시 '즉시 해지 + 보증금 몰취'는 위약금이 과도해 감액 대상이 됩니다. 반려동물을 키울 계획이라면 조건을 미리 문서로 정하는 편이 안전합니다.",
@@ -787,7 +938,7 @@
           ask: "반려동물·흡연 관련 문구에서 '즉시 해지·위약금' 부분을 조정하고 싶습니다. '사전 서면 동의, 위반 시 원상복구와 실제 손해 배상' 정도로 바꿔 주실 수 있을까요?"
         },
         {
-          id: "guarantee-block", level: "high", law: "주택임대차보호법 제8조의2",
+          id: "guarantee-block", risk: "rights", basis: "주택임대차보호법 제8조의2와 주택도시기금법은 전세보증금반환보증의 가입 요건과 임대인의 협조 사항을 정합니다.", demand: "전세보증금반환보증 가입을 막는 문구는 삭제해 주세요. '임차인은 보증 가입이 가능하며 임대인은 서류 제출에 협조한다'로 수정해야 합니다.", level: "high", law: "주택임대차보호법 제8조의2",
           title: "전세보증금반환보증 가입을 막는 특약",
           re: [/(?:전세|보증금)\s*반환\s*보증[^\n]{0,25}(?:가입|신청)[^\n]{0,15}(?:불가|하지\s*않|거부|미협조)/, /보증보험[^\n]{0,15}가입[^\n]{0,12}(?:불가|거부|하지\s*않)/],
           why: "전세보증금반환보증은 임대인의 협조(계약서·납세증명 등)가 필요합니다. 가입을 막는 특약은 보증금을 못 받을 때의 안전장치를 임차인이 스스로 버리는 셈입니다.",
@@ -795,7 +946,7 @@
           ask: "전세보증금반환보증 가입을 제한하는 문구는 삭제하고 싶습니다. '임차인은 보증 가입이 가능하며 임대인은 서류 제출에 협조한다'로 바꿔 주실 수 있을까요?"
         },
         {
-          id: "tax-shift", level: "warn", law: "민법 제618조·지방세법",
+          id: "tax-shift", risk: "money", basis: "지방세법 제107조는 재산세 납세의무자를 재산을 소유한 자로 정하고, 계약으로 납세의무자를 바꿀 수는 없습니다.", demand: "재산세 등 소유자 부담 세금을 임차인에게 전가하는 문구는 삭제해 주세요. '소유자 부담 세금은 임대인, 임차인은 사용한 수도·전기·가스만 부담'으로 수정 부탁드립니다.", level: "warn", law: "민법 제618조·지방세법",
           title: "재산세·공과금을 임차인에게 전가하는 특약",
           re: [/(?:재산세|종부세|종합부동산세|세금|공과금)[^\n]{0,18}(?:전부|일체|모두)[^\n]{0,12}임차인[^\n]{0,12}부담/, /(?:재산세|종합부동산세|종부세)[^\n]{0,25}임차인[^\n]{0,10}부담/],
           why: "재산세·종합부동산세는 원칙적으로 소유자인 임대인 부담입니다. 이를 임차인에게 전가하는 특약은 세법상 납세의무자와 어긋나고, 임차인은 고지서도 받지 못한 채 돈을 내게 됩니다.",
@@ -831,7 +982,7 @@
       ],
       rules: [
         {
-          id: "ip-blanket", level: "high", law: "저작권법 제22조·제45조",
+          id: "ip-blanket", risk: "rights", basis: "저작권법 제45조는 저작재산권의 전부 또는 일부 양도를 허용하고, 제22조는 2차적저작물작성권을 저작재산권의 하나로 정합니다. 양도 범위는 계약으로 특정해야 합니다.", demand: "저작권 포괄 양도 조항은 수정해 주세요. '양도 범위는 최종 납품물에 한정, 작업 과정의 소스·사전 제작물 권리는 프리랜서 유지, 포트폴리오 게시 허용'으로 바꾸고 2차적저작물작성권은 별도 대가를 정한 경우에만 양도합니다.", level: "high", law: "저작권법 제22조·제45조",
           title: "저작권·2차적저작물작성권 포괄 양도",
           re: [/(?:2차적\s*저작물\s*작성권|2차\s*저작물)[^\n]{0,25}(?:양도|귀속|포기)/, /(?:모든|전부|일체)[^\n]{0,12}저작(?:재산)?권[^\n]{0,18}(?:양도|귀속|이전)/],
           why: "저작재산권은 양도할 수 있지만, ‘모든 결과물·모든 권리를 영구히’ 넘기면 포트폴리오 재사용, 유사 프로젝트, 공통 모듈 재사용까지 막힙니다. 2차적저작물작성권까지 넘기면 리메이크·번역·후속 버전을 만들 권리가 사라집니다.",
@@ -839,7 +990,7 @@
           ask: "저작권 조항을 최종 납품물 범위로 한정하고 싶습니다. '양도 범위는 최종 납품물에 한정, 작업 과정의 소스·사전 제작물 권리는 프리랜서 유지, 포트폴리오 게시 허용'으로 수정 가능할까요? 2차적저작물작성권은 별도 대가를 정한 경우에만 양도하는 방향으로요."
         },
         {
-          id: "payment-open", level: "high", law: "민법 제664조·제673조",
+          id: "payment-open", risk: "money", basis: "민법 제664조는 도급인의 보수 지급 의무를, 제673조는 일이 완성되기 전 해지할 때의 손해배상 책임을 정합니다. 지급 시기는 계약으로 특정되어야 합니다.", demand: "대금 지급 시기를 '추후 협의'로 두는 조항은 받아들일 수 없습니다. '납품일부터 5영업일 내 검수 결과 서면 통지, 미통지 시 합격 간주, 검수 완료일부터 7일 내 지급, 지연 시 연 12% 이자'로 수정해 주세요.", level: "high", law: "민법 제664조·제673조",
           title: "대금 지급 시기가 정해지지 않은 특약",
           re: [/(?:대금|잔금|용역비)[^\n]{0,40}(?:추후|별도\s*협의|정산\s*시|미정)[^\n]{0,25}지급/, /(?:대금|잔금|용역비)[^\n]{0,30}지급[^\n]{0,15}(?:추후|별도\s*협의|정산\s*시|미정)/, /(?:검수|승인)[^\n]{0,20}(?:발주처|갑)[^\n]{0,15}(?:재량|단독|판단)/],
           why: "지급 시기가 ‘검수 후’, ‘추후 협의’로만 되어 있으면 발주처가 검수를 미루는 동안 대금 없이 일하게 됩니다. 검수 기준이 문서화되지 않으면 ‘마음에 안 든다’가 곧 미지급 사유가 됩니다.",
@@ -847,7 +998,7 @@
           ask: "대금 지급 시기를 명확히 하고 싶습니다. '납품일부터 5영업일 내 검수 결과 서면 통지, 미통지 시 합격 간주, 검수 완료일부터 7일 내 지급, 지연 시 연 12% 이자'로 넣어 주실 수 있을까요?"
         },
         {
-          id: "revision-infinite", level: "high", law: "민법 제664조",
+          id: "revision-infinite", risk: "money", basis: "민법 제664조·제665조는 도급의 목적과 보수를 정하고, 목적물의 완성 기준과 수정 범위는 계약으로 특정되어야 합니다.", demand: "'만족할 때까지 수정' 조항은 삭제해 주세요. '2회까지 무상, 3회차부터 회당 ○○원 별도, 기획·요구사항 변경은 변경 견적 후 진행'으로 수정해야 계약을 진행할 수 있습니다.", level: "high", law: "민법 제664조",
           title: "무제한·무상 수정 특약",
           re: [/(?:수정|보완)[^\n]{0,25}(?:무제한|횟수\s*제한\s*없|무상으로\s*계속)/, /만족할\s*때까지[^\n]{0,25}(?:수정|보완|작업|진행)/, /수정[^\n]{0,18}(?:제한이\s*없|무제한|횟수\s*제한\s*없)/],
           why: "‘만족할 때까지’는 끝이 정해지지 않은 계약입니다. 수정이 반복되면 실제 시급이 급락하고, 다른 일을 잡지 못한 기회비용까지 생깁니다. 대금을 다 받았더라도 몇 달을 붙잡히면 손실입니다.",
@@ -855,7 +1006,7 @@
           ask: "수정 범위를 정하고 싶습니다. '2회까지 무상, 3회차부터 회당 ○○원 별도, 기획·요구사항 변경은 변경 견적 후 진행'으로 특약을 바꿔 주실 수 있을까요?"
         },
         {
-          id: "termination-clawback", level: "high", law: "민법 제673조",
+          id: "termination-clawback", risk: "balance", basis: "민법 제673조는 일이 완성되기 전 도급인이 해지할 수 있게 하되 수급인의 손해를 배상하도록 정합니다.", demand: "일방 해지 후 기지급 대금을 회수하는 조항은 삭제해 주세요. '해지 시 해지일까지의 기성고와 실제 발생 비용을 지급하고 잔여 업무 중단 손해를 배상한다'로 수정 부탁드립니다.", level: "high", law: "민법 제673조",
           title: "일방 해지 + 기지급 대금 회수 특약",
           re: [/(?:해지|해제)[^\n]{0,28}(?:기지급|기수령)[^\n]{0,12}(?:대금|금액)[^\n]{0,12}(?:회수|반환)/, /(?:갑|발주처)[^\n]{0,15}(?:언제든지?|일방적)[^\n]{0,12}(?:해지|해제)/],
           why: "민법 제673조는 일이 완성되기 전 발주처가 해지할 수 있게 하되 손해배상을 하도록 정합니다. 이미 한 일의 대가까지 회수하는 특약은 사실상 공짜 노동을 만드는 조항입니다.",
@@ -863,7 +1014,7 @@
           ask: "해지 조항을 조정하고 싶습니다. '해지 시 해지일까지의 기성고와 실제 발생 비용을 지급하고, 잔여 업무 중단 손해를 배상한다'로 바꿔 주실 수 있을까요? 기지급 대금 회수 조항은 삭제 부탁드립니다."
         },
         {
-          id: "penalty-delay", level: "high", law: "민법 제398조",
+          id: "penalty-delay", risk: "money", basis: "민법 제398조 제2항은 손해배상액의 예정이 부당히 과다하면 법원이 감액할 수 있게 합니다. 지체상금도 이 규정의 적용을 받습니다.", demand: "지체상금 비율과 상한을 수정해 주세요. '지연된 부분 대금의 1일 0.1%, 총 계약금액의 10% 한도, 발주처 귀책·천재지변은 지체일수 제외'로 바꿔야 합니다.", level: "high", law: "민법 제398조",
           title: "지체상금이 과도하거나 상한이 없는 특약",
           re: [/지체\s*상금[^\n]{0,25}(?:한도|상한)[^\n]{0,10}(?:없|무제한)/],
           scan: function(text){
@@ -879,7 +1030,7 @@
           ask: "지체상금 비율과 상한을 조정하고 싶습니다. '지연된 부분 대금의 1일 0.1%, 총 계약금액의 10% 한도, 발주처 귀책·천재지변은 지체일수 제외'로 바꿔 주실 수 있을까요?"
         },
         {
-          id: "confidential-penalty", level: "warn", law: "민법 제398조",
+          id: "confidential-penalty", risk: "balance", basis: "민법 제398조는 위약금 약정을 허용하면서 감액 권한을 법원에 두고, 영업비밀 보호 범위는 부정경쟁방지법과 계약으로 정해집니다.", demand: "비밀유지 위약금이 과도합니다. '실제 발생한 손해 배상, 위약금은 계약금액의 30% 한도, 고의 유출에 한함'으로 수정해 주세요.", level: "warn", law: "민법 제398조",
           title: "비밀유지 위반 위약금이 과도한 특약",
           re: [/비밀\s*유지[^\n]{0,35}(?:위약금|위약벌|손해배상)[^\n]{0,18}(?:[1-9]\d{1,3}\s*만\s*원|[2-9]\s*배|[1-9]\d\s*배)/, /비밀\s*유지[^\n]{0,40}(?:[1-9]\d?\s*배|[1-9]\d{1,3}\s*만\s*원)/, /(?:위약금|위약벌)[^\n]{0,20}(?:[3-9]|[1-9]\d)\s*배/],
           why: "비밀유지 의무 자체는 정당하지만, 위반 시 계약금액의 몇 배를 위약금으로 정하면 실제 손해와 무관하게 과도한 부담이 됩니다. 법원은 위약금이 부당히 과다하면 감액할 수 있지만, 청구 자체가 협상력을 흔듭니다.",
@@ -887,7 +1038,7 @@
           ask: "비밀유지 위약금이 과도해 보입니다. '실제 발생한 손해 배상, 위약금은 계약금액의 30% 한도, 고의 유출에 한함'으로 조정 가능할까요?"
         },
         {
-          id: "tax-inclusive", level: "warn", law: "소득세법 제127조·부가가치세법",
+          id: "tax-inclusive", risk: "money", basis: "소득세법 제127조는 원천징수의무를, 부가가치세법 제29조는 과세표준과 세율을 정합니다. 계약서에 세금 처리 방식을 적어야 분쟁이 없습니다.", demand: "대금의 세금 처리를 명확히 해 주세요. '용역대금 ○○○원(부가세 별도/포함 명시), 원천징수세액은 지급 시 차감하고 영수증 교부'로 수정 부탁드립니다.", level: "warn", law: "소득세법 제127조·부가가치세법",
           title: "세금 포함·차감으로 대금을 깎는 특약",
           re: [/(?:대금|용역비|계약금액)[^\n]{0,25}(?:원천\s*징수|부가세|세금)[^\n]{0,12}(?:포함|차감)/],
           why: "‘세금 포함’으로 정하면 표시된 금액에서 3.3%가 빠진 돈을 받게 됩니다. 계약서에 총액과 세금 처리 방식을 따로 적지 않으면 ‘그 금액이 세후였냐’로 다투게 됩니다.",
@@ -895,15 +1046,15 @@
           ask: "대금의 세금 처리 방식을 명확히 하고 싶습니다. '용역대금 ○○○원(부가세 별도/포함 명시), 원천징수세액은 지급 시 차감하고 영수증 교부'로 문구를 넣어 주실 수 있을까요?"
         },
         {
-          id: "noncompete", level: "warn", law: "민법 제103조",
+          id: "noncompete", risk: "rights", basis: "민법 제103조는 사회질서에 반하는 법률행위를 무효로 하고, 경업금지 약정은 보호할 이익·기간·지역·대가의 형평으로 효력이 판단됩니다.", demand: "경업금지 범위를 좁혀 주세요. '발주처 비밀정보를 이용한 직접 경쟁 프로젝트만 제한, 일반적인 동종 업종 거래는 제한하지 않음'으로 수정해 주세요.", level: "warn", law: "민법 제103조",
           title: "경업금지·거래처 제한 특약",
-          re: [/(?:경업\s*금지|동종\s*업종)[^\n]{0,25}(?:거래|취업|수주)[^\n]{0,12}(?:금지|제한)/, /(?:다른\s*거래처|타사|경쟁\s*업체)[^\n]{0,25}(?:거래|용역|수주|프로젝트)[^\n]{0,15}(?:할\s*수\s*없|금지|제한|못)/],
+          re: [/(?:경업\s*금지|동종\s*업종)[^\n]{0,25}(?:거래|취업|수주)[^\n]{0,12}(?:금지|제한)(?!\s*하지)(?!\s*하지\s*않)/, /(?:다른\s*거래처|타사|경쟁\s*업체)[^\n]{0,25}(?:거래|용역|수주|프로젝트)[^\n]{0,15}(?:할\s*수\s*없|금지|제한|못)/],
           why: "프리랜서는 여러 거래처로 먹고사는 구조라, 특정 기간 같은 업종 전체와 거래하지 못하게 하면 생계 자체가 막힙니다. 비밀유지와 달리 경업금지는 대가 없이 정하면 효력을 다투기 쉽습니다.",
           fix: "계약 기간 중 발주처의 비밀정보를 이용해 직접 경쟁하는 프로젝트는 수주하지 않는다. 일반적인 동종 업종 거래는 제한하지 않는다.",
           ask: "경업금지 범위를 좁히고 싶습니다. '발주처 비밀정보를 이용한 직접 경쟁 프로젝트만 제한하고, 일반적인 동종 업종 거래는 제한하지 않는다'로 바꿔 주실 수 있을까요?"
         },
         {
-          id: "warranty-endless", level: "warn", law: "민법 제667조·제669조",
+          id: "warranty-endless", risk: "balance", basis: "민법 제667조는 완성된 목적물의 하자에 대한 담보책임을, 제669조는 그 행사 기간을 정하고 있습니다.", demand: "하자보수 기간을 정해 주세요. '납품일부터 30일 내 통지된 하자만 무상 수정, 이후는 별도 유지보수 계약'으로 수정해야 합니다.", level: "warn", law: "민법 제667조·제669조",
           title: "하자보수 기간이 무기한인 특약",
           re: [/하자\s*보수[^\n]{0,25}(?:무기한|영구|기간\s*제한\s*없)/],
           why: "하자보수 기간이 끝없이 열려 있으면 몇 년 뒤 요구에도 무상으로 응해야 합니다. 소프트웨어·디자인은 환경이 바뀌면 원래 문제가 아니어도 오류가 생깁니다.",
@@ -911,7 +1062,7 @@
           ask: "하자보수 기간을 정하고 싶습니다. '납품일부터 30일 내 통지된 하자만 무상 수정, 이후는 별도 유지보수 계약'으로 바꿔 주실 수 있나요?"
         },
         {
-          id: "jurisdiction", level: "warn", law: "민사소송법 제29조",
+          id: "jurisdiction", risk: "rights", basis: "민사소송법 제29조는 합의관할을 허용하고 제8조는 피고 주소지 관할을 원칙으로 정합니다. 합의관할이 현저히 불공평하면 효력이 부정될 수 있습니다.", demand: "관할 조항을 수정해 주세요. '피고 주소지 관할 법원, 비용 각자 부담'으로 바꿔 주세요. 발주처 소재지 전속관할은 받아들일 수 없습니다.", level: "warn", law: "민사소송법 제29조",
           title: "발주처 소재지 전속관할·비용 전가 특약",
           re: [/(?:전속\s*관할|관할\s*법원)[^\n]{0,25}(?:발주처|갑|을)[^\n]{0,12}(?:소재지|주소)/, /(?:발주처|갑|을)[^\n]{0,15}(?:소재지|주소)[^\n]{0,15}(?:법원|전속\s*관할)/, /분쟁[^\n]{0,20}비용[^\n]{0,12}(?:을|프리랜서)[^\n]{0,12}부담/],
           why: "내가 사는 곳과 먼 법원으로 관할이 정해지면 100만 원을 받으려고 왕복 교통비와 변호사비를 쓰게 됩니다. 실제로는 권리를 포기하게 만드는 조항입니다.",
@@ -947,7 +1098,7 @@
       ],
       rules: [
         {
-          id: "inclusive-wage", level: "high", law: "근로기준법 제15조·제56조",
+          id: "inclusive-wage", risk: "money", basis: "근로기준법 제56조는 연장·야간·휴일근로에 가산수당을 지급하도록 정하고, 제17조는 임금의 구성항목과 계산방법을 서면으로 명시하도록 합니다.", demand: "수당 포함 문구는 항목별로 나눠 주세요. '기본급·연장수당(월 ○시간분)·야간휴일수당을 구분 표기하고, 계약 시간을 넘는 근로는 차액 가산'으로 수정하지 않으면 서명할 수 없습니다.", level: "high", law: "근로기준법 제15조·제56조",
           title: "수당을 월급에 모두 포함하는 포괄임금 특약",
           re: [/(?:포괄\s*임금|포괄임금제)[^\n]{0,30}(?:연장|야간|휴일|수당)[^\n]{0,12}(?:포함|일체)/, /(?:연장\s*근로|야간\s*근로|휴일\s*근로)[^\n]{0,22}수당[^\n]{0,15}(?:포함|지급하지\s*않|별도로\s*지급하지)/],
           why: "포괄임금제는 계약서에 기본급과 수당 항목·산정 근거가 따로 적혀 있고 실제 지급액이 법정 수당보다 적지 않을 때만 인정됩니다. ‘월급에 모두 포함’ 한 줄만 있으면 실제 연장근로가 그보다 많을 때 차액을 청구할 수 있고, 그 차액은 소급해서 쌓입니다.",
@@ -955,7 +1106,7 @@
           ask: "수당 포함 문구를 항목별로 나누고 싶습니다. '기본급·연장수당(월 ○시간분)·야간휴일수당을 구분 표기하고, 계약 시간을 넘는 근로는 차액 가산'으로 계약서를 수정해 주실 수 있을까요?"
         },
         {
-          id: "weekly-holiday", level: "high", law: "근로기준법 제55조·시행령 제30조",
+          id: "weekly-holiday", risk: "money", basis: "근로기준법 제55조와 같은 법 시행령 제30조는 1주 15시간 이상 근로하고 소정근로일을 개근한 근로자에게 주휴수당을 지급하도록 정합니다.", demand: "주휴수당을 월급에 포함한다는 문구는 수정해 주세요. '주휴수당은 근로기준법 제55조에 따라 별도 산정해 지급하고 급여명세서에 표시'로 바꿔야 합니다.", level: "high", law: "근로기준법 제55조·시행령 제30조",
           title: "주휴수당을 지급하지 않는 특약",
           re: [/주휴\s*수당[^\n]{0,26}(?:없|지급하지\s*않|포함된|별도로\s*지급하지)/],
           why: "주휴수당은 1주 15시간 이상 일하고 소정근로일을 개근하면 법으로 생기는 임금입니다. ‘월급에 포함’이라고 적어도 실제 월급이 주휴수당을 더한 금액보다 적으면 미지급이고, 강행규정이라 포기 약정도 효력이 없습니다.",
@@ -963,7 +1114,7 @@
           ask: "주휴수당을 월급에 포함한다는 문구를 조정하고 싶습니다. '주휴수당은 근로기준법 제55조에 따라 별도 산정해 지급하고, 급여명세서에 항목으로 표시'로 바꿔 주실 수 있을까요?"
         },
         {
-          id: "no-insurance", level: "high", law: "국민건강보험법·고용보험법",
+          id: "no-insurance", risk: "rights", basis: "국민건강보험법·국민연금법·고용보험법·산업재해보상보험법은 근로자를 사용하는 사업주에게 가입 의무를 지우며, 당사자 합의로 면제되지 않습니다.", demand: "4대보험 미가입 조항은 삭제해 주세요. '근로계약 체결과 동시에 4대보험 가입, 급여에서 근로자 부담분 공제'로 수정해 주세요. 미가입 합의는 효력이 없습니다.", level: "high", law: "국민건강보험법·고용보험법",
           title: "4대보험 미가입 특약",
           re: [/(?:4대\s*보험|사대\s*보험|국민연금|건강보험|고용보험|산재보험)[^\n]{0,22}(?:가입하지\s*않|미가입|적용하지\s*않|제외|요청이\s*있는\s*경우|선택)/],
           why: "근로자를 쓰면 4대보험 가입은 사업주의 의무이고, 근로자가 ‘가입하지 않기로’ 합의해도 효력이 없습니다. 미가입은 나중에 실업급여·산재·병원비에서 문제가 되고, 사업주는 과태료와 소급 보험료를 물게 됩니다.",
@@ -971,15 +1122,15 @@
           ask: "4대보험 가입 여부를 명확히 하고 싶습니다. '사업주는 근로계약 체결과 동시에 4대보험에 가입하고, 급여에서 근로자 부담분이 공제된다'로 문구를 바꿔 주세요."
         },
         {
-          id: "probation-cut", level: "high", law: "최저임금법 제5조",
+          id: "probation-cut", risk: "money", basis: "최저임금법 제5조는 수습 중인 근로자에 대해 3개월간 최저임금의 90%까지 감액을 허용하되, 1년 미만 계약과 단순노무 종사자는 제외합니다.", demand: "수습 감액 조항은 법이 정한 범위로 수정해 주세요. '수습 3개월, 최저임금의 90%(1년 미만·단순노무는 100%)'로 바꾸고 4대보험·주휴수당은 동일하게 적용한다는 문구를 넣어 주세요.", level: "high", law: "최저임금법 제5조",
           title: "수습기간 임금을 과도하게 깎는 특약",
-          re: [/수습[^\n]{0,25}([5-8]\d)\s*%/, /수습[^\n]{0,25}최저\s*임금[^\n]{0,15}(?:미만|80|70|50)/],
+          re: [/수습[^\n]{0,25}([5-8]\d)\s*%/, /수습[^\n]{0,25}최저\s*임금[^\n]{0,10}[5-8]\d\s*%/, /수습[^\n]{0,25}최저\s*임금\s*미만/],
           why: "최저임금법 제5조는 1년 이상 근로계약을 맺은 경우에만 수습 3개월 동안 최저임금의 90%까지 감액을 허용하고, 단순노무직은 감액 자체가 안 됩니다. ‘수습 3개월 80%’는 그 자체로 위법 소지가 큽니다.",
           fix: "수습기간은 3개월이며, 수습 중 임금은 최저임금의 90%로 한다(1년 미만 계약·단순노무직은 100%). 수습기간에도 4대보험과 주휴수당은 동일하게 적용한다.",
           ask: "수습기간 임금 감액 조항을 확인하고 싶습니다. 최저임금법상 1년 이상 계약에만 90%까지 가능하고 단순노무직은 감액이 안 된다고 들었습니다. '수습 3개월, 최저임금의 90%(1년 미만·단순노무는 100%)'로 수정 가능할까요?"
         },
         {
-          id: "wage-deduction", level: "high", law: "근로기준법 제20조·제43조",
+          id: "wage-deduction", risk: "balance", basis: "근로기준법 제20조는 위약금·손해배상 예정을 금지하고, 제43조는 임금 전액 지급을 원칙으로 하면서 법령·단체협약에 따른 공제만 예외로 둡니다.", demand: "결근 시 임금을 공제하는 벌칙 조항은 삭제해 주세요. '결근·지각 시 해당 근로시간 임금만 미지급, 별도 위약금·벌금 없음'으로 수정해야 합니다.", level: "high", law: "근로기준법 제20조·제43조",
           title: "위약금·벌금·임금 공제 특약",
           re: [/(?:무단\s*결근|지각|결근)[^\n]{0,22}(?:[1-9]\d?\s*(?:일분|만\s*원|배)|공제|벌금)/, /(?:위약금|벌금|손해배상)[^\n]{0,22}(?:임금|급여)[^\n]{0,12}(?:공제|차감)/],
           why: "근로기준법 제20조는 근로계약에 위약금이나 손해배상액을 미리 정하는 것을 금지하고, 제43조는 임금 전액 지급을 원칙으로 합니다. 결근한 날의 임금을 빼는 것과 별개로 ‘3일분 공제’ 같은 벌칙은 위법입니다.",
@@ -987,15 +1138,15 @@
           ask: "결근 시 임금 공제 조항을 조정하고 싶습니다. '결근·지각 시 해당 근로시간 임금만 미지급, 별도 위약금·벌금은 두지 않는다'로 바꿔 주실 수 있을까요?"
         },
         {
-          id: "severance-in-salary", level: "high", law: "근로자퇴직급여 보장법 제4조·제8조",
+          id: "severance-in-salary", risk: "money", basis: "근로자퇴직급여 보장법 제4조는 1년 이상 계속 근로한 근로자에게 퇴직급여를, 제8조는 퇴직금제도의 운영 기준을 정합니다.", demand: "퇴직금을 월급에 포함한다는 문구는 삭제해 주세요. '1년 이상 근로 시 퇴직금을 별도 적립·지급하고 월 급여에는 포함하지 않는다'로 수정해 주세요.", level: "high", law: "근로자퇴직급여 보장법 제4조·제8조",
           title: "퇴직금을 월급에 포함하는 특약",
-          re: [/퇴직금[^\n]{0,25}(?:월급|급여)[^\n]{0,12}(?:포함|포함된)/, /(?:1\s*년\s*미만|수습)[^\n]{0,15}퇴직금[^\n]{0,12}(?:없|지급하지\s*않)/],
+          re: [/퇴직금[^\n]{0,25}(?:월급|급여)[^\n]{0,12}포함(?!\s*하지)/, /(?:1\s*년\s*미만|수습)[^\n]{0,15}퇴직금[^\n]{0,12}(?:없|지급하지\s*않)/],
           why: "퇴직금은 1년 이상 계속 근로하면 법으로 발생하고, 월급에 미리 포함해 지급하는 방식은 법정 산정 방식과 맞지 않아 대부분 인정되지 않습니다. 1년을 채우면 별도로 또 청구될 수 있습니다.",
           fix: "1년 이상 근로 시 근로자퇴직급여 보장법에 따라 퇴직금을 별도 적립·지급한다. 월 급여에는 퇴직금을 포함하지 않는다.",
           ask: "퇴직금을 월급에 포함한다는 문구는 삭제하고 싶습니다. '1년 이상 근로 시 퇴직금을 별도 적립·지급하고 월 급여에는 포함하지 않는다'로 수정 가능할까요?"
         },
         {
-          id: "accident-waiver", level: "high", law: "산업재해보상보험법",
+          id: "accident-waiver", risk: "rights", basis: "산업재해보상보험법 제37조는 업무상 사고·질병을 재해로 인정하고, 사업주는 보험가입과 보상 절차를 따라야 합니다. 포기 약정은 효력이 없습니다.", demand: "업무 중 상해를 근로자 책임으로 하는 문구는 효력이 없습니다. 삭제하고 '사업주는 산재보험에 가입하고 법정 절차에 따라 보상한다'로 수정해 주세요.", level: "high", law: "산업재해보상보험법",
           title: "업무 중 상해를 근로자 책임으로 돌리는 특약",
           re: [/(?:산재|업무상\s*재해|상해|사고)[^\n]{0,22}(?:본인|근로자)[^\n]{0,12}(?:책임|부담)/, /산업\s*재해[^\n]{0,20}책임[^\n]{0,12}(?:지지\s*않|없)/],
           why: "업무상 재해는 사업주가 보상 책임을 지고, 근로자가 ‘책임지지 않는다’고 합의해도 효력이 없습니다. 다만 실제로 다치면 합의서를 이유로 치료비를 미루는 경우가 많습니다.",
@@ -1003,7 +1154,7 @@
           ask: "업무 중 상해를 근로자 책임으로 하는 문구는 효력이 없다고 이해했습니다. 삭제하고 '사업주는 산재보험에 가입하고 법정 절차에 따라 보상한다'로 바꿔 주세요."
         },
         {
-          id: "no-annual", level: "warn", law: "근로기준법 제60조·제61조",
+          id: "no-annual", risk: "rights", basis: "근로기준법 제60조는 1년간 80% 이상 출근한 근로자에게 15일의 유급휴가를, 제61조는 미사용 연차의 보상 기준을 정합니다.", demand: "연차 사용 제한 문구는 삭제해 주세요. '근로기준법 제60조에 따라 연차를 부여하고 미사용 연차는 수당으로 지급한다'로 수정해야 합니다.", level: "warn", law: "근로기준법 제60조·제61조",
           title: "연차휴가를 없애거나 사용을 막는 특약",
           re: [/(?:연차|유급\s*휴가)[^\n]{0,22}(?:없|지급하지\s*않|사용할\s*수\s*없|포기)/],
           why: "1년 미만 근로자도 1개월 개근 시 1일의 연차가 생기고, 1년 이상이면 15일입니다. ‘연차 없음’은 강행규정 위반이고, 사용하지 못한 연차는 수당으로 청구될 수 있습니다.",
@@ -1011,7 +1162,7 @@
           ask: "연차 사용 제한 문구를 조정하고 싶습니다. '근로기준법 제60조에 따라 연차를 부여하고, 미사용 연차는 수당으로 지급한다'로 바꿔 주실 수 있나요?"
         },
         {
-          id: "hours-vague", level: "warn", law: "근로기준법 제17조·제54조",
+          id: "hours-vague", risk: "balance", basis: "근로기준법 제17조는 근로계약 체결 시 임금·소정근로시간·휴일·연차를 서면 명시하도록 하고, 제54조는 4시간 이상 근로에 30분 이상의 휴게를 정합니다.", demand: "근로시간과 휴게시간을 계약서에 명시해 주세요. '1일 ○시간(출퇴근 시각), 휴게 1시간(시간대), 변경 시 7일 전 서면 통지'로 수정 부탁드립니다.", level: "warn", law: "근로기준법 제17조·제54조",
           title: "근로시간·휴게시간이 모호한 특약",
           re: [/(?:근로\s*시간|소정\s*근로시간)[^\n]{0,25}(?:협의|추후|탄력|회사\s*지정)/, /휴게\s*시간[^\n]{0,18}(?:없|별도로\s*두지\s*않)/],
           why: "근로기준법 제17조는 근로시간·휴게·임금 등을 서면으로 명시하도록 하고, 4시간 이상 근무면 30분, 8시간이면 1시간의 휴게가 필요합니다(같은 법 제54조). ‘협의로 정한다’만 있으면 연장·야간수당 계산 기준이 사라집니다.",
@@ -1019,7 +1170,7 @@
           ask: "근로시간과 휴게시간을 계약서에 명시하고 싶습니다. '1일 ○시간(출퇴근 시각), 휴게 1시간(시간대), 변경 시 7일 전 서면 통지'로 넣어 주실 수 있을까요?"
         },
         {
-          id: "noncompete-job", level: "warn", law: "헌법 제15조·근로기준법 제20조",
+          id: "noncompete-job", risk: "rights", basis: "헌법 제15조가 직업 선택의 자유를 보장하고, 근로기준법 제20조는 근로계약에 위약금·손해배상 예정을 두는 것을 금지합니다.", demand: "전직 제한 조항은 수정해 주세요. '비밀정보를 이용한 경쟁 행위만 제한하고 일반적인 동종 업종 취업은 제한하지 않는다'로 바꿔야 합니다.", level: "warn", law: "헌법 제15조·근로기준법 제20조",
           title: "퇴사 후 전직을 제한하는 특약",
           re: [/(?:퇴사|퇴직)[^\n]{0,22}(?:동종|경쟁|같은\s*업종)[^\n]{0,18}(?:취업|이직)[^\n]{0,12}(?:금지|제한)/, /(?:퇴사|퇴직)[^\n]{0,30}(?:동종|경쟁)[^\n]{0,30}(?:취업|이직)[^\n]{0,15}(?:없|금지|제한|못)/],
           why: "직업 선택의 자유를 제한하는 약정이라 보호할 이익과 기간·지역·보상이 합리적이어야 효력이 있습니다. ‘1년간 반경 5km 동종 업종 금지 + 위약금’은 대체로 과도해 효력을 다투기 쉽습니다.",
@@ -1027,7 +1178,7 @@
           ask: "전직 제한 조항을 조정하고 싶습니다. '비밀정보를 이용한 경쟁 행위만 제한하고, 일반적인 동종 업종 취업은 제한하지 않는다'로 바꿔 주실 수 있을까요?"
         },
         {
-          id: "fire-at-will", level: "warn", law: "근로기준법 제23조·제26조",
+          id: "fire-at-will", risk: "balance", basis: "근로기준법 제23조는 정당한 이유 없는 해고를 제한하고, 제26조는 30일 전 해고예고 또는 해고예고수당을 정합니다.", demand: "언제든 해고할 수 있다는 조항은 삭제해 주세요. '근로기준법 제23조·제26조에 따른 정당한 사유와 절차, 3개월 이상 근로자는 30일 전 예고 또는 해고예고수당'으로 수정해 주세요.", level: "warn", law: "근로기준법 제23조·제26조",
           title: "언제든 해고할 수 있다는 특약",
           re: [/(?:해고|해지)[^\n]{0,22}(?:언제든|즉시|사전\s*통지\s*없이)[^\n]{0,12}(?:가능|할\s*수\s*있다)/, /(?:언제든|즉시|사전\s*통지\s*없이)[^\n]{0,15}(?:해고|해지)[^\n]{0,10}(?:가능|할\s*수\s*있다|한다)/],
           why: "5인 이상 사업장은 정당한 이유 없는 해고가 제한되고, 해고 예고도 30일 전 또는 통상임금 30일분 이상이 필요합니다. 특약으로 ‘언제든’ 해고할 수 있다고 해도 이 규정은 피할 수 없습니다.",
@@ -1035,7 +1186,7 @@
           ask: "해고 조항을 조정하고 싶습니다. '근로기준법 제23조·제26조에 따른 정당한 사유와 절차, 3개월 이상 근로자는 30일 전 예고 또는 해고예고수당'으로 바꿔 주실 수 있을까요?"
         },
         {
-          id: "bonus-discretion", level: "warn", law: "근로기준법 제17조",
+          id: "bonus-discretion", risk: "money", basis: "근로기준법 제17조는 임금의 구성항목·계산방법·지급방법을 서면으로 명시하도록 하고, 취업규칙에 정한 성과급은 그 기준에 따라 지급됩니다.", demand: "성과급 지급 기준을 명시해 주세요. '반기 목표 달성률에 따라 산정해 다음 달 급여일에 지급, 산정 기준 별첨'으로 수정 부탁드립니다.", level: "warn", law: "근로기준법 제17조",
           title: "성과급·인센티브를 회사 재량으로 정한 특약",
           re: [/(?:성과급|인센티브|상여금)[^\n]{0,28}(?:재량|지급하지\s*않을\s*수|보장하지\s*않)/],
           why: "재량이라고 적혀 있으면 실제로는 몇 달치 임금을 기대하고 일하게 되지만 청구 근거가 약해집니다. 지급 기준과 시기가 없다는 점이 핵심 문제입니다.",
@@ -1063,7 +1214,7 @@
   };
 
   /* ============ state ============ */
-  var state = { cat: "rent", cl: "rent", last: null, issues: [] };
+  var state = { cat: "rent", cl: "rent", last: null, issues: [], report: null, tone: "soft" };
   var $ = function(id){ return document.getElementById(id); };
   var ta = $("clause-input");
   var resultEl = $("result");
@@ -1084,9 +1235,9 @@
   function track(name, params){
     try{ if (typeof gtag === "function") gtag("event", name, params || {}); }catch(e){}
   }
-  function copyText(text, btn, evName){
+  function copyText(text, btn, evName, msg){
     var done = function(){
-      toast("복사했습니다. 카톡·문자에 붙여넣으세요.");
+      toast(msg || "복사했습니다. 카톡·문자에 붙여넣으세요.");
       if (btn){
         var old = btn.textContent;
         btn.textContent = "복사됨 ✓";
@@ -1156,107 +1307,421 @@
     return out.replace(/\n/g, "<br>");
   }
 
-  function runCheck(){
-    var text = ta.value.replace(/\r\n/g, "\n").replace(/\u00a0/g, " ");
-    var trimmed = text.trim();
-    if (!trimmed){
-      resultEl.innerHTML = '<p class="empty">검사할 문구가 없습니다. 계약서 특약을 붙여넣거나 위의 예시 문구를 눌러 보세요.</p>';
-      return;
-    }
-    if (trimmed.length > 20000) trimmed = trimmed.slice(0, 20000);
+  /* ============ v2.0 — risk model, score, history ============ */
+  var RISK = {
+    balance: { label: "법적 불균형", hex: "#ffc857", short: "불균형" },
+    money:   { label: "금전 손실",   hex: "#ff9f6e", short: "금전" },
+    rights:  { label: "권리 침해",   hex: "#ff7b7b", short: "권리" }
+  };
+  var GRADE = {
+    high: { label: "고위험", word: "높음", cls: "high", hex: "#ff7b7b" },
+    warn: { label: "주의",   word: "주의", cls: "warn", hex: "#ffc857" },
+    safe: { label: "안전",   word: "안전", cls: "safe", hex: "#38f2c7" }
+  };
+  var SCORE_W = { high: 14, warn: 7, missing: 3 };
+  var HIST_KEY = "clauseguard.history.v1";
 
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+
+  function lawUrl(law){
+    var first = String(law || "").split("·")[0].split(" 제")[0].trim();
+    return "https://www.law.go.kr/LSW/lsSc.do?query=" + encodeURIComponent(first || law || "");
+  }
+
+  function messageOf(rule, tone){
+    if (tone === "firm" && rule.demand) return rule.demand;
+    return rule.ask;
+  }
+
+  function analyze(raw){
+    var text = String(raw == null ? "" : raw).replace(/\r\n/g, "\n").replace(/\u00a0/g, " ");
+    if (!text.trim()) return null;
+    var capped = text.length > 20000 ? text.slice(0, 20000) : text;
     var cat = DB[state.cat];
-    var hits = collect(trimmed, cat.rules);
+    var hits = collect(capped, cat.rules);
     var marks = nonOverlap(hits);
-    var found = [];
-    var seen = {};
+    var found = [], byId = {};
     hits.forEach(function(h){
-      if (seen[h.rule.id]) return;
-      seen[h.rule.id] = true;
-      found.push({ rule: h.rule, sample: h.text });
+      var rec = byId[h.rule.id];
+      if (!rec){ rec = byId[h.rule.id] = { rule: h.rule, sample: h.text, spans: [] }; found.push(rec); }
+      rec.spans.push({ start: h.start, end: h.end });
     });
     found.sort(function(a, b){
-      if (a.rule.level !== b.rule.level) return a.rule.level === "high" ? -1 : 1;
-      return 0;
+      if (a.rule.level === b.rule.level) return a.spans[0].start - b.spans[0].start;
+      return a.rule.level === "high" ? -1 : 1;
     });
-
+    var safe = cat.required.filter(function(r){ return r.re.test(capped); });
+    var missing = cat.required.filter(function(r){ return !r.re.test(capped); });
     var high = found.filter(function(f){ return f.rule.level === "high"; }).length;
-    var warn = found.filter(function(f){ return f.rule.level === "warn"; }).length;
-    var safe = cat.required.filter(function(r){ return r.re.test(trimmed); });
-    var missing = cat.required.filter(function(r){ return !r.re.test(trimmed); });
+    var warn = found.length - high;
+    var score = 100 - high * SCORE_W.high - warn * SCORE_W.warn - missing.length * SCORE_W.missing;
+    score = Math.max(0, Math.min(100, score));
+    var grade = score >= 90 ? "safe" : (score >= 60 ? "warn" : "high");
+    var dist = { balance: 0, money: 0, rights: 0 };
+    found.forEach(function(f){ var k = f.rule.risk || "balance"; dist[k] = (dist[k] || 0) + 1; });
+    return {
+      text: capped, full: text, cat: state.cat, hits: hits, marks: marks, found: found,
+      safe: safe, missing: missing, high: high, warn: warn, score: score, grade: grade, dist: dist
+    };
+  }
 
-    var verdict = high > 0 ? "high" : (warn > 0 ? "warn" : "safe");
-    var badge = verdict === "high" ? "높음" : verdict === "warn" ? "주의" : "안전";
-    var title, desc;
-    if (verdict === "high"){
-      title = "서명 전에 반드시 고쳐야 할 문구가 있습니다";
-      desc = "그대로 서명하면 나중에 권리를 잃거나 돈을 돌려받기 어려워질 수 있습니다. 아래 수정 문구로 상대방에게 요청하세요.";
-    } else if (verdict === "warn"){
-      title = "주의가 필요한 문구가 있습니다";
-      desc = "위법까지는 아니어도 분쟁 때 불리하게 작용할 수 있습니다. 문구를 구체적으로 바꾸면 위험이 크게 줄어듭니다.";
-    } else {
-      title = "알려진 위험 문구는 찾지 못했습니다";
-      desc = missing.length
-        ? "다만 보호 조항 " + missing.length + "개가 빠져 있습니다. 아래 추가 제안을 특약에 넣으면 안전합니다."
-        : "보호 조항도 고르게 들어 있습니다. 금액·날짜·상대방 신분은 서류로 한 번 더 확인하세요.";
+  function gauge(score, hex){
+    var r = 52, c = 2 * Math.PI * r, off = c * (1 - score / 100);
+    return '<svg class="gauge" viewBox="0 0 120 120" role="img" aria-label="계약서 안전 점수 ' + score + '점">'
+      + '<circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="9"/>'
+      + '<circle class="gauge__val" cx="60" cy="60" r="52" fill="none" stroke="' + hex + '" stroke-width="9" stroke-linecap="round"'
+      + ' stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 60 60)"/>'
+      + '<text class="gauge__num" x="60" y="63" text-anchor="middle">' + score + "</text>"
+      + '<text class="gauge__unit" x="60" y="80" text-anchor="middle">/ 100</text></svg>';
+  }
+
+  function distRows(dist){
+    var keys = ["balance", "money", "rights"], max = 1;
+    keys.forEach(function(k){ if (dist[k] > max) max = dist[k]; });
+    return keys.map(function(k){
+      var n = dist[k] || 0;
+      var w = n ? Math.max(7, Math.round(n / max * 100)) : 0;
+      return '<div class="dist-row"><b>' + RISK[k].label + "</b>"
+        + '<span class="bar" role="img" aria-label="' + RISK[k].label + " " + n + '건">'
+        + '<i style="width:' + w + '%;background:' + RISK[k].hex + '"></i></span>'
+        + "<em>" + n + "건</em></div>";
+    }).join("");
+  }
+
+  function verdictCopy(rep){
+    if (rep.grade === "high"){
+      return {
+        title: rep.high
+          ? "서명 전에 반드시 고쳐야 할 문구가 있습니다"
+          : "위험 문구는 없지만 고칠 문구가 너무 많습니다",
+        desc: rep.high
+          ? "그대로 서명하면 나중에 권리를 잃거나 돈을 돌려받기 어려워질 수 있습니다. 아래 카드의 [✨ 안전 문구로 교체]로 원문을 바로 고치세요."
+          : "위험 등급은 아니지만 주의 조항과 빠진 보호 조항이 겹쳐 감점 폭이 큽니다. 문구를 구체적으로 바꾸고 빠진 조항을 채우면 점수가 크게 오릅니다."
+      };
     }
+    if (rep.grade === "warn"){
+      return {
+        title: "주의가 필요한 문구가 있습니다",
+        desc: "위법까지는 아니어도 분쟁 때 불리하게 작용할 수 있습니다. 문구를 구체적으로 바꾸면 위험이 크게 줄어듭니다."
+      };
+    }
+    return {
+      title: "알려진 위험 문구는 찾지 못했습니다",
+      desc: rep.missing.length
+        ? "다만 보호 조항 " + rep.missing.length + "개가 빠져 있습니다. 아래 추가 제안을 특약에 넣으면 안전합니다."
+        : "보호 조항도 고르게 들어 있습니다. 금액·날짜·상대방 신분은 서류로 한 번 더 확인하세요."
+    };
+  }
 
+  /* ============ render ============ */
+  function renderReport(rep){
+    var g = GRADE[rep.grade], vc = verdictCopy(rep);
     var html = "";
+
+    /* dashboard: score gauge + risk distribution */
+    html += '<div class="dash">';
+    html += '<div class="dash__score">' + gauge(rep.score, g.hex);
+    html += '<div style="min-width:0">';
+    html += '<span class="grade grade--' + g.cls + '">' + g.label + "</span>";
+    html += '<p class="dash__title">계약서 안전 점수 <b>' + rep.score + "</b>점</p>";
+    html += '<p class="dash__desc">위험 ' + rep.high + "건 · 주의 " + rep.warn + "건 · 빠진 보호 " + rep.missing.length + "건 반영</p>";
+    html += '<details class="score-note"><summary>점수 계산 기준</summary><p>100점에서 위험 조항 1건당 '
+      + SCORE_W.high + "점, 주의 조항 1건당 " + SCORE_W.warn + "점, 빠진 보호 조항 1건당 " + SCORE_W.missing
+      + "점을 뺍니다. 90점 이상 안전, 60점 이상 주의, 그 아래는 고위험입니다.</p></details>";
+    html += "</div></div>";
+    html += '<div class="dash__dist"><p class="dash__h">카테고리별 리스크 분포</p>' + distRows(rep.dist) + "</div>";
+    html += "</div>";
+
+    /* verdict banner (kept for continuity with v1 wording) */
     html += '<div class="verdict">';
-    html += '<span class="verdict__badge v--' + verdict + '">위험도 <b>' + badge + "</b></span>";
-    html += '<div class="verdict__body"><p class="verdict__title">' + esc(title) + '</p>';
-    html += '<p class="verdict__desc">' + esc(desc) + "</p>";
+    html += '<span class="verdict__badge v--' + g.cls + '">위험도 <b>' + g.word + "</b></span>";
+    html += '<div class="verdict__body"><p class="verdict__title">' + esc(vc.title) + "</p>";
+    html += '<p class="verdict__desc">' + esc(vc.desc) + "</p>";
     html += '<div class="counts">';
-    html += '<span class="count count--high">위험 <b>' + high + "</b></span>";
-    html += '<span class="count count--warn">주의 <b>' + warn + "</b></span>";
-    html += '<span class="count count--safe">보호 조항 <b>' + safe.length + "</b></span>";
-    html += '<span class="count">빠진 항목 <b>' + missing.length + "</b></span>";
+    html += '<span class="count count--high">위험 <b>' + rep.high + "</b></span>";
+    html += '<span class="count count--warn">주의 <b>' + rep.warn + "</b></span>";
+    html += '<span class="count count--safe">보호 조항 <b>' + rep.safe.length + "</b></span>";
+    html += '<span class="count">빠진 항목 <b>' + rep.missing.length + "</b></span>";
     html += "</div></div></div>";
 
     state.issues = [];
 
-    if (found.length){
-      html += '<div class="res-h"><h3>발견된 위험 조항 ' + found.length + "건</h3><p>문구를 누르면 수정 요청 메시지가 복사됩니다.</p></div>";
-      found.forEach(function(f, i){
-        var r = f.rule;
-        var idx = state.issues.length;
-        state.issues.push({ type: "issue", ask: r.ask });
-        html += '<article class="issue issue--' + r.level + '">';
+    /* tone selector */
+    if (rep.found.length){
+      html += '<div class="tone-bar"><p>협상 메시지 톤</p><div class="tone-seg">';
+      html += '<button class="tone-btn' + (state.tone === "soft" ? " is-on" : "") + '" type="button" data-tone="soft" aria-pressed="'
+        + (state.tone === "soft") + '">부드러운 요청</button>';
+      html += '<button class="tone-btn' + (state.tone === "firm" ? " is-on" : "") + '" type="button" data-tone="firm" aria-pressed="'
+        + (state.tone === "firm") + '">단호한 수정 요구</button>';
+      html += '</div><p class="tone-hint">카톡·문자로 그대로 보낼 수 있는 문구입니다</p></div>';
+    }
+
+    /* issues */
+    if (rep.found.length){
+      html += '<div class="res-h"><h3>발견된 위험 조항 ' + rep.found.length + "건</h3><p>교체 버튼을 누르면 원문이 바로 수정됩니다.</p></div>";
+      rep.found.forEach(function(f, fi){
+        var r = f.rule, idx = state.issues.length;
+        var soft = r.ask, firm = r.demand || r.ask;
+        state.issues.push({ kind: "issue", ruleId: r.id, soft: soft, firm: firm, text: state.tone === "firm" ? firm : soft });
+        var rk = r.risk || "balance";
+        html += '<article class="issue issue--' + r.level + '" data-rule="' + r.id + '">';
         html += '<div class="issue__top"><span class="lvl lvl--' + r.level + '">' + (r.level === "high" ? "위험 높음" : "주의") + "</span>";
+        html += '<span class="risk-tag risk--' + rk + '">' + RISK[rk].label + "</span>";
         html += '<h4 class="issue__title">' + esc(r.title) + "</h4>";
-        html += '<p class="issue__law">' + esc(r.law) + "</p></div>";
+        html += '<p class="issue__law" title="법적 근거: ' + esc(r.law) + '">' + esc(r.law) + "</p></div>";
         html += '<p class="quote">“' + esc(f.sample.replace(/\s+/g, " ").slice(0, 160)) + "”</p>";
         html += '<p class="issue__label">왜 문제인가</p><p class="issue__why">' + esc(r.why) + "</p>";
+        html += '<details class="lawbox"><summary>법적 근거 보기 <span>· ' + esc(r.law) + "</span></summary>"
+          + '<div class="lawbox__body"><p>' + esc(r.basis || r.law) + "</p>"
+          + '<p style="margin-top:7px"><a href="' + lawUrl(r.law) + '" target="_blank" rel="noopener">국가법령정보센터에서 관련 법령 찾기 →</a></p></div></details>';
         html += '<p class="issue__label">이렇게 바꾸세요</p><p class="fix">' + esc(r.fix) + "</p>";
-        html += '<p class="issue__label">상대방에게 보낼 문구</p><p class="copy-msg">' + esc(r.ask) + "</p>";
-        html += '<div class="issue__foot"><button class="btn btn--solid btn--sm" type="button" data-copy="' + idx + '">수정 요청 문구 복사</button></div>';
+        html += '<div class="issue__foot">';
+        html += '<button class="btn btn--solid btn--sm" type="button" data-replace="' + fi + '">✨ 이 조항 안전 문구로 교체</button>';
+        html += '<button class="btn btn--ghost btn--sm" type="button" data-copy="' + idx + '">문구 복사</button>';
+        html += "</div>";
+        html += '<p class="issue__label">상대방에게 보낼 문구</p><p class="copy-msg" data-msg="' + idx + '">'
+          + esc(state.issues[idx].text) + "</p>";
         html += "</article>";
       });
     }
 
-    if (missing.length){
-      html += '<div class="res-h"><h3>빠진 보호 조항 ' + missing.length + "건</h3><p>없어서 생기는 위험입니다. 특약에 추가하세요.</p></div>";
-      missing.forEach(function(r){
+    /* missing protections */
+    if (rep.missing.length){
+      html += '<div class="res-h"><h3>빠진 보호 조항 ' + rep.missing.length + "건</h3><p>없어서 생기는 위험입니다. 특약에 추가하세요.</p></div>";
+      rep.missing.forEach(function(r){
         var idx = state.issues.length;
-        var ask = "특약에 다음 문구를 추가해 주실 수 있을까요? — " + r.tip;
-        state.issues.push({ type: "missing", ask: ask });
+        var soft = "특약에 다음 내용을 추가해 주실 수 있을까요? — " + r.label + ": " + r.tip;
+        var firm = "특약에 아래 보호 조항을 추가해 주세요. 빠지면 서명할 수 없습니다. — " + r.label + ": " + r.tip;
+        state.issues.push({ kind: "missing", ruleId: r.id, soft: soft, firm: firm, text: state.tone === "firm" ? firm : soft });
         html += '<div class="missing"><div class="missing__top"><h4>' + esc(r.label) + "</h4>";
         html += '<button class="btn btn--ghost btn--sm" type="button" data-copy="' + idx + '">추가 요청 복사</button></div>';
         html += "<p>" + esc(r.tip) + "</p></div>";
       });
     }
 
-    if (safe.length){
-      html += '<div class="res-h"><h3>확인된 보호 조항 ' + safe.length + "건</h3></div><div class=\"safe-wrap\">";
-      safe.forEach(function(r){ html += '<span class="safe-chip">✓ ' + esc(r.label) + "</span>"; });
+    /* safe clauses */
+    if (rep.safe.length){
+      html += '<div class="res-h"><h3>확인된 보호 조항 ' + rep.safe.length + '건</h3></div><div class="safe-wrap">';
+      rep.safe.forEach(function(r){ html += '<span class="safe-chip">✓ ' + esc(r.label) + "</span>"; });
       html += "</div>";
     }
 
-    html += '<details class="doc"><summary>표시된 원문 보기</summary><div class="doc-body">' + renderMarks(trimmed, marks) + "</div></details>";
+    /* corrected-document actions */
+    html += '<div class="report-actions">';
+    html += '<button class="btn btn--solid" type="button" data-full-copy>📄 수정 완료된 계약서 전체 복사</button>';
+    html += '<button class="btn btn--ghost" type="button" data-print>인쇄 / PDF 저장</button>';
+    html += '<button class="btn btn--ghost" type="button" data-download>수정본 .txt 저장</button>';
+    html += "</div>";
+
+    html += '<details class="doc" open><summary>표시된 원문 보기</summary><div class="doc-body">' + renderMarks(rep.text, rep.marks) + "</div></details>";
 
     resultEl.innerHTML = html;
-    state.last = { verdict: verdict, high: high, warn: warn };
-    track("clause_check", { category: state.cat, verdict: verdict, high: high, warn: warn, missing: missing.length });
+    renderPrint(rep);
+  }
+
+  function renderPrint(rep){
+    var el = $("print-doc");
+    if (!el) return;
+    if (!rep){ el.innerHTML = ""; return; }
+    var g = GRADE[rep.grade], d = new Date();
+    var stamp = d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+    var h = "";
+    h += '<div class="p-top"><div><p class="p-brand">MonoMint · ClauseGuard</p><h1 class="p-title">계약서 안전 검토 리포트</h1></div>'
+      + '<div class="p-meta"><p>' + stamp + " 기준</p><p>" + esc(DB[rep.cat].label) + "</p></div></div>";
+    h += '<div class="p-score"><span class="p-score__num">' + rep.score + '</span><span class="p-score__unit">/ 100</span>'
+      + '<span class="p-score__grade">' + g.label + "</span>"
+      + '<p class="p-score__line">위험 ' + rep.high + "건 · 주의 " + rep.warn + "건 · 빠진 보호 조항 " + rep.missing.length + "건</p></div>";
+    h += '<h2 class="p-h2">리스크 분포</h2><table class="p-table"><tbody>';
+    ["balance", "money", "rights"].forEach(function(k){
+      h += "<tr><th>" + RISK[k].label + "</th><td>" + (rep.dist[k] || 0) + "건</td></tr>";
+    });
+    h += "</tbody></table>";
+
+    if (rep.found.length){
+      h += '<h2 class="p-h2">위험 조항 ' + rep.found.length + "건</h2>";
+      rep.found.forEach(function(f, i){
+        var r = f.rule;
+        h += '<div class="p-issue"><p class="p-issue__top"><b>' + (i + 1) + ". " + esc(r.title) + "</b><span>"
+          + (r.level === "high" ? "위험" : "주의") + "</span></p>";
+        h += '<p class="p-quote">“' + esc(f.sample.replace(/\s+/g, " ").slice(0, 240)) + "”</p>";
+        h += "<p><b>문제점</b> " + esc(r.why) + "</p>";
+        h += "<p><b>권장 수정 문구</b> " + esc(r.fix) + "</p>";
+        h += '<p class="p-law">근거: ' + esc(r.law) + "</p></div>";
+      });
+    }
+    if (rep.missing.length){
+      h += '<h2 class="p-h2">빠진 보호 조항 ' + rep.missing.length + "건</h2><ul class=\"p-list\">";
+      rep.missing.forEach(function(r){ h += "<li><b>" + esc(r.label) + "</b> — " + esc(r.tip) + "</li>"; });
+      h += "</ul>";
+    }
+    if (rep.safe.length){
+      h += '<h2 class="p-h2">확인된 보호 조항</h2><ul class="p-list">';
+      rep.safe.forEach(function(r){ h += "<li>" + esc(r.label) + "</li>"; });
+      h += "</ul>";
+    }
+    h += '<p class="p-note">이 리포트는 문장 패턴 검사 결과입니다. 계약의 효력이나 손해배상 여부를 판단하지 않으며 법률 자문을 대신하지 않습니다. 금액이 크거나 분쟁 중인 사안은 변호사·공인노무사와 상담하세요.</p>';
+    h += '<p class="p-foot">MonoMint ClauseGuard · monomint-lab.github.io/Monomint.ReviewReply · 입력한 계약 문구는 서버로 전송되지 않고 이 브라우저에서만 검사되었습니다.</p>';
+    el.innerHTML = h;
+  }
+
+  /* ============ run ============ */
+  function runCheck(save){
+    var rep = analyze(ta.value);
+    state.report = rep;
+    if (!rep){
+      resultEl.innerHTML = '<p class="empty">검사할 문구가 없습니다. 계약서 특약을 붙여넣거나 위의 예시 문구를 눌러 보세요.</p>';
+      state.last = null;
+      renderPrint(null);
+      return;
+    }
+    renderReport(rep);
+    state.last = { verdict: rep.grade, high: rep.high, warn: rep.warn, score: rep.score };
+    if (save) pushHist(rep);
+    track("clause_check", { category: state.cat, verdict: rep.grade, score: rep.score, high: rep.high, warn: rep.warn, missing: rep.missing.length });
+  }
+
+  /* ============ safe replacement ============ */
+  // Expand a match to the clause that contains it: the whole line when the line holds
+  // nothing but this rule (a contract special-stipulation line), otherwise the sentence.
+  function sentenceSpan(text, start, end){
+    var back = start, maxBack = 30;
+    while (back > 0 && start - back < maxBack){
+      var ch = text.charAt(back - 1);
+      if (ch === "." || ch === "\n" || ch === "。" || ch === "!" || ch === "?" || ch === "," || ch === ";" || ch === "·") break;
+      back--;
+    }
+    var fwd = end, maxFwd = 12;
+    while (fwd < text.length && fwd - end < maxFwd){
+      var c = text.charAt(fwd);
+      if (c === "." || c === "\n" || c === "。" || c === "!" || c === "?"){
+        if (c === ".") fwd++;
+        break;
+      }
+      fwd++;
+    }
+    if (fwd - end >= maxFwd) fwd = end;
+    return { start: back, end: fwd };
+  }
+
+  function spanForHit(text, hit, all){
+    var ls = text.lastIndexOf("\n", hit.start - 1) + 1;
+    var le = text.indexOf("\n", hit.end);
+    if (le === -1) le = text.length;
+    var sharesLine = all.some(function(o){
+      return o.rule.id !== hit.rule.id && o.start >= ls && o.end <= le;
+    });
+    if (!sharesLine && le - ls <= 200 && !/\n|\r/.test(text.slice(ls, le))) return { start: ls, end: le };
+    return sentenceSpan(text, hit.start, hit.end);
+  }
+
+  function replaceIssue(fi){
+    var rep = state.report;
+    if (!rep) return;
+    var item = rep.found[fi];
+    if (!item) return;
+    var text = ta.value.replace(/\r\n/g, "\n");
+    var all = collect(text, DB[state.cat].rules);
+    var mine = all.filter(function(h){ return h.rule.id === item.rule.id; });
+    if (!mine.length){ toast("교체할 문구를 찾지 못했습니다. 원문을 확인해 주세요."); return; }
+
+    var spans = mine.map(function(h){ return spanForHit(text, h, all); })
+      .sort(function(a, b){ return a.start - b.start; });
+    var merged = [];
+    spans.forEach(function(s){
+      var last = merged[merged.length - 1];
+      if (last && s.start <= last.end) last.end = Math.max(last.end, s.end);
+      else merged.push({ start: s.start, end: s.end });
+    });
+
+    var out = text;
+    merged.slice().reverse().forEach(function(s){
+      var indent = (text.slice(s.start, s.end).match(/^[ \t]*/) || [""])[0];
+      out = out.slice(0, s.start) + indent + item.rule.fix + out.slice(s.end);
+    });
+    ta.value = out;
+    updateCount();
+    runCheck(false);
+    var ph = /○/.test(item.rule.fix) ? " ○○ 자리는 금액·기한을 채워 넣으세요." : "";
+    toast("안전 문구로 교체했습니다." + ph);
+    track("safe_fix", { category: state.cat, rule: item.rule.id });
+  }
+
+  /* ============ tone ============ */
+  function applyTone(tone){
+    state.tone = tone;
+    resultEl.querySelectorAll(".tone-btn").forEach(function(b){
+      var on = b.getAttribute("data-tone") === tone;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    state.issues.forEach(function(it, i){
+      if (!it) return;
+      it.text = tone === "firm" ? it.firm : it.soft;
+      var el = resultEl.querySelector('[data-msg="' + i + '"]');
+      if (el) el.textContent = it.text;
+    });
+    if (state.report) renderPrint(state.report);
+    track("tone_switch", { tone: tone, category: state.cat });
+  }
+
+  /* ============ history ============ */
+  function loadHist(){
+    try{ return JSON.parse(localStorage.getItem(HIST_KEY) || "[]") || []; }catch(e){ return []; }
+  }
+  function saveHist(list){
+    try{ localStorage.setItem(HIST_KEY, JSON.stringify(list.slice(0, 5))); }catch(e){}
+  }
+  function pushHist(rep){
+    if (!rep || !rep.text.trim()) return;
+    var list = loadHist();
+    var head = list[0];
+    if (head && head.text === rep.text.slice(0, 8000) && head.cat === rep.cat){
+      head.ts = Date.now(); head.score = rep.score; head.grade = rep.grade;
+      head.high = rep.high; head.warn = rep.warn; head.missing = rep.missing.length;
+    } else {
+      list.unshift({
+        ts: Date.now(), cat: rep.cat, score: rep.score, grade: rep.grade,
+        high: rep.high, warn: rep.warn, missing: rep.missing.length, text: rep.text.slice(0, 8000)
+      });
+    }
+    saveHist(list);
+    renderHist();
+  }
+  function stampOf(ts){
+    var d = new Date(ts);
+    return pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+  }
+  function renderHist(){
+    var list = loadHist(), ul = $("hist-list");
+    if (!ul) return;
+    if (!list.length){
+      ul.innerHTML = '<li class="hist__empty">아직 검토 이력이 없습니다. 검사하면 최근 5건까지 여기에 남습니다.</li>';
+      return;
+    }
+    ul.innerHTML = list.map(function(it, i){
+      var g = GRADE[it.grade] || GRADE.warn;
+      var label = (DB[it.cat] && DB[it.cat].label) || it.cat;
+      return "<li><span class=\"hist__meta\"><b>" + esc(label) + "</b> · " + stampOf(it.ts)
+        + ' <span class="hist__score hs--' + g.cls + '">' + it.score + "점 · " + g.label + "</span>"
+        + ' <span style="color:var(--dim);font-size:11.5px">위험 ' + (it.high || 0) + " · 빠진 보호 " + (it.missing || 0) + "</span></span>"
+        + '<button class="btn btn--ghost btn--sm" type="button" data-hist="' + i + '">불러오기</button></li>';
+    }).join("");
+  }
+
+  /* ============ export ============ */
+  function downloadTxt(){
+    var text = ta.value;
+    if (!text.trim()){ toast("저장할 계약서가 없습니다."); return; }
+    var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "clauseguard-수정본-" + pad2(new Date().getMonth() + 1) + pad2(new Date().getDate()) + ".txt";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 3000);
+    toast("수정본을 .txt 파일로 저장했습니다.");
+    track("download_txt", { category: state.cat });
   }
 
   /* ============ tabs ============ */
@@ -1271,6 +1736,8 @@
     $("cat-hint").textContent = DB[cat].hint;
     resultEl.innerHTML = "";
     state.last = null;
+    state.report = null;
+    renderPrint(null);
     document.getElementById("panel-checker").setAttribute("aria-labelledby", "tab-" + cat);
     ta.placeholder = DB[cat].presets[0].split("\n")[0] + "\n" + (DB[cat].presets[0].split("\n")[1] || "");
     if (focusInput) ta.focus();
@@ -1298,7 +1765,7 @@
       var p = DB[state.cat].presets[Number(b.getAttribute("data-preset"))] || "";
       ta.value = p;
       updateCount();
-      runCheck();
+      runCheck(true);
       track("select_preset", { category: state.cat, preset: b.getAttribute("data-preset") });
       resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
     });
@@ -1307,7 +1774,7 @@
   function updateCount(){ $("char-count").textContent = ta.value.length.toLocaleString("ko-KR") + "자"; }
   ta.addEventListener("input", updateCount);
   $("run").addEventListener("click", function(){
-    runCheck();
+    runCheck(true);
     if (state.last) track("run_click", { category: state.cat, verdict: state.last.verdict });
     resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
   });
@@ -1316,14 +1783,76 @@
     updateCount();
     resultEl.innerHTML = "";
     state.last = null;
+    state.report = null;
+    renderPrint(null);
     ta.focus();
   });
+
+  /* file import — read in the browser, never uploaded */
+  $("file-input").addEventListener("change", function(e){
+    var f = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (!f) return;
+    if (f.size > 3 * 1024 * 1024){ toast("파일이 너무 큽니다. 3MB 이하 텍스트 파일을 써 주세요."); return; }
+    var reader = new FileReader();
+    reader.onload = function(){
+      var text = String(reader.result || "").replace(/\r\n/g, "\n");
+      var cut = text.length > 20000;
+      ta.value = cut ? text.slice(0, 20000) : text;
+      updateCount();
+      runCheck(true);
+      toast(f.name + " 불러왔습니다" + (cut ? " (20,000자까지만 검사)" : ""));
+      track("load_file", { category: state.cat, size: f.size });
+      resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    reader.onerror = function(){ toast("파일을 읽지 못했습니다. 인코딩(UTF-8)을 확인해 주세요."); };
+    reader.readAsText(f, "utf-8");
+  });
+
+  /* result interactions: replace / copy / tone / print / export */
   resultEl.addEventListener("click", function(e){
+    var toneBtn = e.target.closest("[data-tone]");
+    if (toneBtn){ applyTone(toneBtn.getAttribute("data-tone")); return; }
+    var rep = e.target.closest("[data-replace]");
+    if (rep){ replaceIssue(Number(rep.getAttribute("data-replace"))); return; }
+    if (e.target.closest("[data-full-copy]")){
+      if (!ta.value.trim()){ toast("복사할 계약서가 없습니다."); return; }
+      copyText(ta.value, null, "copy_full", "수정된 계약서 전체를 복사했습니다. 문서에 붙여넣으세요.");
+      return;
+    }
+    if (e.target.closest("[data-print]")){
+      if (state.report) renderPrint(state.report);
+      track("print_report", { category: state.cat, score: state.report ? state.report.score : null });
+      setTimeout(function(){ window.print(); }, 60);
+      return;
+    }
+    if (e.target.closest("[data-download]")){ downloadTxt(); return; }
     var b = e.target.closest("[data-copy]");
     if (!b) return;
     var i = Number(b.getAttribute("data-copy"));
     var item = state.issues[i];
-    if (item) copyText(item.ask, b);
+    if (item) copyText(item.text, b);
+  });
+
+  /* history list */
+  $("hist-list").addEventListener("click", function(e){
+    var b = e.target.closest("[data-hist]");
+    if (!b) return;
+    var list = loadHist(), it = list[Number(b.getAttribute("data-hist"))];
+    if (!it) return;
+    if (it.cat && DB[it.cat] && it.cat !== state.cat) setCat(it.cat);
+    ta.value = it.text || "";
+    updateCount();
+    runCheck(false);
+    renderHist();
+    toast("이전 검토 이력을 불러왔습니다.");
+    track("history_load", { category: it.cat });
+    resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  $("hist-clear").addEventListener("click", function(){
+    saveHist([]);
+    renderHist();
+    toast("검토 이력을 비웠습니다.");
   });
 
   /* ============ checklist ============ */
@@ -1366,7 +1895,7 @@
     boxes.forEach(function(b){ if (b.checked) on++; });
     $("cl-progress-text").textContent = on + " / " + boxes.length + " 확인";
     $("cl-bar").style.width = boxes.length ? Math.round(on / boxes.length * 100) + "%" : "0%";
-    var bar = document.querySelector(".bar");
+    var bar = $("cl-panel").querySelector(".bar");
     if (bar) bar.setAttribute("aria-valuenow", on);
   }
   $("cl-list").addEventListener("change", function(e){
@@ -1394,8 +1923,9 @@
   /* ============ boot ============ */
   setCat("rent");
   renderCl("rent");
+  renderHist();
   updateCount();
-  track("view_tool", { tool: "clauseguard" });
+  track("view_tool", { tool: "clauseguard", version: "2.0" });
 })();
 </script>
 </body>

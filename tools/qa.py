@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import threading
 import time
 import urllib.request
@@ -130,6 +131,26 @@ JS_TAPS = """
     if (r.height < 43.5) bad.push({tag: el.tagName, cls: el.className.toString().slice(0, 40), h: Math.round(r.height), txt: (el.textContent || '').trim().slice(0, 24)});
   });
   return bad;
+}
+"""
+
+# v2.0 dashboard: score gauge, grade badge, risk distribution, tone, legal-basis toggles.
+JS_DASH = """
+() => {
+  const q = (s) => document.querySelector(s);
+  const txt = (el) => el ? el.textContent.replace(/\\s+/g, ' ').trim() : '';
+  return {
+    gauge: !!q('.gauge'),
+    ring: !!q('.gauge__val'),
+    score: txt(q('.gauge__num')),
+    grade: txt(q('.grade')),
+    bars: [...document.querySelectorAll('.dist-row .bar i')].map((b) => b.style.width),
+    dist: [...document.querySelectorAll('.dist-row')].map(txt),
+    toneBtns: document.querySelectorAll('.tone-btn').length,
+    lawbox: document.querySelectorAll('.lawbox').length,
+    issues: document.querySelectorAll('.issue').length,
+    actions: [...document.querySelectorAll('.report-actions button')].map(txt),
+  };
 }
 """
 
@@ -259,6 +280,135 @@ def main():
                     toast_on = page.locator(".toast.on").count() > 0
                     rep.add("수정 요청 문구 1클릭 복사", toast_on and ("수정" in clip or "특약" in clip or "안녕하세요" in clip),
                             f"클립보드 {len(clip)}자 / 토스트={toast_on}")
+
+                    # ---------- v2.0 features ----------
+                    page.evaluate(JS_CASE, ["rent", 0])
+                    page.wait_for_timeout(250)
+                    dash = page.evaluate(JS_DASH)
+                    score_ok = dash["score"].isdigit() and 0 <= int(dash["score"]) <= 100
+                    rep.add("v2 안전 점수 게이지(0~100)", dash["gauge"] and dash["ring"] and score_ok, f"{dash['score']}점")
+                    rep.add("v2 등급 배지", any(k in dash["grade"] for k in ("안전", "주의", "고위험")), dash["grade"])
+                    rep.add("v2 리스크 분포 3종 바", len(dash["bars"]) >= 3 and any(b not in ("", "0%", "0px") for b in dash["bars"]),
+                            " / ".join(dash["dist"]))
+                    rep.add("v2 조항별 법적 근거 토글", dash["lawbox"] == dash["issues"] and dash["issues"] > 0,
+                            f"법적근거 {dash['lawbox']}개 / 조항 {dash['issues']}개")
+                    rep.add("v2 협상 톤 버튼 2종", dash["toneBtns"] == 2, f"{dash['toneBtns']}개")
+                    rep.add("v2 리포트 액션 3종", len(dash["actions"]) == 3, " | ".join(dash["actions"]))
+
+                    page.locator(".lawbox summary").first.click()
+                    page.wait_for_timeout(150)
+                    law_open = page.evaluate("() => !!document.querySelector('.lawbox[open]')")
+                    law_body = page.locator(".lawbox[open] .lawbox__body").first.inner_text() if law_open else ""
+                    rep.add("v2 법적 근거 상세 열림", law_open and len(law_body) > 40, f"{len(law_body)}자")
+                    bad_taps_rep = page.evaluate(JS_TAPS)
+                    rep.add("v2 결과 화면 탭 영역 44px", not bad_taps_rep,
+                            "; ".join(f"{b['tag']}.{b['cls']}:{b['h']}px({b['txt']})" for b in bad_taps_rep[:6]))
+
+                    # tone switch changes the outgoing message and the copied text
+                    soft_msg = page.locator(".copy-msg").first.inner_text()
+                    page.locator('.tone-btn[data-tone="firm"]').click()
+                    page.wait_for_timeout(150)
+                    firm_msg = page.locator(".copy-msg").first.inner_text()
+                    page.locator("[data-copy]").first.click()
+                    page.wait_for_timeout(220)
+                    tone_clip = page.evaluate("() => navigator.clipboard.readText()")
+                    rep.add("v2 톤 전환(부드러운 요청≠단호한 요구)", soft_msg != firm_msg and len(firm_msg) > 20,
+                            f"부드러움 {len(soft_msg)}자 / 단호 {len(firm_msg)}자")
+                    rep.add("v2 선택한 톤으로 복사", tone_clip.strip() == firm_msg.strip(), f"{len(tone_clip)}자")
+                    page.locator('.tone-btn[data-tone="soft"]').click()
+                    page.wait_for_timeout(120)
+
+                    # safe replacement rewrites the source text in place
+                    before_txt = page.input_value("#clause-input")
+                    n_before = page.locator(".issue").count()
+                    fix_txt = page.locator(".issue .fix").first.inner_text().strip()
+                    quote_txt = page.locator(".issue .quote").first.inner_text().strip().strip("“”")
+                    page.locator("[data-replace]").first.click()
+                    page.wait_for_timeout(320)
+                    after_txt = page.input_value("#clause-input")
+                    n_after = page.locator(".issue").count()
+                    replaced_ok = (after_txt != before_txt and n_after < n_before
+                                   and fix_txt[:14] in after_txt and quote_txt[:14] not in after_txt)
+                    rep.add("v2 원문 실시간 안전 치환", replaced_ok,
+                            f"조항 {n_before}→{n_after}건 / {len(before_txt)}→{len(after_txt)}자")
+                    toast_txt = page.locator(".toast.on").inner_text() if page.locator(".toast.on").count() else ""
+                    rep.add("v2 치환 안내 토스트", "교체" in toast_txt, toast_txt[:40])
+
+                    # full corrected contract copy
+                    page.locator("[data-full-copy]").click()
+                    page.wait_for_timeout(250)
+                    full_clip = page.evaluate("() => navigator.clipboard.readText()")
+                    cur_val = page.input_value("#clause-input")
+                    rep.add("v2 수정 완료 계약서 전체 복사",
+                            len(full_clip) > 100 and full_clip.strip() == cur_val.strip(),
+                            f"클립보드 {len(full_clip)}자 / 원문 {len(cur_val)}자")
+
+                    # every risky clause must be fixable, and fixing must converge (no self-matching fix text)
+                    for cat, idx in (("rent", 0), ("gig", 0), ("work", 0)):
+                        page.evaluate(JS_CASE, [cat, idx])
+                        page.wait_for_timeout(250)
+                        start_n = page.locator(".issue").count()
+                        clicks, stuck = 0, ""
+                        for _ in range(18):
+                            if page.locator("[data-replace]").count() == 0:
+                                break
+                            prev = page.input_value("#clause-input")
+                            page.locator("[data-replace]").first.click()
+                            page.wait_for_timeout(120)
+                            clicks += 1
+                            if page.input_value("#clause-input") == prev:
+                                stuck = page.locator(".issue__title").first.inner_text()
+                                break
+                        left = page.locator(".issue").count()
+                        rep.add(f"v2 안전 치환 수렴 {cat}#{idx}", left == 0 and not stuck,
+                                f"{start_n}건 → {left}건 / {clicks}클릭" + (f" / 멈춤={stuck}" if stuck else ""))
+
+                    # .txt import through FileReader (no upload)
+                    sample = os.path.join(tempfile.gettempdir(), "clauseguard-qa.txt")
+                    with open(sample, "w", encoding="utf-8") as fh:
+                        fh.write("임대인은 계약 종료 시 보증금 반환에 대한 책임을 지지 않는다.\n"
+                                 "모든 수리 및 보수 비용은 임차인 부담으로 한다.\n"
+                                 "임차인은 계약갱신요구권을 포기한다.\n")
+                    page.set_input_files("#file-input", sample)
+                    page.wait_for_timeout(500)
+                    loaded = page.input_value("#clause-input")
+                    rep.add("v2 .txt 계약서 불러오기", "반환에 대한 책임" in loaded and "갱신요구권" in loaded, f"{len(loaded)}자")
+
+                    # review history (localStorage, latest 5)
+                    hist_n = page.evaluate("() => JSON.parse(localStorage.getItem('clauseguard.history.v1') || '[]').length")
+                    rep.add("v2 검토 이력 저장(최근 5건)", 1 <= hist_n <= 5, f"{hist_n}건")
+                    page.reload(wait_until="load")
+                    page.wait_for_timeout(400)
+                    hist_rows = page.locator("#hist-list li:not(.hist__empty)").count()
+                    rep.add("v2 이력 새로고침 후 유지", hist_rows >= 1, f"{hist_rows}행")
+                    page.locator("[data-hist]").first.click()
+                    page.wait_for_timeout(400)
+                    rep.add("v2 이력에서 다시 불러오기", len(page.input_value("#clause-input")) > 20,
+                            f"{len(page.input_value('#clause-input'))}자")
+
+                    # printable / PDF report
+                    page.evaluate(JS_CASE, ["rent", 0])
+                    page.wait_for_timeout(300)
+                    pdoc = page.locator("#print-doc").inner_text()
+                    rep.add("v2 인쇄 리포트 생성",
+                            "계약서 안전 검토 리포트" in pdoc and "위험 조항" in pdoc and len(pdoc) > 500,
+                            f"{len(pdoc)}자")
+                    page.emulate_media(media="print")
+                    print_vis = page.evaluate("() => getComputedStyle(document.querySelector('#print-doc')).display")
+                    app_hidden = page.evaluate("() => getComputedStyle(document.querySelector('main section')).display")
+                    rep.add("v2 인쇄 모드에서 앱 화면 숨김", print_vis == "block" and app_hidden == "none",
+                            f"print-doc={print_vis} / main section={app_hidden}")
+                    pdf = page.pdf(format="A4", print_background=True)
+                    rep.add("v2 PDF 렌더", len(pdf) > 20000, f"{len(pdf)} bytes")
+                    with open(os.path.join(SHOTS, "monomint-reviewreply-v2-report.pdf"), "wb") as fh:
+                        fh.write(pdf)
+                    page.emulate_media(media="screen")
+                    page.wait_for_timeout(150)
+
+                    page.evaluate(JS_CASE, ["rent", 0])
+                    page.wait_for_timeout(300)
+                    page.screenshot(path=os.path.join(SHOTS, "monomint-reviewreply-v2-390.png"), full_page=True)
+                    shots.append(os.path.join(SHOTS, "monomint-reviewreply-v2-390.png"))
 
                     # checklist persistence
                     page.reload(wait_until="load")
