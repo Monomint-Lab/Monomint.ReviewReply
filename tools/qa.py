@@ -408,7 +408,8 @@ def main():
                     page.evaluate(JS_CASE, ["rent", 0])
                     page.wait_for_timeout(300)
                     # a full-page capture would stamp the sticky header mid-image; unpin it for the shot only
-                    page.evaluate("() => { const t = document.querySelector('.top'); if (t) t.style.position = 'static'; }")
+                    page.evaluate("() => { const t = document.querySelector('.top'); if (t) t.style.position = 'static';"
+                                  " const s = document.querySelector('.toast'); if (s) s.classList.remove('on'); }")
                     page.screenshot(path=os.path.join(SHOTS, "monomint-reviewreply-v2-390.png"), full_page=True)
                     page.evaluate("() => { const t = document.querySelector('.top'); if (t) t.style.position = ''; }")
                     shots.append(os.path.join(SHOTS, "monomint-reviewreply-v2-390.png"))
