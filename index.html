@@ -233,7 +233,7 @@
     }
 
     async function callGemini(key, prompt) {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(key)}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.5, maxOutputTokens: 360 } })
@@ -281,7 +281,7 @@
       const prompt = buildPrompt(review, biz, rating, tone, alt ? " 이전과는 다른 표현으로 작성하세요." : "");
       const list = [
         { k: $("geminiKey").value.trim(), fn: () => callGemini($("geminiKey").value.trim(), prompt) },
-        { k: $("groqKey").value.trim(), fn: () => callOpenAI("https://api.groq.com/openai/v1/chat/completions", $("groqKey").value.trim(), "llama-3.1-8b-instant", "Groq", prompt) },
+        { k: $("groqKey").value.trim(), fn: () => callOpenAI("https://api.groq.com/openai/v1/chat/completions", $("groqKey").value.trim(), "openai/gpt-oss-20b", "Groq", prompt) },
         { k: $("openrouterKey").value.trim(), fn: () => callOpenAI("https://openrouter.ai/api/v1/chat/completions", $("openrouterKey").value.trim(), "openrouter/free", "OpenRouter", prompt, { "HTTP-Referer": location.href }) }
       ].filter((x) => x.k.length > 0);
 
