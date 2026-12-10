@@ -243,6 +243,17 @@
       return { ...parseJson(d?.candidates?.[0]?.content?.parts?.[0]?.text || ""), provider: "Gemini" };
     }
 
+        async function callMonomintProxy(prompt) {
+      const r = await fetch("https://monomint-ai-proxy.monomint-lab.workers.dev", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt })
+      });
+      if (!r.ok) throw new Error(`공용 AI 오류(${r.status})`);
+      const d = await r.json();
+      return d.text || "";
+    }
+
     async function callOpenAI(url, key, model, name, prompt, extra = {}) {
       const r = await fetch(url, {
         method: "POST",
@@ -283,7 +294,7 @@
         { k: $("geminiKey").value.trim(), fn: () => callGemini($("geminiKey").value.trim(), prompt) },
         { k: $("groqKey").value.trim(), fn: () => callOpenAI("https://api.groq.com/openai/v1/chat/completions", $("groqKey").value.trim(), "openai/gpt-oss-20b", "Groq", prompt) },
         { k: $("openrouterKey").value.trim(), fn: () => callOpenAI("https://openrouter.ai/api/v1/chat/completions", $("openrouterKey").value.trim(), "openrouter/free", "OpenRouter", prompt, { "HTTP-Referer": location.href }) }
-      ].filter((x) => x.k.length > 0);
+      ].filter((x) => x.k.length > 0).concat([{ k: "proxy", fn: async () => ({ reply: await callMonomintProxy(prompt), provider: "MonoMint 공용 AI" }) }]);
 
       $("genBtn").disabled = true;
       showStatus("답글을 만들고 있습니다...", "ok");
