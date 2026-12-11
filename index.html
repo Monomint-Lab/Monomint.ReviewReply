@@ -364,10 +364,19 @@
     faqBlogLink.style.borderRadius = 'var(--r)';
     faqBlogLink.innerHTML = '<div style="font-size:14px;color:var(--ink);font-weight:700;margin-bottom:8px;">계약 관련 법률 상식 및 분쟁 대응 가이드</div><p style="font-size:13px;color:var(--soft);line-height:1.6;margin-bottom:12px;">고객 응대 및 리뷰 분쟁 시 발생할 수 있는 계약 불이행, 손해배상 책임, 전자상거래법 및 공정거래위원회 표준약관 준수 사항을 확인하세요.</p><a href="https://github.com/Monomint-Lab" target="_blank" rel="noopener" style="font-size:13px;color:var(--mint);text-decoration:underline;">관련 법률 블로그 바로가기</a>';
 
+    const precedentSummary = document.createElement('div');
+    precedentSummary.style.marginTop = '16px';
+    precedentSummary.style.padding = '16px';
+    precedentSummary.style.background = 'var(--bg-2)';
+    precedentSummary.style.border = '1px solid var(--line)';
+    precedentSummary.style.borderRadius = 'var(--r)';
+    precedentSummary.innerHTML = '<div style="font-size:14px;color:var(--ink);font-weight:700;margin-bottom:8px;">관련 판례 요약</div><p style="font-size:13px;color:var(--soft);line-height:1.6;margin-bottom:12px;">소비자 리뷰에 대한 사업자의 사실 적시 대응은 비방 목적이 없고 공공의 이익을 위한 경우 위법성조각사유에 해당할 수 있다는 판례가 있습니다. 단, 과도한 개인정보 노출이나 모욕적 표현은 명예훼손에 해당할 수 있으므로 객관적 사실 중심의 응대가 요구됩니다.</p>';
+
     const container = document.querySelector('.shell');
     if (container) {
       container.appendChild(box);
       container.appendChild(faqBlogLink);
+      container.appendChild(precedentSummary);
     }
   });
 </script>
