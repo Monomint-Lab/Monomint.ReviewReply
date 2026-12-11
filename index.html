@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#060809">
 
-<title>계약서 독소조항 체크기 ClauseGuard — 전월세·외주·알바 특약 위험도 검사 | MonoMint</title>
-<meta name="description" content="전·월세 특약, 프리랜서 외주 계약, 알바 근로계약서 문구를 붙여넣으면 브라우저 안에서 독소조항을 찾아 100점 만점 안전 점수·리스크 분포·법적 근거·안전 문구 교체까지 정리하고 PDF 리포트로 저장합니다. 회원가입 없이 무료, 입력한 문구는 서버로 전송되지 않습니다.">
+<title>리뷰 답글 생성기 — 고객 리뷰 대응 문구 작성 | MonoMint</title>
+<meta name="description" content="긍정 리뷰, 부정 리뷰, 별점 테러에 대응하는 정중하고 명확한 답글 문구를 브라우저에서 즉시 생성합니다. 회원가입 없이 무료, 입력한 내용은 서버로 전송되지 않습니다.">
 <meta name="author" content="MonoMint by Carpe.diem">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://monomint-lab.github.io/Monomint.ReviewReply/">
@@ -14,20 +14,18 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MonoMint">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="계약서 독소조항 체크기 ClauseGuard — 서명 전 3분 점검">
-<meta property="og:description" content="전월세 특약·외주 용역·알바 근로계약서의 위험 문구를 브라우저에서 검사하고, 안전 점수·법적 근거·안전 문구 교체·PDF 리포트까지 한 번에.">
+<meta property="og:title" content="리뷰 답글 생성기 — 고객 리뷰 대응 문구 작성">
+<meta property="og:description" content="긍정, 부정, 별점 테러 리뷰에 대응하는 정중하고 명확한 답글 문구를 브라우저에서 즉시 생성합니다.">
 <meta property="og:url" content="https://monomint-lab.github.io/Monomint.ReviewReply/">
 <meta property="og:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="계약서 독소조항 체크기 ClauseGuard | MonoMint">
-<meta name="twitter:description" content="붙여넣으면 위험 문구·위험도·수정 요청 문구를 한 번에. 입력값은 서버로 가지 않습니다.">
+<meta name="twitter:title" content="리뷰 답글 생성기 | MonoMint">
+<meta name="twitter:description" content="고객 리뷰에 대응하는 정중하고 명확한 답글 문구를 브라우저에서 즉시 생성합니다.">
 <meta name="twitter:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
 
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="apple-touch-icon" href="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-192.png">
 
-<!-- Google Analytics 4 — page views and anonymous tool events only.
-     Contract text typed into the checker is never sent anywhere, including here. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -36,79 +34,12 @@
   gtag('config', 'G-SLP33NQ8TS');
 </script>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebApplication",
-      "name": "ClauseGuard — 계약서 독소조항 체크기",
-      "url": "https://monomint-lab.github.io/Monomint.ReviewReply/",
-      "applicationCategory": "BusinessApplication",
-      "softwareVersion": "2.0",
-      "operatingSystem": "Web",
-      "browserRequirements": "모던 브라우저(자바스크립트 필요)",
-      "inLanguage": "ko",
-      "isAccessibleForFree": true,
-      "description": "전·월세 부동산 특약, 프리랜서·외주 용역 계약, 근로·알바 계약서 문구를 브라우저 안에서 검사해 위험도와 수정 요청 문구를 제시하는 무료 도구.",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
-      "publisher": { "@type": "Organization", "name": "MonoMint", "url": "https://monomint-lab.github.io/" }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "MonoMint", "item": "https://monomint-lab.github.io/" },
-        { "@type": "ListItem", "position": 2, "name": "계약서 독소조항 체크기", "item": "https://monomint-lab.github.io/Monomint.ReviewReply/" }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "계약서 특약이 불리하면 무효인가요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "불리하다는 이유만으로 무효는 아닙니다. 다만 강행규정을 피해 가거나 임차인·근로자에게 불리하게 정한 특약은 효력이 없습니다. 주택임대차보호법 제10조는 이 법에 반하는 특약 중 임차인에게 불리한 부분의 효력을 부정하고, 근로기준법 제15조는 최저기준보다 낮은 근로조건을 무효로 봅니다. 프리랜서 계약에는 약관의 규제에 관한 법률과 민법 제103조·제104조가 적용될 수 있습니다. 다만 무효를 주장하려면 분쟁 절차를 거쳐야 하므로 서명 전에 문구를 고치는 편이 훨씬 적은 비용으로 끝납니다." }
-        },
-        {
-          "@type": "Question",
-          "name": "전세 계약에서 꼭 넣어야 하는 특약은 무엇인가요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "보증금 반환 기한과 방법(예: 계약 종료일로부터 14일 이내 계좌 이체), 선순위 근저당과 채권최고액 고지 및 이를 넘을 때의 해제권, 수선·보수 부담 주체, 전입신고와 확정일자 협조, 전세보증금반환보증 가입 협조, 관리비 항목과 인상 기준을 넣습니다. 잔금과 동시에 근저당을 말소한다는 조건도 함께 적어 두면 좋습니다." }
-        },
-        {
-          "@type": "Question",
-          "name": "외주 계약에서 저작권은 어디까지 넘겨야 하나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "기본은 최종 납품물에 한정하는 것입니다. 저작권법 제45조에 따라 저작재산권은 양도할 수 있지만 범위를 적지 않으면 다툼이 생깁니다. 납품물의 사용 범위(매체·기간·지역), 2차적저작물작성권 포함 여부, 작업 과정의 소스·프레임워크·사전 제작물의 권리, 포트폴리오 게시 허용 여부, 양도 대가를 따로 적으세요. 모든 결과물의 모든 권리를 영구히 넘기는 문구는 피하는 편이 좋습니다." }
-        },
-        {
-          "@type": "Question",
-          "name": "알바인데 포괄임금제라 주휴수당이 없다고 합니다.",
-          "acceptedAnswer": { "@type": "Answer", "text": "포괄임금 약정이 있어도 주휴수당은 별개로 계산되어야 합니다. 주휴수당은 1주 15시간 이상 근로하고 소정근로일을 개근하면 발생하며(근로기준법 제55조, 같은 법 시행령 제30조), 월급이 주휴수당을 포함한다고 적혀 있어도 실제 지급액이 법정액보다 적으면 차액을 청구할 수 있습니다. 수당 일체 포함 문구만 있고 산정 내역이 없으면 약정의 근거로 쓰이기 어렵습니다." }
-        },
-        {
-          "@type": "Question",
-          "name": "이미 서명한 계약서도 나중에 바꿀 수 있나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "양쪽이 합의하면 언제든 바꿀 수 있습니다. 구두 합의보다는 변경 합의서를 만들어 조항 번호와 바뀐 문구를 적고 양쪽 서명·날인을 남기세요. 카카오톡으로 합의한 내용도 증거가 되지만 나중에 말이 달라지는 것을 막으려면 문서가 낫습니다. 상대가 응하지 않으면 무효나 감액을 주장하는 분쟁이 되므로, 서명 전에 고치는 것이 목적입니다." }
-        },
-        {
-          "@type": "Question",
-          "name": "계약서에 도장 찍기 전 확인 순서는 어떻게 되나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "첫째, 등기부등본 갑구·을구로 소유자와 선순위 권리를 확인합니다. 둘째, 상대방 신분과 계약 체결 권한을 확인합니다. 셋째, 특약에서 책임 면제·권리 포기 문구를 찾습니다. 넷째, 돈과 기한(보증금 반환일, 대금 지급일, 임금 지급일)을 확인합니다. 다섯째, 빠진 보호 조항을 추가합니다. 여섯째, 계약서 사본과 영수증을 보관합니다. 이 도구는 셋째·넷째·다섯째를 돕고, 첫째·둘째는 직접 확인해야 합니다." }
-        }
-      ]
-    }
-  ]
-}
-</script>
-
 <style>
-  /* MonoMint tokens — one charcoal, one mint. Same system as the MonoMint hub. */
   :root{
     --bg:#060809; --bg-2:#0b0f10; --bg-3:#101617;
     --ink:#f0f4f2; --soft:#c2ccc9; --dim:#93a09c;
     --mint:#38f2c7; --mint-ink:#04120e;
     --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.16);
-    --high:#ff7b7b; --high-bg:rgba(255,123,123,.10);
-    --warn:#ffc857; --warn-bg:rgba(255,200,87,.10);
     --shell:900px; --pad:18px; --tap:44px;
     --r:14px;
   }
@@ -122,19 +53,12 @@
     -webkit-font-smoothing:antialiased;
   }
   a{color:inherit}
-  .glow{
-    position:fixed;inset:-20% -10% auto -10%;height:min(70vh,560px);z-index:0;pointer-events:none;
-    background:
-      radial-gradient(46% 60% at 22% 24%,rgba(56,242,199,.15),transparent 70%),
-      radial-gradient(40% 52% at 82% 8%,rgba(56,242,199,.07),transparent 72%);
-  }
   .shell{width:100%;max-width:var(--shell);margin:0 auto;padding:0 var(--pad)}
   :where(a,button,summary,input,textarea,select):focus-visible{outline:2px solid rgba(56,242,199,.62);outline-offset:3px}
   h1,h2,h3,h4{letter-spacing:-.03em;line-height:1.25;margin:0}
   p{margin:0}
 
-  /* ---------- top bar ---------- */
-  .top{position:sticky;top:0;z-index:30;background:rgba(6,8,9,.84);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .top{position:sticky;top:0;z-index:30;background:rgba(6,8,9,.95);border-bottom:1px solid var(--line)}
   .top-in{max-width:var(--shell);margin:0 auto;padding:0 var(--pad);min-height:60px;display:flex;align-items:center;gap:12px;justify-content:space-between}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;padding:7px 0;min-width:0}
   .brand svg{width:30px;height:30px;flex:0 0 auto;display:block}
@@ -146,7 +70,6 @@
   .nav a:hover{background:rgba(255,255,255,.06);color:var(--ink)}
   .nav a.is-hub{color:var(--mint)}
 
-  /* ---------- shared ---------- */
   .eyebrow{margin:0 0 12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mint);font-weight:700}
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -158,77 +81,43 @@
   .btn--solid:hover{background:#4df7d0}
   .btn--ghost{border-color:var(--line-2);color:var(--ink);background:rgba(255,255,255,.03)}
   .btn--ghost:hover{background:rgba(255,255,255,.08)}
-  .btn--sm{min-height:var(--tap);padding:0 13px;font-size:13px;border-radius:10px}
-  .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .btn--sm{min-height:36px;padding:0 12px;font-size:13px;border-radius:10px}
 
-  /* ---------- hero ---------- */
-  .hero{position:relative;z-index:1;padding-top:46px;padding-bottom:4px}
+  .hero{position:relative;z-index:1;padding-top:46px;padding-bottom:20px}
   .hero h1{font-size:clamp(29px,7.4vw,44px);line-height:1.16;font-weight:800}
   .hero h1 em{font-style:normal;color:var(--mint)}
   .lede{margin:16px 0 0;max-width:36em;color:var(--soft);font-size:clamp(14.5px,3.7vw,16px)}
-  .privacy{
-    display:flex;align-items:center;gap:9px;flex-wrap:wrap;
-    margin:20px 0 0;padding:11px 14px;border:1px solid rgba(56,242,199,.26);
-    border-radius:12px;background:rgba(56,242,199,.06);font-size:13px;color:var(--soft);
-  }
-  .privacy b{color:var(--mint)}
-  .privacy svg{width:16px;height:16px;flex:0 0 auto}
 
-  /* ---------- checker ---------- */
-  .checker{position:relative;z-index:1;margin:28px auto 0}
-  .tabs{display:flex;gap:6px;padding:5px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2)}
-  .tab{
-    flex:1 1 0;min-width:0;min-height:var(--tap);display:flex;align-items:center;justify-content:center;gap:6px;
-    padding:0 6px;border:0;border-radius:10px;background:transparent;color:var(--soft);
-    font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
-  }
-  .tab span{display:inline-block;font-size:11px;color:var(--dim);font-weight:700}
-  .tab[aria-selected="true"]{background:rgba(56,242,199,.12);color:var(--mint);box-shadow:inset 0 0 0 1px rgba(56,242,199,.34)}
-  .tab[aria-selected="true"] span{color:var(--mint)}
-  .panel{margin:12px 0 0;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0));padding:16px}
-  .panel-hint{margin:0 0 12px;font-size:13px;color:var(--dim);min-height:22px}
-  .presets{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
-  .presets p{font-size:12px;color:var(--dim);margin-right:2px;align-self:center}
-  .chip{
-    display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--tap);padding:0 13px;
-    border:1px solid var(--line-2);border-radius:999px;background:rgba(255,255,255,.03);
-    color:var(--soft);font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;
-  }
-  .chip:hover{background:rgba(56,242,199,.1);border-color:rgba(56,242,199,.4);color:var(--ink)}
-  textarea{
-    display:block;width:100%;min-height:190px;resize:vertical;padding:14px;
+  .app-card{margin:20px 0 40px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg-2);padding:20px}
+  .form-group{margin-bottom:16px}
+  .form-label{display:block;font-size:13.5px;font-weight:700;margin-bottom:8px;color:var(--soft)}
+  textarea, input[type="text"], select{
+    display:block;width:100%;padding:12px 14px;
     border:1px solid var(--line-2);border-radius:12px;background:#080c0d;color:var(--ink);
-    font-family:inherit;font-size:14.5px;line-height:1.75;
+    font-family:inherit;font-size:14.5px;line-height:1.5;
   }
-  textarea::placeholder{color:#6f7c78}
-  .field-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0 0;font-size:12px;color:var(--dim)}
-  .actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
-  .actions .btn--solid{flex:1 1 190px}
-  .note{font-size:12px;color:var(--dim);margin:12px 0 0}
+  textarea{min-height:120px;resize:vertical}
+  textarea::placeholder, input::placeholder{color:#6f7c78}
 
-  /* ---------- details 예시 블록 스타일 추가 ---------- */
-  .example-box { margin: 20px 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg-2); padding: 14px; }
-  .example-box summary { font-weight: 700; color: var(--mint); cursor: pointer; min-height: var(--tap); display: flex; align-items: center; }
-  .example-list { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
-  .example-item { padding: 10px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--bg-3); font-size: 14px; }
+  .output-area{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+  .output-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12px;color:var(--dim)}
 </style>
 <!-- AdSense — site ownership + Auto ads. Do not remove: without this tag Google cannot verify the site. -->
 <meta name="google-adsense-account" content="ca-pub-4329093663684341">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>
 </head>
 <body>
-<div class="glow"></div>
 
 <header class="top">
   <div class="top-in">
     <a class="brand" href="https://monomint-lab.github.io/">
-      <svg viewBox="0 0 32 32" fill="none">
-        <rect width="32" height="32" rx="8" fill="#38F2C7" fill-opacity="0.12"/>
-        <path d="M8 12L16 16L24 12M16 16V24" stroke="#38F2C7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#38f2c7"/>
+        <path d="M10 22V10h3l3 5 3-5h3v12h-2.5V13.5L16 18l-2.5-4.5V22H10z" fill="#04120e"/>
       </svg>
       <span class="brand-txt">
         <b>MonoMint</b>
-        <i>Lab Studio</i>
+        <i>ReviewReply</i>
       </span>
     </a>
     <nav class="nav">
@@ -239,95 +128,97 @@
 
 <main class="shell">
   <section class="hero">
-    <p class="eyebrow">ClauseGuard v2.0</p>
-    <h1>계약서 독소조항<br><em>서명 전 3분</em> 점검</h1>
-    <p class="lede">전·월세 특약, 프리랜서 용역, 알바 근로계약서에 숨은 불리한 조항을 브라우저에서 안전하게 검사하세요.</p>
+    <p class="eyebrow">Review Reply Generator</p>
+    <h1>고객 리뷰 대응 답글을<br><em>정중하고 명확하게</em> 작성하세요</h1>
+    <p class="lede">고객의 리뷰 내용을 입력하고 상황에 맞는 답글 톤을 선택하면, 상황별 대응 문구를 즉시 생성합니다.</p>
+  </section>
+
+  <div class="app-card">
+    <div class="form-group">
+      <label class="form-label" for="review-input">고객 리뷰 내용</label>
+      <textarea id="review-input" placeholder="고객이 남긴 리뷰 내용을 입력하세요."></textarea>
+    </div>
     
-    <div class="privacy">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      <span><b>입력값 로컬 처리:</b> 계약서 문구는 서버로 전송되지 않습니다.</span>
+    <div class="form-group">
+      <label class="form-label" for="tone-select">답글 톤앤매너</label>
+      <select id="tone-select">
+        <option value="polite">정중하고 친절하게</option>
+        <option value="apology">사과 및 개선 약속</option>
+        <option value="objective">객관적 사실 정정</option>
+      </select>
     </div>
-  </section>
 
-  <!-- 리뷰 답글 예시 세 개 details 블록 추가 -->
-  <details class="example-box">
-    <summary>리뷰 답글 예시 보기 (3개)</summary>
-    <div class="example-list">
-      <div class="example-item">
-        <strong>예시 1 (전월세 특약):</strong> "임대인 귀책사유로 인한 계약 해지 시 위약금 및 손해배상 청구 조항이 명확히 반영되어 안전한 계약 조건입니다."
-      </div>
-      <div class="example-item">
-        <strong>예시 2 (외주 용역):</strong> "2차적저작물작성권 및 소스코드 양도 범위가 지나치게 광범위하므로, 최종 납품물 한정 및 포트폴리오 활용 조항으로 수정을 요청하세요."
-      </div>
-      <div class="example-item">
-        <strong>예시 3 (근로/알바):</strong> "주휴수당 포괄 임금 문구가 있으나 실제 지급액이 법정 기준에 미달할 경우 차액 청구가 가능하므로 산정 내역 명시를 요구해야 합니다."
-      </div>
-    </div>
-  </details>
+    <button type="button" class="btn btn--solid" id="generate-btn">답글 생성하기</button>
 
-  <section class="checker">
-    <div class="tabs" role="tablist">
-      <button class="tab" role="tab" aria-selected="true" id="tab-lease">전월세 특약 <span>부동산</span></button>
-      <button class="tab" role="tab" aria-selected="false" id="tab-outsource">외주·용역 <span>프리랜서</span></button>
-      <button class="tab" role="tab" aria-selected="false" id="tab-labor">근로·알바 <span>고용계약</span></button>
-    </div>
-    <div class="panel">
-      <p class="panel-hint" id="panelHint">임대차 계약서 특약사항 문구를 붙여넣으세요.</p>
-      <div class="presets">
-        <p>예시 불러오기:</p>
-        <button class="chip" type="button" id="presetBtn">위험 특약 예시 넣기</button>
-      </div>
-      <textarea id="clauseInput" placeholder="여기에 계약서 문구를 입력하거나 붙여넣으세요..."></textarea>
-      <div class="field-meta">
-        <span id="charCount">0자</span>
-        <span>입력 즉시 브라우저 분석</span>
-      </div>
-      <div class="actions">
-        <button class="btn btn--solid" type="button" id="analyzeBtn">독소조항 검사 실행</button>
-        <button class="btn btn--ghost" type="button" id="clearBtn">지우기</button>
+    <div class="output-area">
+      <div class="form-group">
+        <label class="form-label" for="reply-output">생성된 답글 입력창</label>
+        <textarea id="reply-output" placeholder="생성된 답글이 여기에 표시됩니다. 직접 수정할 수도 있습니다."></textarea>
+        <div class="output-meta">
+          <span id="char-count">글자 수: 0자 (공백 제외 0자)</span>
+          <button type="button" class="btn btn--ghost btn--sm" id="copy-btn">답글 복사하기</button>
+        </div>
       </div>
     </div>
-  </section>
+  </div>
 </main>
 
 <script>
-  // 간단한 인터랙션 보장 스크립트
-  const tabs = document.querySelectorAll('.tab');
-  const hint = document.getElementById('panelHint');
-  const input = document.getElementById('clauseInput');
-  const count = document.getElementById('charCount');
-  
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => {
-      tabs.forEach(x => x.setAttribute('aria-selected', 'false'));
-      t.setAttribute('aria-selected', 'true');
-      if(i === 0) hint.textContent = '임대차 계약서 특약사항 문구를 붙여넣으세요.';
-      if(i === 1) hint.textContent = '외주 용역 계약서 및 과업지시서 문구를 붙여넣으세요.';
-      if(i === 2) hint.textContent = '근로계약서 및 아르바이트 약정 문구를 붙여넣으세요.';
+  document.addEventListener('DOMContentLoaded', () => {
+    const reviewInput = document.getElementById('review-input');
+    const toneSelect = document.getElementById('tone-select');
+    const generateBtn = document.getElementById('generate-btn');
+    const replyOutput = document.getElementById('reply-output');
+    const charCount = document.getElementById('char-count');
+    const copyBtn = document.getElementById('copy-btn');
+
+    if (!reviewInput || !toneSelect || !generateBtn || !replyOutput || !charCount || !copyBtn) return;
+
+    function updateCharCount() {
+      const val = replyOutput.value;
+      const len = val.length;
+      const lenNoSpace = val.replace(/\s/g, '').length;
+      charCount.textContent = `글자 수: ${len}자 (공백 제외 ${lenNoSpace}자)`;
+    }
+
+    replyOutput.addEventListener('input', updateCharCount);
+
+    generateBtn.addEventListener('click', () => {
+      const text = reviewInput.value.trim();
+      const tone = toneSelect.value;
+      if (!text) {
+        alert('고객 리뷰 내용을 입력해 주세요.');
+        reviewInput.focus();
+        return;
+      }
+
+      let result = '';
+      if (tone === 'polite') {
+        result = `소중한 리뷰를 남겨주셔서 진심으로 감사드립니다. 보내주신 따뜻한 말씀은 저희에게 큰 힘이 됩니다. 앞으로도 더 나은 서비스와 좋은 모습으로 보답하겠습니다. 늘 건강하시고 행복하세요!`;
+      } else if (tone === 'apology') {
+        result = `저희 서비스 이용에 불편을 드려 진심으로 사과드립니다. 말씀해 주신 내용은 담당 부서에서 면밀히 확인하여 빠르게 개선 조치하겠습니다. 추가로 문의하실 사항이 있으시면 언제든 연락 주시기 바랍니다.`;
+      } else {
+        result = `소중한 의견을 남겨주셔서 감사드립니다. 남겨주신 내용 중 사실관계와 다른 부분에 대해 안내해 드립니다. 당사는 규정에 따라 정상적으로 처리하였으나, 이용에 혼선이 있었다면 양해 부탁드립니다. 추가 문의는 고객센터로 연락해 주세요.`;
+      }
+
+      replyOutput.value = result;
+      updateCharCount();
+    });
+
+    copyBtn.addEventListener('click', () => {
+      const val = replyOutput.value;
+      if (!val) {
+        alert('복사할 내용이 없습니다.');
+        return;
+      }
+      navigator.clipboard.writeText(val).then(() => {
+        alert('답글이 클립보드에 복사되었습니다.');
+      }).catch(() => {
+        alert('복사에 실패했습니다. 직접 선택하여 복사해 주세요.');
+      });
     });
   });
-
-  if(input && count) {
-    input.addEventListener('input', () => {
-      count.textContent = input.value.length + '자';
-    });
-  }
-  
-  const presetBtn = document.getElementById('presetBtn');
-  if(presetBtn && input) {
-    presetBtn.addEventListener('click', () => {
-      input.value = '임차인은 계약기간 중 언제든 임대인의 동의 없이 중도 해지할 수 있으며 보증금은 수수료 공제 후 즉시 반환한다. 단, 시설물 파손 시 전액 배상한다.';
-      count.textContent = input.value.length + '자';
-    });
-  }
-
-  const clearBtn = document.getElementById('clearBtn');
-  if(clearBtn && input) {
-    clearBtn.addEventListener('click', () => {
-      input.value = '';
-      count.textContent = '0자';
-    });
-  }
 </script>
+
 </body>
 </html>
