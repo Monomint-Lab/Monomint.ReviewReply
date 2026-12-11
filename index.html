@@ -356,8 +356,19 @@
         });
       });
     }
+    const faqBlogLink = document.createElement('div');
+    faqBlogLink.style.marginTop = '24px';
+    faqBlogLink.style.padding = '12px 16px';
+    faqBlogLink.style.background = 'var(--bg-2)';
+    faqBlogLink.style.border = '1px solid var(--line)';
+    faqBlogLink.style.borderRadius = 'var(--r)';
+    faqBlogLink.innerHTML = '<a href="https://github.com/Monomint-Lab" target="_blank" rel="noopener" style="font-size:13px;color:var(--mint);text-decoration:underline;">관련 법률 블로그 바로가기</a>';
+
     const container = document.querySelector('.shell');
-    if (container) container.appendChild(box);
+    if (container) {
+      container.appendChild(box);
+      container.appendChild(faqBlogLink);
+    }
   });
 </script>
 
