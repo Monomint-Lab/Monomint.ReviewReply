@@ -381,11 +381,31 @@
     precedentSummary.style.borderRadius = 'var(--r)';
     precedentSummary.innerHTML = '<div style="font-size:14px;color:var(--ink);font-weight:700;margin-bottom:8px;">관련 판례 요약</div><p style="font-size:13px;color:var(--soft);line-height:1.6;margin-bottom:12px;">소비자 리뷰에 대한 사업자의 사실 적시 대응은 비방 목적이 없고 공공의 이익을 위한 경우 위법성조각사유에 해당할 수 있다는 판례가 있습니다. 단, 과도한 개인정보 노출이나 모욕적 표현은 명예훼손에 해당할 수 있으므로 객관적 사실 중심의 응대가 요구됩니다.</p>';
 
+    const faqAccordion = document.createElement('div');
+    faqAccordion.style.marginTop = '16px';
+    faqAccordion.style.padding = '16px';
+    faqAccordion.style.background = 'var(--bg-2)';
+    faqAccordion.style.border = '1px solid var(--line)';
+    faqAccordion.style.borderRadius = 'var(--r)';
+    faqAccordion.innerHTML = '<h3 style="font-size:15px;margin:0 0 12px 0;color:var(--mint);">자주 묻는 질문(FAQ)</h3>' +
+      '<details style="margin-bottom:10px;"><summary style="cursor:pointer;font-size:14px;font-weight:700;color:var(--ink);min-height:44px;display:flex;align-items:center;">부정 리뷰에 무조건 사과해야 하나요?</summary><p style="font-size:13px;color:var(--soft);margin-top:6px;line-height:1.6;">사실관계가 다른 경우 정중하게 사실을 바로잡고, 서비스 개선을 약속하는 방향으로 명확하게 대응하는 것이 좋습니다.</p></details>' +
+      '<details><summary style="cursor:pointer;font-size:14px;font-weight:700;color:var(--ink);min-height:44px;display:flex;align-items:center;">생성된 답글을 수정해서 사용해도 되나요?</summary><p style="font-size:13px;color:var(--soft);margin-top:6px;line-height:1.6;">네, 매장의 어조나 상황에 맞게 문구를 자유롭게 수정하여 사용하시기 바랍니다.</p></details>';
+
+    const contractDownload = document.createElement('div');
+    contractDownload.style.marginTop = '16px';
+    contractDownload.style.padding = '16px';
+    contractDownload.style.background = 'var(--bg-2)';
+    contractDownload.style.border = '1px solid var(--line)';
+    contractDownload.style.borderRadius = 'var(--r)';
+    contractDownload.innerHTML = '<h3 style="font-size:15px;margin:0 0 8px 0;color:var(--mint);">관련 계약서 서식 다운로드</h3><p style="font-size:13px;color:var(--soft);margin-bottom:12px;line-height:1.6;">업무 위수탁 및 제휴 관련 표준 계약서 서식을 다운로드하여 활용하세요.</p><a href="#" download style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;background:var(--bg-3);color:var(--mint);font-size:13px;font-weight:700;text-decoration:none;border:1px solid var(--line-2);border-radius:6px;">표준 계약서 서식 다운로드 (.docx)</a>';
+
     const container = document.querySelector('.shell');
     if (container) {
       container.appendChild(box);
       container.appendChild(faqBlogLink);
       container.appendChild(precedentSummary);
+      container.appendChild(faqAccordion);
+      container.appendChild(contractDownload);
     }
   });
 </script>
