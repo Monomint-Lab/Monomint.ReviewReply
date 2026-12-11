@@ -372,9 +372,7 @@
     const contractBottomCopyBtn = box.querySelector('#contractBottomCopyBtn');
     if (contractBottomCopyBtn) {
       contractBottomCopyBtn.addEventListener('click', () => {
-        const text = '계약서 검사 결과:
-1. 필수 검토 항목 확인 완료
-공유 안내: 본 체크리스트 결과는 주변에 자유롭게 공유할 수 있습니다.';
+        const text = '계약서 검사 결과:\n1. 필수 검토 항목 확인 완료\n공유 안내: 본 체크리스트 결과는 주변에 자유롭게 공유할 수 있습니다.';
         navigator.clipboard.writeText(text).then(() => {
           contractBottomCopyBtn.textContent = '복사 완료!';
           setTimeout(() => { contractBottomCopyBtn.textContent = '계약서 검사 결과 복사'; }, 2000);
