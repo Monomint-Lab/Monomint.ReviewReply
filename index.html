@@ -368,6 +368,20 @@
         }
       });
     }
+    const contractShareBtn = box.querySelector('#contractShareBtn');
+    if (contractShareBtn) {
+      contractShareBtn.addEventListener('click', () => {
+        if (navigator.share) {
+          navigator.share({
+            title: '계약서 검사 결과 공유하기',
+            text: '계약서 검사 결과: 필수 검토 항목 확인 완료',
+            url: window.location.href
+          }).catch(() => {});
+        } else {
+          alert('현재 브라우저에서 공유 기능을 지원하지 않습니다.');
+        }
+      });
+    }
     box.appendChild(contractChecklistLink);
     const contractBottomCopyBtn = box.querySelector('#contractBottomCopyBtn');
     if (contractBottomCopyBtn) {
