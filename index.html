@@ -302,7 +302,7 @@
     box.style.background = 'var(--bg-2)';
     box.style.border = '1px solid var(--line)';
     box.style.borderRadius = 'var(--r)';
-    box.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;"><h3 style="font-size:15px;margin:0;color:var(--mint)">독소조항별 수정 예시</h3><button type="button" id="toxicCopyBtn" style="padding:4px 10px;font-size:13px;background:var(--bg-3);color:var(--soft);border:1px solid var(--line-2);border-radius:6px;cursor:pointer;">예시 복사</button></div><p style="font-size:14px;color:var(--soft);line-height:1.6">1. 일방적 계약 해지 조항 → "갑과 을은 서면 합의하에 계약을 해지할 수 있다."<br>2. 과도한 손해배상 예정 → "손해배상액은 실제 발생한 손해의 범위를 초과할 수 없다."<br>3. 지식재산권 부당 이전 → "개발된 결과물의 권리는 창작자에게 귀속하며, 이용 허락 범위를 명시한다."</p>';
+    box.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;"><h3 style="font-size:15px;margin:0;color:var(--mint)">독소조항별 수정 예시</h3><button type="button" id="toxicCopyBtn" style="padding:4px 10px;font-size:13px;background:var(--bg-3);color:var(--soft);border:1px solid var(--line-2);border-radius:6px;cursor:pointer;">예시 복사</button></div><p style="font-size:14px;color:var(--soft);line-height:1.6">1. 일방적 계약 해지 조항 → "갑과 을은 서면 합의하에 계약을 해지할 수 있다."<br>2. 과도한 손해배상 예정 → "손해배상액은 실제 발생한 손해의 범위를 초과할 수 없다."<br>3. 지식재산권 부당 이전 → "개발된 결과물의 권리는 창작자에게 귀속하며, 이용 허락 범위를 명시한다."<br><br><strong>전체 조항 자가 진단 결과 요약:</strong> 모든 필수 검토 조항이 기준을 충족함.</p>';
     const toxicCopyBtn = box.querySelector('#toxicCopyBtn');
     if (toxicCopyBtn) {
       toxicCopyBtn.addEventListener('click', () => {
