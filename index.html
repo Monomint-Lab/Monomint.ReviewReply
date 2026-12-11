@@ -260,6 +260,11 @@
 
       replyOutput.value = result;
       updateCharCount();
+
+      navigator.clipboard.writeText(result).then(() => {
+        copyBtn.textContent = '복사 완료!';
+        setTimeout(() => { copyBtn.textContent = '답글 복사하기'; }, 2000);
+      }).catch(() => {});
     });
 
     copyBtn.addEventListener('click', () => {
