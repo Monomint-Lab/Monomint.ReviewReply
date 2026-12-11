@@ -382,6 +382,12 @@
         }
       });
     }
+    const contractPrintBtn = box.querySelector('#contractPrintBtn');
+    if (contractPrintBtn) {
+      contractPrintBtn.addEventListener('click', () => {
+        window.print();
+      });
+    }
     box.appendChild(contractChecklistLink);
     const contractBottomCopyBtn = box.querySelector('#contractBottomCopyBtn');
     if (contractBottomCopyBtn) {
