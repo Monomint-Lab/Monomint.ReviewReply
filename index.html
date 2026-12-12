@@ -905,8 +905,33 @@
       </p>
 
       <p style="margin-top:22px"><a class="btn btn--solid" href="#checker">내 계약서 문구 검사하기</a></p>
+      <p id="contract-review-date" style="margin-top:12px;font-size:13px;color:#8b949e;">계약서 검토 완료일: <span id="review-date-val">-</span></p>
     </div>
   </section>
+  <script>
+    (function(){
+      try {
+        var key = 'clauseguard_history';
+        var data = localStorage.getItem(key);
+        var target = document.getElementById('review-date-val');
+        if (!target) return;
+        if (data) {
+          var parsed = JSON.parse(data);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            var latest = parsed[0];
+            var dt = latest.date || latest.time || new Date().toISOString().slice(0,10);
+            target.textContent = dt;
+            return;
+          }
+        }
+        var today = new Date().toISOString().slice(0,10);
+        target.textContent = today;
+      } catch(e) {
+        var el = document.getElementById('review-date-val');
+        if (el) el.textContent = new Date().toISOString().slice(0,10);
+      }
+    })();
+  </script>
 
   <section class="shell sec" id="examples" aria-labelledby="examples-title">
     <h2 id="examples-title">계약서 수정 예시 카드</h2>
