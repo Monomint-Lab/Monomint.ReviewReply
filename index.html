@@ -1561,6 +1561,13 @@
       '<p style="margin-top:12px; border-top:1px solid rgba(255,255,255,0.08); padding-top:10px;"><a href="https://monomint-lab.github.io/Monomint.ReviewReply/" style="color:#38f2c7; text-decoration:none;">→ MonoMint 계약서 독소조항 검사 도구 모음 바로가기</a></p>' +
       '</div></details>';
 
+    /* 독소조항 자가 진단 체크리스트 아코디언 추가 */
+    html += '<details class="doc" style="margin-top:12px"><summary>독소조항 자가 진단 체크리스트</summary><div class="doc-body" style="font-size:14px; line-height:1.6; color:#a0b0c0;">' +
+      '<p><label style="display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;"><input type="checkbox" style="width:20px;height:20px;accent-color:#38f2c7;"> 구두로 약속한 내용을 특약으로 적었나요?</label></p>' +
+      '<p style="margin-top:4px"><label style="display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;"><input type="checkbox" style="width:20px;height:20px;accent-color:#38f2c7;"> 원상복구 범위가 입주 시 상태로 명시되었나요?</label></p>' +
+      '<p style="margin-top:4px"><label style="display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;"><input type="checkbox" style="width:20px;height:20px;accent-color:#38f2c7;"> 부당한 위약금이나 손해배상 조항이 빠져 있나요?</label></p>' +
+      '</div></details>';
+
     html += '<details class="doc" open><summary>표시된 원문 보기</summary><div class="doc-body">' + renderMarks(rep.text, rep.marks) + "</div></details>";
 
     resultEl.innerHTML = html;
