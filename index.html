@@ -660,7 +660,21 @@
       </div>
     </div>
 
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div id="live-clock" style="font-size:13px;color:var(--text-dim,#8a99ad);font-family:monospace">00:00:00</div></div>
     <div class="result" id="result" aria-live="polite"></div>
+    <script>
+      (function(){
+        function updateClock(){
+          var el = document.getElementById('live-clock');
+          if(!el) return;
+          var d = new Date();
+          var pad = function(n){ return n < 10 ? '0' + n : n; };
+          el.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+        }
+        updateClock();
+        setInterval(updateClock, 1000);
+      })();
+    </script>
 
     <div class="law-notice">
       <p><b>일반적인 계약 리스크 1차 체크용이며 법률 자문이 아닙니다.</b> 이 도구는 계약서 문구에서 자주 문제가 되는 패턴을 찾아 주는 참고 도구로, 계약의 효력이나 손해배상 여부를 판단하지 않습니다.</p>
