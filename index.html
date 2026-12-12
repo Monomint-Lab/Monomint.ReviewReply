@@ -2031,7 +2031,7 @@
   var tipDiv = document.createElement("div");
   tipDiv.className = "card";
   tipDiv.style.marginTop = "16px";
-  tipDiv.innerHTML = "<h3>주요 독소조항별 대응 방안 팁</h3><p style=\"font-size:14px;color:#a0aec0;line-height:1.6;margin-top:8px;\">&bull; <strong>자동 갱신 및 과도한 위약금:</strong> 계약 해지 시 과도한 위약금이나 자동 갱신 조항은 민법 제398조 및 소비자분쟁해결기준을 근거로 수정 협의를 요구하세요.<br>&bull; <strong>원상복구 범위 모호:</strong> 통상적인 손상이나 노후화까지 임차인·외주자에게 전가하는 조항은 범위를 구체적으로 명시하도록 변경해야 합니다.<br>&bull; <strong>손해배상 책임 면제 및 일방적 계약 해지:</strong> 상대방의 귀책사유로 인한 손해배상 청구권을 원천 차단하는 조항은 무효 주장이 가능하므로 주의가 필요합니다.</p>";
+  tipDiv.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;"><h3 style="margin:0;">주요 독소조항별 대응 방안 팁</h3><div id="expected-toxin-badge" style="background:#38f2c7;color:#060809;font-weight:700;font-size:20px;padding:4px 14px;border-radius:20px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;">0</div></div><p style="font-size:14px;color:#a0aec0;line-height:1.6;margin-top:8px;">&bull; <strong>자동 갱신 및 과도한 위약금:</strong> 계약 해지 시 과도한 위약금이나 자동 갱신 조항은 민법 제398조 및 소비자분쟁해결기준을 근거로 수정 협의를 요구하세요.<br>&bull; <strong>원상복구 범위 모호:</strong> 통상적인 손상이나 노후화까지 임차인·외주자에게 전가하는 조항은 범위를 구체적으로 명시하도록 변경해야 합니다.<br>&bull; <strong>손해배상 책임 면제 및 일방적 계약 해지:</strong> 상대방의 귀책사유로 인한 손해배상 청구권을 원천 차단하는 조항은 무효 주장이 가능하므로 주의가 필요합니다.</p>';
   resultEl.appendChild(tipDiv);
   $("clear").addEventListener("click", function(){
     ta.value = "";
