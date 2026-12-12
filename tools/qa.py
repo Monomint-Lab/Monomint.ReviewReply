@@ -555,7 +555,7 @@ def main():
         return 2
 
     # static assets
-    for path in ("robots.txt", "sitemap.xml", "favicon.svg"):
+    for path in ("robots.txt", "sitemap.xml", "favicon.svg", "privacy.html", "terms.html"):
         try:
             with urllib.request.urlopen(base + path, timeout=20) as r:
                 rep.add(f"{path} {r.status}", r.status == 200, path)

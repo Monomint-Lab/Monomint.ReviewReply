@@ -1,0 +1,253 @@
+/* ==========================================================================
+   MonoMint.ReviewReply — legal.css  (v2.1)
+   Layout for the two legal documents: privacy.html and terms.html.
+   Copied as-is from Monomint.Services/assets/legal.css so the legal pages of
+   every MonoMint site look the same. The shell (.mm-top / .mm-foot), the type
+   scale and the pill come from assets/brand.css, which loads after this file
+   and wins on any shared selector. This file carries only the document layout.
+   brand.css is also the copy used by Monomint.Tools; index.html keeps its own
+   inline CSS and does not load either file.
+   ========================================================================== */
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+/* brand.css sizes the 56px top bar assuming border-box, as every other page does */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--mm-bg);
+  color: var(--mm-ink);
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Helvetica Neue", Arial, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* one very faint mint glow, same as the portal and the guides */
+.glow {
+  position: fixed;
+  inset: -20% -30% auto -30%;
+  height: 52vh;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(46% 54% at 50% 18%, rgba(56, 242, 199, .08), transparent 74%);
+  filter: blur(34px);
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--mm-tap);
+  padding: 0 12px;
+  background: var(--mm-mint);
+  color: var(--mm-mint-ink);
+  font-weight: 700;
+  border-radius: 0 0 8px 0;
+  z-index: 10;
+  text-decoration: none;
+}
+.skip:focus { left: 0; }
+
+/* ---------- layout ---------- */
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 880px;
+  margin: 0 auto;
+  padding:
+    26px
+    calc(var(--mm-shell-pad) + env(safe-area-inset-right))
+    calc(22px + env(safe-area-inset-bottom))
+    calc(var(--mm-shell-pad) + env(safe-area-inset-left));
+}
+
+/* ---------- document head ---------- */
+.legal-eyebrow {
+  margin: 0;
+  color: var(--mm-mint);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.legal-title { margin: 10px 0 0; }
+
+.legal-lede {
+  margin: 12px 0 0;
+  max-width: 44em;
+  font-size: var(--mm-fs-body);
+  line-height: var(--mm-lh-body);
+  color: #b6c1be;
+}
+
+.legal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 12px 0 0;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #98a3a0;
+  font-variant-numeric: tabular-nums;
+}
+.legal-meta b { color: #c3cdca; font-weight: 700; }
+
+/* ---------- summary ---------- */
+.legal-summary {
+  margin: 22px 0 0;
+  padding: 16px 18px 17px;
+  border: 1px solid rgba(56, 242, 199, .26);
+  border-radius: 18px;
+  background: linear-gradient(172deg, rgba(56, 242, 199, .07), rgba(56, 242, 199, .015));
+}
+.legal-summary h2 {
+  margin: 0;
+  color: var(--mm-mint);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.legal-summary ul {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.legal-summary li {
+  position: relative;
+  padding-left: 15px;
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: #c8d2cf;
+}
+.legal-summary li + li { margin-top: 7px; }
+.legal-summary li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: .66em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--mm-mint);
+}
+.legal-summary b { color: #eaf3f0; font-weight: 700; }
+
+/* ---------- table of contents ---------- */
+.legal-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.legal-toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--mm-tap);
+  padding: 0 13px;
+  border: 1px solid var(--mm-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .03);
+  color: #b6c1be;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.legal-toc a:hover { color: var(--mm-mint); border-color: rgba(56, 242, 199, .45); }
+
+/* ---------- body sections ---------- */
+.legal-doc section {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--mm-line);
+  scroll-margin-top: 72px;
+}
+.legal-doc h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+.legal-doc h2 .n {
+  min-width: 1.05em;
+  color: var(--mm-mint);
+  font-variant-numeric: tabular-nums;
+}
+.legal-doc h3 { margin-top: 18px; }
+
+.legal-doc p {
+  margin: 10px 0 0;
+  font-size: var(--mm-fs-body);
+  line-height: var(--mm-lh-body);
+  color: #b6c1be;
+}
+.legal-doc ul,
+.legal-doc ol {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  color: #b6c1be;
+  font-size: var(--mm-fs-body);
+  line-height: var(--mm-lh-body);
+}
+.legal-doc li + li { margin-top: 6px; }
+.legal-doc li::marker { color: #6f7a77; }
+.legal-doc strong { color: #eaf3f0; font-weight: 700; }
+
+.legal-doc a {
+  color: #9fe9d9;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.legal-doc a:hover { color: var(--mm-mint); }
+
+.legal-doc code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .86em;
+  color: #cfe9e2;
+  background: rgba(56, 242, 199, .09);
+  border: 1px solid rgba(56, 242, 199, .16);
+  border-radius: 5px;
+  padding: 1px 5px;
+  overflow-wrap: anywhere;
+}
+
+/* the mail / operator block at the end of the document */
+.legal-contact {
+  margin-top: 14px;
+  padding: 14px 16px 15px;
+  border: 1px solid var(--mm-line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .025);
+}
+.legal-contact p { margin: 0; }
+.legal-contact p + p { margin-top: 5px; }
+
+.legal-end {
+  margin: 26px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--mm-line);
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: #98a3a0;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 380px) {
+  .legal-summary { padding: 14px 15px 15px; }
+  .legal-doc section { margin-top: 22px; padding-top: 19px; }
+  .legal-toc a { padding: 0 11px; font-size: 11.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition-duration: .001ms !important; animation-duration: .001ms !important; }
+}

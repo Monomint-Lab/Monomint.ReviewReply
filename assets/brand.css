@@ -1,0 +1,351 @@
+/* ==========================================================================
+   MonoMint — brand.css  (v1.9.0)
+   The one design system every page shares: tokens, type scale, and the
+   document shell (.mm-top / .mm-foot) plus the shared button, pill, card and
+   dock pieces. Pages keep only their own layout; anything here wins.
+
+   Load order: page stylesheet first, then this file (it is the authority).
+   Version rule: the portal pill is the SITE version, an app or guide pill is
+   that app's own version.
+   ========================================================================== */
+
+/* ---------- 1. tokens ---------- */
+:root {
+  /* one charcoal base, one off-white, one mint, one coral for "down / danger" */
+  --mm-bg: #060809;
+  --mm-bg-2: #0b0f10;
+  --mm-ink: #f0f4f2;
+  --mm-dim: #7f8a87;
+  --mm-soft: #b6c1be;
+  --mm-mint: #38f2c7;
+  --mm-mint-deep: #2ee6b8;
+  --mm-mint-dim: #1fcfa6;
+  --mm-mint-ink: #04120e;
+  --mm-coral: #ff7a6b;
+  --mm-coral-ink: #ff9b8e;
+  --mm-line: rgba(255, 255, 255, .085);
+  --mm-line-2: rgba(255, 255, 255, .15);
+  --mm-card: linear-gradient(172deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .008));
+
+  /* ---------- 2. type scale (본문 16px 기준, 5단) ---------- */
+  --mm-fs-h1: clamp(30px, 8vw, 48px);     /* 페이지 제목 */
+  --mm-fs-h2: clamp(18px, 4.6vw, 23px);    /* 섹션 제목 */
+  --mm-fs-h3: clamp(14.5px, 3.6vw, 16.5px);/* 소제목 */
+  --mm-fs-body: clamp(14px, 3.7vw, 15.5px);/* 본문 */
+  --mm-fs-cap: 11.5px;                     /* 캡션·라벨 */
+  --mm-lh-tight: 1.25;
+  --mm-lh-body: 1.72;
+
+  /* ---------- 3. shell ---------- */
+  --mm-shell-max: 880px;
+  --mm-shell-pad: 18px;
+  --mm-bar-min: 56px;
+  --mm-tap: 44px;
+}
+
+/* ---------- 4. page normalisation (5페이지 동일) ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* the top bar is sticky, so the page must not become its own scroll box */
+body { overflow-x: clip; }
+
+:where(a, button, input, summary, [role="button"]):focus-visible {
+  outline: 2px solid rgba(56, 242, 199, .62);
+  outline-offset: 2px;
+}
+
+/* ---------- 5. type steps ---------- */
+.mm-h1 {
+  margin: 0;
+  font-size: var(--mm-fs-h1);
+  line-height: 1.14;
+  letter-spacing: -.03em;
+  font-weight: 800;
+  color: var(--mm-ink);
+}
+.mm-h2 {
+  margin: 0;
+  font-size: var(--mm-fs-h2);
+  line-height: 1.32;
+  letter-spacing: -.015em;
+  font-weight: 800;
+  color: var(--mm-ink);
+}
+.mm-h3 {
+  margin: 0;
+  font-size: var(--mm-fs-h3);
+  line-height: 1.45;
+  letter-spacing: -.01em;
+  font-weight: 800;
+  color: #eaf3f0;
+}
+.mm-body {
+  font-size: var(--mm-fs-body);
+  line-height: var(--mm-lh-body);
+  color: #98a3a0;
+}
+.mm-cap {
+  font-size: var(--mm-fs-cap);
+  line-height: 1.5;
+  letter-spacing: .02em;
+  color: var(--mm-dim);
+}
+
+/* ---------- 6. top bar (모든 문서형 페이지 동일) ---------- */
+.mm-top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding-top: env(safe-area-inset-top);
+  background: rgba(6, 8, 9, .82);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--mm-line);
+}
+.mm-top-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: var(--mm-bar-min);
+  max-width: var(--mm-shell-max);
+  margin: 0 auto;
+  padding:
+    4px
+    calc(var(--mm-shell-pad) + env(safe-area-inset-right))
+    4px
+    calc(var(--mm-shell-pad) + env(safe-area-inset-left));
+}
+
+.mm-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  min-height: var(--mm-tap);
+  padding-right: 4px;
+  text-decoration: none;
+  color: inherit;
+}
+.mm-mark {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+}
+.mm-brand-txt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+.mm-brand-txt b {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  color: var(--mm-ink);
+  white-space: nowrap;
+}
+.mm-brand-txt b span { color: var(--mm-mint); }
+.mm-brand-txt i {
+  font-style: normal;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: none;
+  color: var(--mm-dim);
+  white-space: nowrap;
+}
+
+.mm-top-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+/* ---------- 7. pill · nav link · buttons ---------- */
+.mm-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid var(--mm-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .035);
+  color: #c3cdca;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mm-navlink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: var(--mm-tap);
+  min-width: var(--mm-tap);
+  padding: 0 13px;
+  border: 1px solid var(--mm-line-2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .04);
+  color: #dfe7e4;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.mm-navlink:hover { color: #fff; border-color: rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .07); }
+.mm-navlink--mint {
+  border-color: rgba(56, 242, 199, .45);
+  background: rgba(56, 242, 199, .1);
+  color: var(--mm-mint);
+}
+.mm-navlink--mint:hover { color: #d8fff6; border-color: rgba(56, 242, 199, .7); background: rgba(56, 242, 199, .16); }
+
+.mm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: var(--mm-tap);
+  padding: 12px 18px;
+  border: 1px solid var(--mm-mint);
+  border-radius: 13px;
+  background: var(--mm-mint);
+  color: var(--mm-mint-ink);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 14px 32px -18px rgba(56, 242, 199, .9);
+}
+.mm-btn:hover { background: #58f8d1; border-color: #58f8d1; }
+.mm-btn:active { transform: scale(.985); }
+.mm-btn svg { width: 15px; height: 15px; flex: 0 0 auto; }
+
+.mm-btn--ghost {
+  background: rgba(255, 255, 255, .04);
+  border-color: var(--mm-line-2);
+  color: #dfe7e4;
+  box-shadow: none;
+  font-weight: 700;
+}
+.mm-btn--ghost:hover { background: rgba(255, 255, 255, .075); border-color: rgba(255, 255, 255, .3); color: #fff; }
+.mm-btn--ghost.mm-btn--mint { background: rgba(56, 242, 199, .08); border-color: rgba(56, 242, 199, .42); color: var(--mm-mint); }
+
+/* a chip-sized button for a card's bottom bar (still a 44px tap target) */
+.mm-btn--chip {
+  min-height: var(--mm-tap);
+  padding: 0 13px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  box-shadow: none;
+}
+
+.mm-card {
+  border: 1px solid var(--mm-line);
+  border-radius: 20px;
+  background: var(--mm-card);
+}
+
+/* ---------- 8. footer (모든 페이지 동일 문구·순서) ---------- */
+.mm-foot {
+  border-top: 1px solid rgba(255, 255, 255, .07);
+  padding: 16px 0 6px;
+  text-align: center;
+  color: var(--mm-dim);
+  font-size: var(--mm-fs-cap);
+  line-height: 1.6;
+  word-break: keep-all;
+}
+.mm-foot p { margin: 0; }
+.mm-foot-line {
+  font-size: 11.5px;
+  color: #7f8a87;
+  letter-spacing: .01em;
+}
+.mm-foot-line b { color: #aab5b2; font-weight: 700; }
+.mm-foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 2px;
+  margin-top: 2px;
+  color: #6f7a77;
+  font-size: 11.5px;
+}
+.mm-foot-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--mm-tap);
+  padding: 0 9px;
+  color: #8b9693;
+  text-decoration: none;
+}
+.mm-foot-links a:hover { color: var(--mm-mint); }
+.mm-foot-links span { color: #6f7a77; }
+.mm-foot-note {
+  margin-top: 3px !important;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #7f8a87;
+}
+.mm-foot-note b { color: #8b9693; font-weight: 600; }
+
+/* the game screen's one-line footer: the same two links, no border */
+.mm-foot--compact {
+  border-top: 0;
+  padding: 0;
+  font-size: 10.5px;
+}
+.mm-foot--compact .mm-foot-links {
+  margin-top: 0;
+  gap: 0;
+  font-size: 11px;
+  letter-spacing: .02em;
+}
+.mm-foot--compact .mm-foot-links a { padding: 0 8px; color: #8b9693; }
+.mm-foot--compact .mm-foot-links a:hover { color: var(--mm-mint); }
+
+/* ---------- 9. one-hand dock (엄지 영역 고정 CTA) ---------- */
+.mm-dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 12;
+  margin: 18px 0 0;
+  padding: 9px 0 calc(9px + env(safe-area-inset-bottom));
+  background: rgba(6, 8, 9, .96);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--mm-line);
+  display: flex;
+  gap: 8px;
+}
+.mm-dock > * { flex: 1 1 0; min-width: 0; }
+
+/* ---------- 10. small screens ---------- */
+@media (max-width: 380px) {
+  :root { --mm-shell-pad: 14px; }
+  .mm-brand-txt i { font-size: 8.5px; letter-spacing: .1em; }
+  .mm-brand-txt b { font-size: 14.5px; }
+  .mm-navlink { padding: 0 10px; font-size: 11.5px; }
+  .mm-pill { padding: 0 7px; letter-spacing: .06em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-btn { transition: none; }
+}

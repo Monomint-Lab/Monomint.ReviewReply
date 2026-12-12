@@ -77,6 +77,10 @@ git status                         # 남의 변경이 없는지 확인
 ```
 index.html        앱 + 가이드가 한 장 (규칙 엔진 `DB`, 화면, 인쇄용 #print-doc, 가이드 아코디언)
 favicon.svg       아이콘
+privacy.html      개인정보처리방침 (AdSense 심사용, `assets/legal.css`+`assets/brand.css`)
+terms.html        이용약관 (AdSense 심사용, 같은 두 CSS)
+assets/brand.css  MonoMint 디자인 시스템 사본 — 법적 문서 페이지만 쓴다
+assets/legal.css  법적 문서 레이아웃 (Monomint.Services와 동일 파일)
 tools/qa.py       배포 전 검증 (Playwright, 사진 OCR 실제 인식 포함)
 robots.txt · sitemap.xml · .gitignore
 ```
@@ -98,6 +102,6 @@ python3 tools/qa.py --json    # 결과를 기계용으로 볼 때
 - **개인정보 규칙**: 계약서 원문·사진은 서버로 보내지 않습니다. OCR은 Tesseract.js(`kor+eng`)를 **처음 사진을 쓸 때만** CDN에서 불러오고, 인식은 브라우저 안에서 끝나며 이미지를 저장·업로드하지 않습니다. 이 약속을 깨는 변경(외부 API 전송, 파일 업로드, 새 추적)은 금지입니다.
 - **입력 한도 유지**: 붙여넣기 20,000자, `.txt`/`.md` 불러오기 3MB·20,000자. 검토 이력은 최근 5건 `localStorage('clauseguard.history.v1')`.
 - **버전 규칙**: 이 저장소에는 pill도 CHANGELOG도 없습니다. **README 제목·화면 푸터 문구("ClauseGuard v2.1")·가이드의 버전 절 제목(`v2.1 — …`)** 을 같은 커밋에서 맞춥니다. 셋 중 하나만 올리면 P1입니다.
-- **광고·추적 코드**: GA4 `G-SLP33NQ8TS`와 AdSense `ca-pub-4329093663684341`가 있습니다. 새 이벤트를 넣을 때 README의 이벤트 목록도 함께 갱신하고, 수집 항목이 늘면 `Monomint.Services/privacy.html`·`terms.html` 문구를 같은 날 맞춥니다.
+- **광고·추적 코드**: GA4 `G-SLP33NQ8TS`와 AdSense `ca-pub-4329093663684341`가 있습니다. 새 이벤트를 넣을 때 README의 이벤트 목록도 함께 갱신하고, 수집 항목이 늘면 이 저장소의 `privacy.html`·`terms.html` 문구를 같은 날 맞춥니다.
 - **인쇄·PDF**: `#print-doc`의 흰 배경 A4 보고서가 실제 인쇄물이고 `@media print`에서 앱 화면을 숨깁니다. 문항·조항 순서가 화면과 어긋나면 P1.
 - **가이드 분량**: 본문 2,500자 이상, FAQ 6문항 이상 + `FAQPage` JSON-LD 일치(qa.py가 검사). 문구를 줄이면 색인·심사 자산이 줄어듭니다.
