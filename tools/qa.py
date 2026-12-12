@@ -241,7 +241,7 @@ def main():
     shots = []
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch()
+            browser = p.chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage"])
             for width, height in VIEWPORTS:
                 context = browser.new_context(viewport={"width": width, "height": height}, locale="ko-KR")
                 try:
