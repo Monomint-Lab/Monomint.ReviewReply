@@ -10,6 +10,7 @@ Needs only Python 3 and Playwright (sync API, Chromium).
 """
 
 import argparse
+import base64
 import functools
 import json
 import os
@@ -153,6 +154,52 @@ JS_DASH = """
   };
 }
 """
+
+
+# v2.1: 사진 OCR UI·핵심 독소조항·면책 고지
+JS_OCR_UI = """
+() => {
+  const el = (id) => document.getElementById(id);
+  const txt = (sel) => { const e = document.querySelector(sel); return e ? e.innerText.replace(/\\s+/g, ' ').trim() : ''; };
+  return {
+    input: !!el('image-input'),
+    label: !!el('ocr-pick'),
+    privacy: (el('ocr') ? el('ocr').innerText : '').replace(/\\s+/g, ' ').trim(),
+    keys: document.querySelectorAll('.key-risks li').length,
+    keyText: txt('.key-risks'),
+    notice: (document.querySelector('.law-notice') ? document.querySelector('.law-notice').innerText : '').replace(/\\s+/g, ' ').trim()
+  };
+}
+"""
+
+# v2.1: Ctrl+V로 이미지가 들어왔을 때 인식 상태판이 열리는지 (이미지는 1x1 PNG)
+JS_OCR_PASTE = """
+(b64) => {
+  const bin = atob(b64);
+  const arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  const file = new File([arr], 'paste.png', {type: 'image/png'});
+  const dt = new DataTransfer();
+  dt.items.add(file);
+  const ev = new Event('paste', {bubbles: true, cancelable: true});
+  Object.defineProperty(ev, 'clipboardData', {value: dt});
+  document.dispatchEvent(ev);
+  return !document.getElementById('ocr-state').hidden;
+}
+"""
+
+TINY_PNG_B64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+
+
+def ocr_wait(page, seconds=90):
+    """OCR 진행 상태판이 끝났다고 말할 때까지 기다린다(인식 엔진 내려받기 포함)."""
+    msg = ""
+    for _ in range(max(1, int(seconds / 2))):
+        page.wait_for_timeout(2000)
+        msg = page.inner_text("#ocr-msg")
+        if "읽어 바로" in msg or "찾지 못" in msg or "불러오지 못" in msg:
+            break
+    return msg
 
 
 def serve(directory):
@@ -373,6 +420,76 @@ def main():
                     page.wait_for_timeout(500)
                     loaded = page.input_value("#clause-input")
                     rep.add("v2 .txt 계약서 불러오기", "반환에 대한 책임" in loaded and "갱신요구권" in loaded, f"{len(loaded)}자")
+
+                    # ---------- v2.1 사진 OCR · 핵심 독소조항 · 면책 ----------
+                    ocr_ui = page.evaluate(JS_OCR_UI)
+                    rep.add("v2.1 사진 OCR 업로드 UI",
+                            ocr_ui["input"] and ocr_ui["label"] and "서버로 전송되지 않고" in ocr_ui["privacy"],
+                            f"input={ocr_ui['input']} / label={ocr_ui['label']}")
+                    rep.add("v2.1 핵심 5대 독소조항 고지",
+                            ocr_ui["keys"] == 5 and "자동 갱신" in ocr_ui["keyText"] and "관할" in ocr_ui["keyText"],
+                            f"{ocr_ui['keys']}축")
+                    rep.add("v2.1 면책 고지(1차 체크·법률 자문 아님)",
+                            "법률 자문이 아닙니다" in ocr_ui["notice"] and "1차 체크" in ocr_ui["notice"],
+                            ocr_ui["notice"][:60].replace("\n", " "))
+
+                    # 실제 인식: 계약서 사진을 만들어 (1) Ctrl+V 붙여넣기, (2) 파일 업로드 두 경로로 검사
+                    ocr_png = os.path.join(tempfile.gettempdir(), "clauseguard-ocr.png")
+                    shot = page.context.new_page()
+                    shot.set_viewport_size({"width": 900, "height": 620})
+                    shot.set_content(
+                        "<html><body style='margin:0;background:#fff;font-family:sans-serif'>"
+                        "<div style='padding:44px 54px;color:#111;font-size:27px;line-height:1.95'>"
+                        "<div style='font-size:19px;letter-spacing:.32em;color:#666'>SPECIAL AGREEMENT</div>"
+                        "<p>임대인은 계약 종료 시 보증금 반환에 대한 책임을 지지 않는다.</p>"
+                        "<p>모든 수리 및 보수 비용은 임차인 부담으로 한다.</p>"
+                        "<p>임차인은 계약갱신요구권을 포기하며, 갱신을 요구할 수 없다.</p>"
+                        "</div></body></html>")
+                    shot.wait_for_timeout(300)
+                    shot.screenshot(path=ocr_png)
+                    shot.close()
+                    png_b64 = base64.b64encode(open(ocr_png, "rb").read()).decode("ascii")
+                    page.click('#tab-rent')   # 앞선 반복 검사로 분류가 work에 있으므로 임대차 규칙으로 되돌린다
+                    page.wait_for_timeout(300)
+
+                    # (1) Ctrl+V 경로
+                    page.fill("#clause-input", "")
+                    page.evaluate(JS_OCR_PASTE, png_b64)
+                    page.wait_for_timeout(700)
+                    paste_open = not page.locator("#ocr-state").is_hidden()
+                    msg_paste = ocr_wait(page)
+                    text_paste = page.input_value("#clause-input")
+                    issues_paste = page.locator(".issue").count()
+                    if paste_open and "읽어 바로" in msg_paste and "보증금" in text_paste and issues_paste >= 2:
+                        rep.add("v2.1 Ctrl+V 사진 붙여넣기 → OCR 자동 검사", True,
+                                f"{len(text_paste)}자 / 조항 {issues_paste}건")
+                    else:
+                        rep.add("v2.1 Ctrl+V 사진 붙여넣기 → OCR 자동 검사", False,
+                                f"open={paste_open} / msg={msg_paste[:60]} / 조항 {issues_paste}")
+
+                    # (2) 파일 업로드 경로 (워커가 준비돼 있어 빠릅니다)
+                    page.fill("#clause-input", "")
+                    page.set_input_files("#image-input", ocr_png)
+                    msg_file = ocr_wait(page)
+                    text_file = page.input_value("#clause-input")
+                    issues_file = page.locator(".issue").count()
+                    if "읽어 바로" in msg_file and "보증금" in text_file and issues_file >= 2:
+                        rep.add("v2.1 사진 업로드 → OCR 자동 검사", True,
+                                f"{len(text_file)}자 / 조항 {issues_file}건 / {msg_file[:26]}")
+                    elif "불러오지 못" in msg_file:
+                        rep.add("v2.1 사진 업로드 → OCR 자동 검사", False,
+                                f"인식 엔진을 불러오지 못함(네트워크?): {msg_file[:60]}")
+                    else:
+                        rep.add("v2.1 사진 업로드 → OCR 자동 검사", False,
+                                f"msg={msg_file[:60]} / text={text_file[:40]!r} / 조항 {issues_file}")
+
+                    # 취소 버튼
+                    page.evaluate(JS_OCR_PASTE, TINY_PNG_B64)
+                    page.wait_for_timeout(300)
+                    page.click("#ocr-cancel")
+                    page.wait_for_timeout(300)
+                    rep.add("v2.1 OCR 진행 중 취소", page.locator("#ocr-state").is_hidden(),
+                            "cancel hides the progress panel")
 
                     # review history (localStorage, latest 5)
                     hist_n = page.evaluate("() => JSON.parse(localStorage.getItem('clauseguard.history.v1') || '[]').length")

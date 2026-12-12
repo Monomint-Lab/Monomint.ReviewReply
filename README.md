@@ -1,11 +1,20 @@
-# ClauseGuard v2.0 — 계약서 안전 검토 (독소조항 체크)
+# ClauseGuard v2.1 — 계약서 안전 검토 (독소조항 체크 · 사진 OCR)
 
 `Monomint-Lab/Monomint.ReviewReply` 저장소의 페이지. 2026-12-11에 기존 리뷰 답글 생성기(v1.2)를 대체했고,
 같은 날 v1.0 체크기를 상용 서비스 수준(v2.0)으로 확장했다.
 
 - 라이브: https://monomint-lab.github.io/Monomint.ReviewReply/
 - 서버·로그인·외부 전송 없음. 붙여넣은 문구는 브라우저 안의 규칙 엔진에서만 검사하고, 파일도 `FileReader`로 기기에서만 읽는다.
-- 카테고리 3종: 전·월세 특약 / 프리랜서·외주 용역 / 근로·알바. 규칙 34개 + 카테고리별 필수 보호 조항 6개.
+- 카테고리 3종: 전·월세 특약 / 프리랜서·외주 용역 / 근로·알바. 규칙 35개 + 카테고리별 필수 보호 조항 6개.
+
+## v2.1 기능 (2026-12-12 추가)
+
+1. **사진·캡처 OCR**: `사진·캡처 올리기`(input[type=file])나 화면에서 `Ctrl+V`(클립보드 이미지), 드래그 앤 드롭으로
+   계약서 사진을 넣으면 Tesseract.js(`kor+eng`, CDN lazy load)가 브라우저 안에서 글자를 읽어 입력창에 넣고 바로 검사한다.
+   기존 텍스트는 지우지 않고 뒤에 잇는다. 이미지는 업로드·저장되지 않는다.
+2. **핵심 5축 집중**: 위약금·손해배상 / 자동 갱신 / 일방 해지 / 지재권 일괄 양도 / 관할 법원·비용 전가.
+   자동 갱신(목시적 연장) 규칙을 프리랜서·외주 카테고리에 추가했다.
+3. **면책 고지 강화**: 검사기 아래와 결과 리포트에 "일반적인 계약 리스크 1차 체크용이며 법률 자문이 아닙니다"를 상시 표시.
 
 ## v2.0 기능
 
@@ -23,12 +32,13 @@
    - 검토 이력 최근 5건 `localStorage`(`clauseguard.history.v1`) 저장·불러오기
    - 조항별 법적 근거 상세 토글(국가법령정보센터 검색 링크) + 협상 메시지 톤 2종(부드러운 요청 / 단호한 수정 요구)
 - GA4 `G-SLP33NQ8TS` (MonoMint 공용 속성). 이벤트: `view_tool`, `clause_check`, `run_click`, `select_preset`,
-  `copy_fix`, `copy_full`, `safe_fix`, `tone_switch`, `print_report`, `download_txt`, `load_file`, `history_load`, `checklist_toggle`.
+  `copy_fix`, `copy_full`, `safe_fix`, `tone_switch`, `print_report`, `download_txt`, `load_file`, `history_load`, `checklist_toggle`,
+  `ocr_start`, `ocr_done`, `ocr_recognized`, `ocr_error`.
 
 ## 검증
 
 ```bash
-python3 tools/qa.py           # 로컬 서버로 390·320·1280px 검사 (62개 체크)
+python3 tools/qa.py           # 로컬 서버로 390·320·1280px 검사 (72개 체크, 사진 OCR 실제 인식 포함)
 python3 tools/qa.py --live    # 배포본 검사
 ```
 
@@ -36,6 +46,7 @@ P0: HTTP 200 · 콘솔/JS 에러 0 · 가로 스크롤 없음 · 44px 탭 · 9�
 FAQ JSON-LD 6문항 · 법적 고지 문구 · 가이드 2,500자 이상.
 v2.0: 안전 점수 게이지 · 등급 배지 · 리스크 분포 3종 · 법적 근거 토글 · 톤 전환과 톤별 복사 · 원문 실시간 치환 ·
 수정본 전체 복사 · `.txt` 불러오기 · 이력 저장/유지/재불러오기 · 인쇄 리포트 생성 · 인쇄 모드에서 앱 숨김 · PDF 렌더.
+v2.1: OCR 업로드 UI · 핵심 5축 고지 · 면책 고지 · Ctrl+V 이미지 경로 · 사진 업로드 OCR 자동 검사 · 진행 중 취소.
 
 산출물: `downloads/monomint-reviewreply-v2-390.png`(390px 전체), `downloads/monomint-reviewreply-v2-report.pdf`(인쇄 리포트).
 

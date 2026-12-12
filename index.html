@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#060809">
 
 <title>계약서 독소조항 체크기 ClauseGuard — 전월세·외주·알바 특약 위험도 검사 | MonoMint</title>
-<meta name="description" content="전·월세 특약, 프리랜서 외주 계약, 알바 근로계약서 문구를 붙여넣으면 브라우저 안에서 독소조항을 찾아 100점 만점 안전 점수·리스크 분포·법적 근거·안전 문구 교체까지 정리하고 PDF 리포트로 저장합니다. 회원가입 없이 무료, 입력한 문구는 서버로 전송되지 않습니다.">
+<meta name="description" content="계약서 사진·캡처를 올리거나 문구를 붙여넣으면 브라우저 안에서 한글 OCR로 글자를 읽어 독소조항을 찾아냅니다. 100점 만점 안전 점수·리스크 분포·법적 근거·안전 문구 교체·PDF 리포트까지. 회원가입 없이 무료, 사진과 문구는 서버로 전송되지 않습니다.">
 <meta name="author" content="MonoMint by Carpe.diem">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://monomint-lab.github.io/Monomint.ReviewReply/">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="MonoMint">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="계약서 독소조항 체크기 ClauseGuard — 서명 전 3분 점검">
-<meta property="og:description" content="전월세 특약·외주 용역·알바 근로계약서의 위험 문구를 브라우저에서 검사하고, 안전 점수·법적 근거·안전 문구 교체·PDF 리포트까지 한 번에.">
+<meta property="og:description" content="계약서 사진·캡처 OCR로 글자를 읽어 위험 문구를 검사합니다. 안전 점수·법적 근거·안전 문구 교체·PDF 리포트까지 한 번에.">
 <meta property="og:url" content="https://monomint-lab.github.io/Monomint.ReviewReply/">
 <meta property="og:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
 <meta name="twitter:card" content="summary">
@@ -45,7 +45,7 @@
       "name": "ClauseGuard — 계약서 독소조항 체크기",
       "url": "https://monomint-lab.github.io/Monomint.ReviewReply/",
       "applicationCategory": "BusinessApplication",
-      "softwareVersion": "2.0",
+      "softwareVersion": "2.1",
       "operatingSystem": "Web",
       "browserRequirements": "모던 브라우저(자바스크립트 필요)",
       "inLanguage": "ko",
@@ -195,6 +195,59 @@
     color:var(--soft);font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;
   }
   .chip:hover{background:rgba(56,242,199,.1);border-color:rgba(56,242,199,.4);color:var(--ink)}
+
+  /* ---------- 사진 OCR (v2.1) ---------- */
+  .ocr{
+    margin:0 0 12px;padding:13px 14px;border:1px dashed rgba(56,242,199,.4);border-radius:14px;
+    background:rgba(56,242,199,.045);
+  }
+  .ocr.is-drag{border-style:solid;border-color:var(--mint);background:rgba(56,242,199,.1)}
+  .ocr__head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+  .ocr__badge{
+    display:inline-flex;align-items:center;gap:5px;min-height:22px;padding:0 8px;border-radius:7px;
+    background:rgba(56,242,199,.16);color:var(--mint);font-size:11px;font-weight:800;
+  }
+  .ocr__head p{margin:0;font-size:12.5px;line-height:1.5;color:var(--soft)}
+  .ocr__head kbd{
+    display:inline-block;padding:1px 5px;border:1px solid var(--line-2);border-radius:5px;
+    background:rgba(255,255,255,.06);font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--ink);
+  }
+  .ocr__actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .ocr__privacy{margin:8px 0 0;font-size:11.5px;line-height:1.5;color:var(--dim)}
+  .ocr__privacy b{color:var(--soft)}
+  .ocr__state{margin:12px 0 0;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#080c0d}
+  .ocr__state[hidden]{display:none}
+  .ocr__row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .ocr__thumb{
+    width:56px;height:56px;flex:0 0 auto;object-fit:cover;border-radius:9px;
+    border:1px solid var(--line-2);background:#0b1011;
+  }
+  .ocr__thumb[hidden]{display:none}
+  .ocr__msg{margin:0;flex:1 1 140px;min-width:0;font-size:12.5px;line-height:1.5;color:var(--soft)}
+  .ocr__msg b{color:var(--ink)}
+  .ocr__bar{height:5px;margin:9px 0 0;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+  .ocr__bar i{display:block;height:100%;width:0;background:var(--mint);transition:width .2s ease}
+  .ocr__cancel{
+    min-height:var(--tap);padding:0 12px;border:1px solid var(--line-2);border-radius:10px;
+    background:rgba(255,255,255,.03);color:var(--soft);font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;
+  }
+  .ocr__cancel[hidden]{display:none}
+  .ocr__installed{margin:6px 0 0;font-size:11px;color:var(--dim)}
+
+  /* ---------- 핵심 5대 독소조항 / 면책 고지 ---------- */
+  .key-risks{margin:14px 0 0;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025)}
+  .key-risks__t{margin:0 0 8px;font-size:12.5px;font-weight:800;color:var(--ink)}
+  .key-risks ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+  .key-risks li{display:flex;gap:7px;font-size:12px;line-height:1.5;color:var(--dim)}
+  .key-risks li b{flex:0 0 auto;color:var(--soft);font-weight:800}
+  .key-risks__n{margin:8px 0 0;font-size:11px;line-height:1.55;color:#6f7c78}
+  .law-notice{
+    margin:14px 0 0;padding:13px 14px;border-radius:12px;
+    border:1px solid rgba(255,200,87,.34);background:rgba(255,200,87,.06);
+  }
+  .law-notice p{margin:0;font-size:12.5px;line-height:1.6;color:#e8dcc0}
+  .law-notice p + p{margin-top:6px}
+  .law-notice b{color:var(--warn)}
   textarea{
     display:block;width:100%;min-height:190px;resize:vertical;padding:14px;
     border:1px solid var(--line-2);border-radius:12px;background:#080c0d;color:var(--ink);
@@ -519,9 +572,10 @@
     <p class="eyebrow">ClauseGuard · 계약서 독소조항 체크</p>
     <h1>계약서, 서명 전에<br><em>독소조항</em>부터.</h1>
     <p class="lede">
-      전·월세 특약, 프리랜서 외주 계약, 알바 근로계약서 문구를 그대로 붙여넣으세요.
-      <b>100점 만점 안전 점수</b>와 위험 문구 하이라이트, 조항별 <b>법적 근거</b>,
-      원문을 바로 고치는 <b>안전 문구 교체</b>, 인쇄·<b>PDF 리포트</b>까지 한 번에 정리합니다.
+      전·월세 특약, 프리랜서 외주 계약, 알바 근로계약서—<b>사진 한 장</b>이면 됩니다.
+      계약서 사진·캡처를 올리거나 <b>Ctrl+V</b>로 붙여넣으면 브라우저 안에서 글자를 읽어
+      <b>100점 만점 안전 점수</b>와 위험 문구, 조항별 <b>법적 근거</b>, 원문을 바로 고치는 <b>안전 문구 교체</b>,
+      인쇄·<b>PDF 리포트</b>까지 한 번에 정리합니다.
     </p>
     <p class="privacy">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>
@@ -548,6 +602,31 @@
         <button class="chip" type="button" data-preset="2">잘 쓴 예시</button>
       </div>
 
+      <!-- 사진·캠처 OCR (v2.1): 이미지는 이 브라우저 안에서만 읽는다 -->
+      <div class="ocr" id="ocr">
+        <div class="ocr__head">
+          <span class="ocr__badge">사진 OCR</span>
+          <p>계약서 사진·캠처를 올리거나 <kbd>Ctrl</kbd>+<kbd>V</kbd>로 붙여넣으면 글자를 읽어 바로 검사합니다.</p>
+        </div>
+        <div class="ocr__actions">
+          <label class="btn btn--ghost btn--sm" for="image-input" id="ocr-pick">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2.6"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.4-2h5.2L16 6"/></svg>
+            사진·캠처 올리기
+          </label>
+          <input type="file" id="image-input" accept="image/*" hidden>
+          <span class="ocr__installed" id="ocr-hint">JPG·PNG·WebP · 화면을 그대로 캠처해 붙여넣어도 됩니다</span>
+        </div>
+        <p class="ocr__privacy"><b>이미지는 기기에서만 읽습니다.</b> 사진은 서버로 전송되지 않고, 글자 인식도 이 브라우저에서 끝나며 저장되지 않습니다.</p>
+        <div class="ocr__state" id="ocr-state" hidden>
+          <div class="ocr__row">
+            <img class="ocr__thumb" id="ocr-thumb" alt="불러온 계약서 사진 미리보기">
+            <p class="ocr__msg" id="ocr-msg" role="status" aria-live="polite">글자를 읽는 중입니다…</p>
+            <button class="ocr__cancel" type="button" id="ocr-cancel">취소</button>
+          </div>
+          <div class="ocr__bar" role="progressbar" aria-label="글자 인식 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ocr-bar"><i id="ocr-bar-fill"></i></div>
+        </div>
+      </div>
+
       <label class="sr" for="clause-input">검사할 계약서 문구</label>
       <textarea id="clause-input" maxlength="20000" spellcheck="false"
         placeholder="계약서나 특약 문구를 붙여넣으세요. 예) &#10;임대인은 보증금 반환에 대한 책임을 지지 않는다.&#10;모든 수리 및 보수 비용은 임차인이 부담한다."></textarea>
@@ -567,9 +646,26 @@
         <button class="btn btn--ghost" type="button" id="clear">비우기</button>
       </div>
       <p class="note">안전 점수는 알려진 위험 문구 패턴과 빠진 보호 조항으로 계산합니다. 문구를 고치면 점수도 바로 올라갑니다.</p>
+
+      <div class="key-risks" aria-label="핵심 점검 항목">
+        <p class="key-risks__t">수시로 바뀌는 법령을 다 쫒지 않고, 잘 빠지지 않는 핵심 5축에 집중합니다</p>
+        <ul>
+          <li><b>위약금·손해배상</b> 실제 손해보다 큰 예정액, 임금·대금 공제</li>
+          <li><b>자동 갱신</b> 통지 없이 기간이 늘어나거나 조용히 연장되는 조항</li>
+          <li><b>일방 해지</b> 한쪽만 언제든 해지·퇴거·해고</li>
+          <li><b>지재권 일괄 양도</b> 저작권·2차적저작물작성권 포괄 이전</li>
+          <li><b>관할 법원·비용</b> 상대 소재지 전속관할, 분쟁 비용 전가</li>
+        </ul>
+        <p class="key-risks__n">법령은 자주 개정되지만 이 다섯 가지는 계약서에서 반복적으로 문제가 되는 촉입니다. 조항별 법적 근거는 결과 카드에서 펼처 볼 수 있습니다.</p>
+      </div>
     </div>
 
     <div class="result" id="result" aria-live="polite"></div>
+
+    <div class="law-notice">
+      <p><b>일반적인 계약 리스크 1차 체크용이며 법률 자문이 아닙니다.</b> 이 도구는 계약서 문구에서 자주 문제가 되는 패턴을 찾아 주는 참고 도구로, 계약의 효력이나 손해배상 여부를 판단하지 않습니다.</p>
+      <p>법령은 수시로 개정되므로 최신 법령과 사건의 구체적 상황에 따라 결과가 달라질 수 있습니다. 금액이 크거나 분쟁 중인 계약은 변호사·공인노무사·공인중개사 등 전문가와 상담하세요. 검사한 문구와 사진은 서버로 전송되지 않습니다.</p>
+    </div>
 
     <section class="hist" id="hist" aria-labelledby="hist-title">
       <div class="hist__head">
@@ -747,6 +843,23 @@
         이 도구는 ③④⑤를 돕고, ①②는 직접 확인해야 합니다.
       </div>
 
+      <h3 id="g-ocr">v2.1 — 계약서 사진·캠처 OCR</h3>
+      <p>
+        계약서가 종이나 사진으로만 있을 때는 <b>사진·캠처 올리기</b>로 이미지를 고르거나, 화면을 캠처해
+        <b>Ctrl+V</b>로 붙여넣으면 됩니다. 브라우저 안에서 <b>한글·영문 OCR</b>이 글자를 읽어 입력창에 넣고
+        곧바로 검사를 시작합니다.
+      </p>
+      <p>
+        인식 엔진(Tesseract.js)은 처음 한 번만 내려받고, <b>사진은 서버로 전송되지 않으며 어디에도 저장되지 않습니다</b>.
+        기존에 붙여넣어 둔 문구는 지우지 않고 뒤에 이어 붙입니다. 손글씨·기울어진 사진·흐린 사진은 인식률이 떨어지므로,
+        가능하면 문서를 평평하게 놓고 밝은 곳에서 정면으로 찍으세요. 글자가 거의 읽히지 않으면 직접 붙여넣기를 권합니다.
+      </p>
+      <p>
+        수시로 개정되는 법령을 모두 쫓아가는 대신, 계약서에서 반복적으로 문제가 되는
+        <b>핵심 5축</b>—위약금·손해배상, 자동 갱신, 일방 해지, 지재권 일괄 양도, 관할 법원·비용 전가—에 집중합니다.
+        이 도구는 <b>일반적인 계약 리스크 1차 체크용이며 법률 자문이 아닙니다</b>. 금액이 크거나 분쟁 중인 계약은 전문가 상담을 받으세요.
+      </p>
+
       <h3 id="g-v2">v2.0 — 점수·법적 근거·자동 수정·리포트</h3>
       <p>
         검사 결과는 이제 <b>계약서 안전 점수(100점 만점)</b>로 요약됩니다. 위험 조항 1건당 18점, 주의 조항 1건당 9점,
@@ -876,7 +989,7 @@
     <div class="shell foot">
       <div>
         <p><b>MonoMint</b> — 설치 없이 바로 쓰는 무료 웹 도구함 · by Carpe.diem</p>
-        <p style="margin-top:6px">ClauseGuard v2.0 · 안전 점수·자동 수정·PDF 리포트 · 입력한 계약 문구는 서버로 전송되지 않습니다.</p>
+        <p style="margin-top:6px">ClauseGuard v2.1 · 사진 OCR·안전 점수·자동 수정·PDF 리포트 · 입력한 계약 문구와 사진은 서버로 전송되지 않습니다.</p>
       </div>
       <div class="foot-links">
         <a href="https://monomint-lab.github.io/">MonoMint 허브</a>
@@ -1118,6 +1231,14 @@
           why: "내가 사는 곳과 먼 법원으로 관할이 정해지면 100만 원을 받으려고 왕복 교통비와 변호사비를 쓰게 됩니다. 실제로는 권리를 포기하게 만드는 조항입니다.",
           fix: "분쟁은 피고의 주소지 관할 법원에서 다루고, 각자의 비용은 각자가 부담한다.",
           ask: "관할 조항을 조정하고 싶습니다. '피고 주소지 관할 법원, 비용은 각자 부담'으로 바꿔 주실 수 있을까요? 발주처 소재지 전속관할은 부담이 큽니다."
+        },
+        {
+          id: "auto-renew", risk: "balance", basis: "계약 자유의 원칙상 자동 갱신 약정 자체는 유효하지만, 갱신 조건·통지 기간이 없으면 대금·기간을 다시 협상할 기회가 사라집니다. 민법 제639조의 목시적 갱신과 같은 취지로, 갱신 의사와 통지 방법을 계약서에 두는 것이 안전합니다.", demand: "자동 갱신 조항에 기간과 통지 방법을 넣어 주세요. '계약 만료 30일 전까지 서면 통지가 없으면 같은 조건으로 3개월 갱신, 양쪽 모두 30일 전 통지로 종료할 수 있다'로 수정해 주세요.", level: "warn", law: "민법 제639조·제662조",
+          title: "자동 갱신·목시적 연장 특약",
+          re: [/자동\s*(?:으로\s*)?(?:갱신|연장|연기)(?!\s*하지)/, /(?:별도|별도의?)\s*의사\s*표시가?\s*없[^\n]{0,20}(?:갱신|연장)/, /(?:이의|통지)\s*(?:가)?\s*없(?:는|을\s*경우)[^\n]{0,20}(?:갱신|연장)[^\n]{0,12}(?:된|한다|본다)/],
+          why: "‘별도 통지가 없으면 자동으로 갱신’만 적혀 있으면, 더 일하고 싶지 않아도 기간이 이어지고 단가도 그대로 유지됩니다. 거래처가 바뀌거나 작업량이 줄었을 때 빠져나갈 시점을 놓치게 됩니다.",
+          fix: "계약 만료 30일 전까지 서면 통지가 없으면 같은 조건으로 3개월씩 갱신한다. 어느 한쪽이든 30일 전 서면 통지로 계약을 종료할 수 있다. 갱신 시 단가와 업무 범위는 다시 협의한다.",
+          ask: "자동 갱신 조항에 종료 시점을 정하고 싶습니다. '계약 만료 30일 전까지 서면 통지가 없으면 같은 조건으로 3개월 갱신, 양쪽 모두 30일 전 통지로 종료 가능, 갱신 시 단가·업무 범위 재협의'로 바꿔 주실 수 있을까요?"
         }
       ],
       required: [
@@ -1570,7 +1691,6 @@
       '<p style="margin-top:8px"><b>3. 현장 대조</b>: 등기부등본 및 상대방 신분증 원본은 계약 당일 현장에서 직접 확인하세요.</p>' +
       '<p style="margin-top:8px"><b>4. 보증금·계좌 확인</b>: 임대차 계약 시 등기부등본 갑·을구 최종 소유자와 송금 계좌 명의가 일치하는지 확인하세요.</p>' +
       '<p style="margin-top:8px"><b>5. 위약금 조항</b>: 계약 해지 시 과도한 위약금이나 손해배상 예정액이 설정되어 있지 않은지 점검하세요.</p>' +
-      '<p style="margin-top:12px; border-top:1px solid rgba(255,255,255,0.08); padding-top:10px;"><a href="https://monomint-lab.github.io/Monomint.ReviewReply/" style="color:#38f2c7; text-decoration:none;">→ MonoMint 계약서 독소조항 검사 도구 모음 바로가기</a></p>' +
       '</div></details>';
 
     /* 독소조항별 수정 예시 텍스트 추가 */
@@ -1578,14 +1698,6 @@
       '<p><b>1. 원상복구 특약</b>: (원문) "임차인은 퇴거 시 집안의 모든 파손 및 오염을 원상복구한다" → (수정 예시) "임차인은 입주 시 현 상태를 확인하고, 통상적인 노후화 및 기존 파손을 제외한 고의·과실 파손에 한하여 원상복구한다."</p>' +
       '<p style="margin-top:8px"><b>2. 일방적 해지 특약</b>: (원문) "임대인은 언제든지 계약을 해지할 수 있다" → (수정 예시) "임대인 또는 임차인이 계약을 해지하고자 할 때는 최소 1개월 전에 상대방에게 서면으로 통지하여야 한다."</p>' +
       '<p style="margin-top:8px"><b>3. 과도한 위약금 특약</b>: (원문) "계약 위반 시 총 보증금의 30%를 위약금으로 한다" → (수정 예시) "계약 위반 시 위약금은 계약금 총액의 10%를 초과하지 않는다."</p>' +
-      '</div></details>;
-
-    /* 독소조항 자가 진단 체크리스트 아코디언 및 상세 해설 추가 */
-    html += '<details class="doc" style="margin-top:12px"><summary>독소조항 자가 진단 체크리스트 및 상세 해설</summary><div class="doc-body" style="font-size:14px; line-height:1.6; color:#a0b0c0;">' +
-      '<p><label style="display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;"><input type="checkbox" style="width:20px;height:20px;accent-color:#38f2c7;"> <b>1. 구두 약속</b>: 구두 합의는 법적 증거가 부족하므로 반드시 서면 특약으로 남겨야 안전합니다.</label></p>' +
-      '<p style="margin-top:8px"><label style="display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;"><input type="checkbox" style="width:20px;height:20px;accent-color:#38f2c7;"> <b>2. 원상복구</b>: 입주 시 파손 부위를 사진으로 남기고, 통상적 손오는 임차인 책임이 아님을 명시해야 합니다.</label></p>' +
-      '<p style="margin-top:8px"><label style="display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;"><input type="checkbox" style="width:20px;height:20px;accent-color:#38f2c7;"> <b>3. 위약금 과다</b>: 계약 해지 시 총액의 10%를 초과하는 과도한 위약금 조항은 무효 주장이 가능합니다.</label></p>' +
-      '<p style="margin-top:12px; border-top:1px solid rgba(255,255,255,0.08); padding-top:10px;"><b>독소조항 상세 설명 본문</b>: 계약서 작성 시 부당한 책임 전가, 일방적 계약 해지권 부여, 과도한 손해배상 예정 등은 민법 제103조(반사회질서 법률행위) 및 약관의 규제에 관한 법률에 따라 무효가 될 수 있습니다. 서명 전 상대방의 수정 거부 사유를 반드시 서면이나 메신저 기록으로 남기십시오.</p>' +
       '</div></details>';
 
     html += '<details class="doc" open><summary>표시된 원문 보기</summary><div class="doc-body">' + renderMarks(rep.text, rep.marks) + "</div></details>";
@@ -1995,12 +2107,219 @@
     toast("이 목록을 초기화했습니다.");
   });
 
+  /* ============================================================
+     사진·캠처 OCR (v2.1) — Tesseract.js(kor+eng)를 필요할 때만 CDN에서 불러와
+     이 브라우저 안에서 글자를 읽는다. 이미지는 어디로도 전송되지 않는다.
+     ============================================================ */
+  var OCR_CDN = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+  var ocrLib = null, ocrWorker = null, ocrBusy = false, ocrRun = 0;
+
+  function loadOcrLib(){
+    if (window.Tesseract) return Promise.resolve(window.Tesseract);
+    if (ocrLib) return ocrLib;
+    ocrLib = new Promise(function(resolve, reject){
+      var s = document.createElement("script");
+      s.src = OCR_CDN;
+      s.async = true;
+      s.crossOrigin = "anonymous";
+      s.onload = function(){
+        if (window.Tesseract) { resolve(window.Tesseract); } else { ocrLib = null; reject(new Error("no-tesseract")); }
+      };
+      s.onerror = function(){ ocrLib = null; reject(new Error("cdn")); };
+      document.head.appendChild(s);
+    });
+    return ocrLib;
+  }
+
+  function ocrEls(){
+    return {
+      box: $("ocr"), state: $("ocr-state"), msg: $("ocr-msg"), bar: $("ocr-bar-fill"),
+      barWrap: $("ocr-bar"), thumb: $("ocr-thumb"), cancel: $("ocr-cancel")
+    };
+  }
+
+  function ocrSetProgress(p, msg){
+    var e = ocrEls();
+    var pct = Math.max(0, Math.min(100, Math.round(p)));
+    if (e.bar) e.bar.style.width = pct + "%";
+    if (e.barWrap) e.barWrap.setAttribute("aria-valuenow", String(pct));
+    if (msg && e.msg) e.msg.innerHTML = msg;
+  }
+
+  function ocrShow(on){
+    var e = ocrEls();
+    if (e.state) e.state.hidden = !on;
+    if (e.cancel) e.cancel.hidden = !on;
+    if (!on && e.thumb){ e.thumb.hidden = true; e.thumb.removeAttribute("src"); }
+  }
+
+  /* OCR 결과를 계약서 입력창에 넣고 바로 검사한다. 기존 텍스트는 지우지 않는다. */
+  function ocrApplyText(raw){
+    var text = String(raw || "")
+      .replace(/\r\n?/g, "\n")
+      .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "")
+      .split("\n")
+      .map(function(line){ return line.replace(/[ \t]+/g, " ").trim(); })
+      .filter(function(line){ return line.length > 1 && /[\uAC00-\uD7A3A-Za-z0-9]/.test(line); })
+      .join("\n")
+      .trim();
+
+    if (text.length < 8){
+      ocrSetProgress(0, "<b>글자를 거의 찾지 못했습니다.</b> 밝고 선명한 사진으로 다시 시도하거나, 계약서 문구를 직접 붙여넣어 주세요.");
+      toast("글자를 찾지 못했습니다. 더 선명한 사진으로 다시 시도해 주세요.");
+      return 0;
+    }
+    var cut = text.length > 20000;
+    if (cut) text = text.slice(0, 20000);
+    var prev = ta.value.trim();
+    ta.value = prev ? prev + "\n" + text : text;
+    if (ta.value.length > 20000) ta.value = ta.value.slice(0, 20000);
+    updateCount();
+    runCheck(true);
+    ocrSetProgress(100, "<b>" + text.length.toLocaleString("ko-KR") + "자를 읽어 바로 검사했습니다.</b> 결과에서 위험 조항과 수정 문구를 확인하세요." + (cut ? " (20,000자까지만 검사)" : ""));
+    toast("사진에서 " + text.length.toLocaleString("ko-KR") + "자를 읽었습니다.");
+    track("ocr_done", { category: state.cat, chars: text.length, appended: prev ? 1 : 0 });
+    resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    return text.length;
+  }
+
+  function ocrFinish(){
+    ocrBusy = false;
+    var pick = $("ocr-pick");
+    if (pick) pick.removeAttribute("aria-busy");
+  }
+
+  function handleImageFile(file, source){
+    if (!file) return;
+    if (!/^image\//.test(file.type || "")){
+      toast("이미지 파일(JPG·PNG·WebP)만 읽을 수 있습니다.");
+      return;
+    }
+    if (file.size > 12 * 1024 * 1024){
+      toast("사진이 너무 큽니다. 12MB 이하로 줄여 주세요.");
+      return;
+    }
+    if (ocrBusy){
+      toast("이미 글자를 읽고 있습니다. 잠시만 기다려 주세요.");
+      return;
+    }
+    ocrBusy = true;
+    var myRun = ++ocrRun;
+    var e = ocrEls();
+    ocrShow(true);
+    ocrSetProgress(0, "사진을 준비하는 중…");
+    track("ocr_start", { category: state.cat, source: source || "file", size: file.size });
+
+    var objectUrl = "";
+    try { objectUrl = URL.createObjectURL(file); } catch(err){ objectUrl = ""; }
+    if (e.thumb && objectUrl){ e.thumb.src = objectUrl; e.thumb.hidden = false; }
+
+    function cleanup(){
+      ocrFinish();
+      if (objectUrl){ setTimeout(function(){ try { URL.revokeObjectURL(objectUrl); } catch(err){} }, 4000); }
+    }
+
+    loadOcrLib().then(function(Tess){
+      if (myRun !== ocrRun) { cleanup(); return; }
+      ocrSetProgress(8, "글자 인식 엔진을 준비합니다 (처음 한 번만 내려받습니다)…");
+      var mk = function(){
+        return Tess.createWorker("kor+eng", 1, {
+          logger: function(m){
+            if (myRun !== ocrRun) return;
+            if (m && typeof m.progress === "number"){
+              var p = 8 + m.progress * 86;
+              var label = m.status === "loading tesseract core" ? "인식 엔진을 불러오는 중…"
+                : m.status === "loading language traineddata" ? "한글·영문 사전을 불러오는 중…"
+                : m.status === "initializing api" ? "인식 준비 중…"
+                : "사진에서 글자를 읽는 중…";
+              ocrSetProgress(p, label + " <b>" + Math.round(m.progress * 100) + "%</b>");
+            }
+          }
+        });
+      };
+      var p = ocrWorker ? Promise.resolve(ocrWorker) : mk().then(function(w){ ocrWorker = w; return w; });
+      return p.then(function(worker){
+        if (myRun !== ocrRun) { cleanup(); return null; }
+        return worker.recognize(file).then(function(res){
+          if (myRun !== ocrRun) { cleanup(); return null; }
+          var text = res && res.data ? res.data.text : "";
+          ocrApplyText(text);
+          track("ocr_recognized", { category: state.cat, chars: (text || "").length });
+          return text;
+        });
+      }, function(err){
+        /* 워커 생성 실패 → 다음 시도에 다시 만들 수 있게 버린다 */
+        ocrWorker = null;
+        throw err;
+      });
+    }).then(function(){
+      cleanup();
+    }).catch(function(err){
+      ocrWorker = null;
+      var offline = !navigator.onLine;
+      ocrSetProgress(0, offline
+        ? "<b>오프라인입니다.</b> 사진 인식은 처음 한 번 인터넷에서 인식 엔진을 받아야 합니다. 연결 후 다시 시도하거나 문구를 직접 붙여넣어 주세요."
+        : "<b>사진 인식을 불러오지 못했습니다.</b> 잠시 후 다시 시도하거나, 계약서 문구를 직접 붙여넣어 주세요. (입력한 내용은 그대로 남아 있습니다)");
+      toast("사진 인식 엔진을 불러오지 못했습니다. 문구를 붙여넣어 주세요.");
+      track("ocr_error", { category: state.cat, reason: String(err && err.message || err).slice(0, 40) });
+      cleanup();
+    });
+  }
+
+  if ($("image-input")){
+    $("image-input").addEventListener("change", function(e){
+      var f = e.target.files && e.target.files[0];
+      e.target.value = "";
+      handleImageFile(f, "file");
+    });
+  }
+  if ($("ocr-cancel")){
+    $("ocr-cancel").addEventListener("click", function(){
+      ocrRun++;
+      ocrFinish();
+      ocrShow(false);
+      toast("사진 인식을 취소했습니다.");
+    });
+  }
+
+  /* Ctrl+V: 클립보드에 이미지가 있으면 그대로 인식. 텍스트 붙여넣기는 건드리지 않는다. */
+  document.addEventListener("paste", function(e){
+    var cd = e.clipboardData;
+    if (!cd) return;
+    var items = cd.items || [];
+    var img = null;
+    for (var i = 0; i < items.length; i++){
+      if (items[i].type && /^image\//.test(items[i].type)){ img = items[i].getAsFile(); break; }
+    }
+    if (!img) return;
+    e.preventDefault();
+    handleImageFile(img, "paste");
+  });
+
+  /* 드래그 앤 드롭도 같은 경로로 */
+  if ($("ocr")){
+    var drop = $("ocr");
+    ["dragenter", "dragover"].forEach(function(ev){
+      drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("is-drag"); });
+    });
+    ["dragleave", "dragend"].forEach(function(ev){
+      drop.addEventListener(ev, function(){ drop.classList.remove("is-drag"); });
+    });
+    drop.addEventListener("drop", function(e){
+      e.preventDefault();
+      drop.classList.remove("is-drag");
+      var dt = e.dataTransfer;
+      var f = dt && dt.files && dt.files[0];
+      if (f) handleImageFile(f, "drop");
+    });
+  }
+
   /* ============ boot ============ */
   setCat("rent");
   renderCl("rent");
   renderHist();
   updateCount();
-  track("view_tool", { tool: "clauseguard", version: "2.0" });
+  track("view_tool", { tool: "clauseguard", version: "2.1" });
 })();
 </script>
 </body>
