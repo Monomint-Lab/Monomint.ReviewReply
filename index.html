@@ -2301,9 +2301,18 @@
     html += '<button class="btn btn--ghost" type="button" data-print style="min-height:44px;">인쇄 / PDF 저장</button>';
     html += '<button class="btn btn--ghost" type="button" data-download style="min-height:44px;">수정본 .txt 저장</button>';
     html += '<button class="btn btn--ghost" type="button" data-raw-copy style="min-height:44px;">📋 계약서 원문 복사</button>';
-    html += '<button class="btn btn--solid" type="button" data-full-copy style="min-height:44px;background:#38f2c7;color:#060809;font-weight:700;">📋 결과창에 복사하기</button>';
     html += '</div>';
-    html += '<div style="margin-top:12px;text-align:center;"><button class="btn btn--solid" type="button" data-full-copy style="width:100%;min-height:44px;background:#38f2c7;color:#060809;font-weight:700;">📋 결과 복사하기 (공유·체류)</button></div>';
+
+    /* 복사 방지 계약서 요약 메모장 영역 */
+    html += '<div style="margin-top:16px;padding:16px;background:#121820;border:1px solid #1c2630;border-radius:12px;">';
+    html += '<h3 style="font-size:14px;color:#38f2c7;margin-bottom:8px;">복사 방지 계약서 요약 메모장</h3>';
+    html += '<p style="font-size:12px;color:#a0b0c0;margin-bottom:10px;line-height:1.5;">외부 복사 방지 처리된 계약서의 핵심 내용을 직접 타이핑하거나 요약하여 안전하게 보관하세요.</p>';
+    html += '<textarea id="clause-memo-pad" placeholder="여기에 계약서 핵심 내용이나 특약을 요약해 적어두세요 (브라우저 내에만 임시 저장됩니다)." style="width:100%;height:90px;background:#060809;color:#e8f0f8;border:1px solid #283442;border-radius:8px;padding:10px;font-size:13px;resize:vertical;"></textarea>';
+    html += '<div style="margin-top:8px;display:flex;gap:8px;">';
+    html += '<button class="btn btn--solid" type="button" id="btn-save-memo" style="flex:1;min-height:44px;font-size:13px;">메모 저장</button>';
+    html += '<button class="btn btn--ghost" type="button" id="btn-clear-memo" style="min-height:44px;font-size:13px;">지우기</button>';
+    html += '</div>';
+    html += '</div>';
 
     /* contract review tips accordion with practical checklist */
     html += '<details class="doc" style="margin-top:16px"><summary>계약서 검토 실전 체크리스트</summary><div class="doc-body" style="font-size:14px; line-height:1.6; color:#a0b0c0;">' +
