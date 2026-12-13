@@ -1233,6 +1233,13 @@
         <li><b>권리 포기 약정:</b> 주택임대차보호법이나 근로기준법상 강행규정으로 보호되는 권리는 포기할 수 없음을 안내하세요.</li>
       </ul>
     </div>
+    <div class="card" id="auto-renew-checker" style="margin-top:20px;padding:16px;">
+      <h2 style="font-size:1rem;margin-bottom:12px;color:#38f2c7;">계약 기간 중 자동 갱신 조항 체크기</h2>
+      <p style="font-size:0.9rem;line-height:1.6;color:#c9d1d9;margin-bottom:12px;">계약서에 포함된 자동 갱신(묵시적 갱신·자동 연장) 조항과 해지 통보 기한을 검사합니다.</p>
+      <textarea id="auto-renew-input" placeholder="여기에 계약서 내 자동 갱신 관련 조항 문구를 입력하세요..." style="width:100%;min-height:90px;background:#0d1117;color:#c9d1d9;border:1px solid #30363d;border-radius:6px;padding:10px;font-size:0.9rem;box-sizing:border-box;margin-bottom:12px;"></textarea>
+      <button type="button" id="auto-renew-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:10px 16px;background:#38f2c7;color:#060809;border:0;border-radius:6px;font-weight:700;cursor:pointer;font-size:0.9rem;">자동 갱신 조항 위험도 검사</button>
+      <div id="auto-renew-result" style="margin-top:12px;font-size:0.9rem;color:#c9d1d9;line-height:1.6;"></div>
+    </div>
     <div class="card" id="risk-check" style="margin-top:20px;padding:16px;">
       <h2 style="font-size:1rem;margin-bottom:12px;color:#38f2c7;">계약 전 필수 체크리스트</h2>
       <ul style="padding-left:20px;font-size:0.9rem;line-height:1.6;color:#c9d1d9;">
