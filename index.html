@@ -1065,8 +1065,10 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<div id="law-tooltip" style="display:none;position:fixed;z-index:9999;background:#11161a;border:1px solid #38f2c7;padding:12px;border-radius:8px;max-width:280px;font-size:0.85rem;color:#c9d1d9;box-shadow:0 4px 12px rgba(0,0,0,0.5);"></div>
+
 <script>
-// 지시 반영: 결과창 하단에 계약서 검사 결과 전체를 텍스트 파일로 다운로드하는 버튼 추가
+// 계약서 독소조항 체크 결과 창에 관련 법령 요약 툴팁 기능 추가
 (function(){
   window.addEventListener('DOMContentLoaded', function(){
     var resArea = document.querySelector('.result-area') || document.querySelector('#resultArea') || document.querySelector('main');
