@@ -1018,6 +1018,44 @@
         <p style="font-size:13px;color:#c9d1d9;margin:0 0 12px;line-height:1.6">계약서에 자주 등장하는 법률 용어와 민법·주택임대차보호법상 개념을 모아둔 사전 링크입니다.</p>
         <a class="btn btn--solid" href="terms.html" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 16px;font-size:14px;text-decoration:none">법률 용어 사전 보기</a>
       </div>
+      <div style="margin-top:16px;padding:16px;background:#111518;border:1px solid #38f2c7;border-radius:12px;">
+        <h4 style="font-size:15px;color:#38f2c7;margin:0 0 10px;font-weight:700">위약금 부당성 자가진단 체크리스트</h4>
+        <p style="font-size:13px;color:#c9d1d9;margin:0 0 12px;line-height:1.6">계약서상 위약금 조항이 과도하거나 부당한지 직접 점검하는 위젯입니다.</p>
+        <label style="display:flex;align-items:center;gap:10px;font-size:13px;color:#c9d1d9;margin-bottom:10px;cursor:pointer;min-height:44px;">
+          <input type="checkbox" id="penalty-check-1" style="width:20px;height:20px;accent-color:#38f2c7;">
+          <span>총 계약금액의 10%를 초과하는 과도한 위약금인가?</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;font-size:13px;color:#c9d1d9;margin-bottom:10px;cursor:pointer;min-height:44px;">
+          <input type="checkbox" id="penalty-check-2" style="width:20px;height:20px;accent-color:#38f2c7;">
+          <span>실제 손해배상액 산정 없이 일방적으로 몰수하도록 정했는가?</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;font-size:13px;color:#c9d1d9;margin-bottom:12px;cursor:pointer;min-height:44px;">
+          <input type="checkbox" id="penalty-check-3" style="width:20px;height:20px;accent-color:#38f2c7;">
+          <span>최고(독촉) 절차 없이 즉시 계약 해지 및 위약벌을 부과하는가?</span>
+        </label>
+        <button type="button" id="penalty-eval-btn" class="btn btn--solid" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 16px;font-size:14px;cursor:pointer;">자가진단 결과 확인</button>
+        <p id="penalty-result-msg" style="font-size:13px;color:#38f2c7;margin-top:12px;font-weight:700;"></p>
+        <script>
+          (function(){
+            var btn = document.getElementById('penalty-eval-btn');
+            var msg = document.getElementById('penalty-result-msg');
+            if (!btn || !msg) return;
+            btn.addEventListener('click', function(){
+              var c1 = document.getElementById('penalty-check-1');
+              var c2 = document.getElementById('penalty-check-2');
+              var c3 = document.getElementById('penalty-check-3');
+              var count = (c1 && c1.checked ? 1 : 0) + (c2 && c2.checked ? 1 : 0) + (c3 && c3.checked ? 1 : 0);
+              if (count >= 2) {
+                msg.textContent = '위험: 부당한 위약금 조항일 가능성이 높습니다. 감액 요청이 필요합니다.';
+              } else if (count === 1) {
+                msg.textContent = '주의: 일부 불리한 요소가 있습니다. 세부 조항을 검토하세요.';
+              } else {
+                msg.textContent = '안전: 체크된 항목이 없습니다. 통상적인 기준 범위 내입니다.';
+              }
+            });
+          })();
+        </script>
+      </div>
       <div style="margin-top:16px;padding:16px;background:#111518;border:1px solid #232d35;border-radius:8px;">
         <h4 style="font-size:14px;color:#38f2c7;margin:0 0 8px;">계약서 검토 시 자주 발생하는 분쟁 사례 요약</h4>
         <ul style="margin:0;padding-left:20px;font-size:13px;color:#c9d1d9;line-height:1.6;">
