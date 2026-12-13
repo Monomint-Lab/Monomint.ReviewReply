@@ -1057,12 +1057,79 @@
         <li><b>수리비용 전액 임차인 전가:</b> 노후 설비 등 구조적 하자에 대한 수선 의무를 임차인에게 떠넘기는 조항입니다.</li>
       </ul>
     </div>
+    <div class="card" id="recent-history-card" style="margin-top:20px;padding:16px;display:none;">
+      <h2 style="font-size:1rem;margin-bottom:12px;color:#38f2c7;">최근 본 검사 항목 기록</h2>
+      <ul id="recent-history-list" style="padding-left:20px;font-size:0.9rem;line-height:1.6;color:#c9d1d9;"></ul>
+      <div style="margin-top:12px;">
+        <button type="button" id="clear-history-btn" style="min-height:44px;min-width:44px;padding:8px 16px;background:#21262d;color:#38f2c7;border:1px solid #30363d;border-radius:6px;font-weight:700;cursor:pointer;font-size:0.85rem;">기록 지우기</button>
+      </div>
+    </div>
     <p class="disclaimer" style="margin-top:16px;">
       <b>법적 안내</b> — 본 도구는 일반적 체크리스트 참고용이며 법률 자문을 대신하지 않습니다.
       검사 결과는 문장 패턴에 따른 참고 정보이고, 계약의 효력이나 손해배상 여부를 판단하지 않습니다.
       금액이 크거나 이미 분쟁 중인 사안은 변호사·공인노무사 등 전문가와 상담하세요.
     </p>
   </section>
+
+  <script>
+  (function(){
+    var STORAGE_KEY = 'clauseguard_recent_items';
+    function saveRecentItem(title) {
+      if (!title) return;
+      try {
+        var list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        list = list.filter(function(item) { return item !== title; });
+        list.unshift(title);
+        if (list.length > 5) list = list.slice(0, 5);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        renderRecentItems();
+      } catch(e) {}
+    }
+    function renderRecentItems() {
+      var card = document.getElementById('recent-history-card');
+      var listEl = document.getElementById('recent-history-list');
+      if (!card || !listEl) return;
+      try {
+        var list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        if (list.length === 0) {
+          card.style.display = 'none';
+          return;
+        }
+        card.style.display = 'block';
+        listEl.innerHTML = '';
+        list.forEach(function(item) {
+          var li = document.createElement('li');
+          li.textContent = item;
+          listEl.appendChild(li);
+        });
+      } catch(e) {
+        card.style.display = 'none';
+      }
+    }
+    window.addEventListener('DOMContentLoaded', function() {
+      renderRecentItems();
+      var clearBtn = document.getElementById('clear-history-btn');
+      if (clearBtn) {
+        clearBtn.onclick = function() {
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+            renderRecentItems();
+          } catch(e) {}
+        };
+      }
+      // Hook into tab or preset clicks to record recent inspected items
+      var tabs = document.querySelectorAll('.tab, button[data-tab], select, .preset-btn');
+      tabs.forEach(function(el) {
+        el.addEventListener('click', function() {
+          var txt = el.textContent || el.innerText || '';
+          if (txt.trim()) {
+            saveRecentItem('검사 유형/항목: ' + txt.trim().substring(0, 30));
+          }
+        });
+      });
+    });
+  })();
+  </script>
 
   <footer>
     <div class="shell foot">
