@@ -1165,6 +1165,10 @@
     if (!resArea) return;
     var wrap = document.createElement('div');
     wrap.style.cssText = 'margin-top:16px;text-align:right;';
+    var timeEl = document.createElement('div');
+    timeEl.style.cssText = 'margin-bottom:8px;font-size:0.85rem;color:#8b949e;';
+    timeEl.textContent = '예상 소요 읽기 시간: 약 2분';
+    wrap.appendChild(timeEl);
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.textContent = '검사 결과 텍스트 다운로드';
