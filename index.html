@@ -1271,6 +1271,44 @@
       <textarea id="auto-renew-input" placeholder="여기에 계약서 내 자동 갱신 관련 조항 문구를 입력하세요..." style="width:100%;min-height:90px;background:#0d1117;color:#c9d1d9;border:1px solid #30363d;border-radius:6px;padding:10px;font-size:0.9rem;box-sizing:border-box;margin-bottom:12px;"></textarea>
     </div>
     <div class="card" id="delay-calc-widget" style="margin-top:20px;padding:16px;">
+      <h2 style="font-size:1rem;margin-bottom:12px;color:#38f2c7;">내용증명 발송 전 체크리스트</h2>
+      <p style="font-size:0.85rem;color:#c9d1d9;line-height:1.6;margin-bottom:12px;">계약 위반 및 불공정 조항에 대해 내용증명을 발송하기 전 필수 확인 사항을 점검합니다.</p>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+        <label style="display:flex;align-items:center;min-height:44px;font-size:0.85rem;color:#c9d1d9;cursor:pointer;"><input type="checkbox" id="cl-1" style="width:20px;height:20px;margin-right:8px;accent-color:#38f2c7;"> 계약서 원본 및 관련 증빙 자료(문자, 통화녹음 등) 확보 여부</label>
+        <label style="display:flex;align-items:center;min-height:44px;font-size:0.85rem;color:#c9d1d9;cursor:pointer;"><input type="checkbox" id="cl-2" style="width:20px;height:20px;margin-right:8px;accent-color:#38f2c7;"> 상대방의 정확한 주소 및 연락처 확인 여부</label>
+        <label style="display:flex;align-items:center;min-height:44px;font-size:0.85rem;color:#c9d1d9;cursor:pointer;"><input type="checkbox" id="cl-3" style="width:20px;height:20px;margin-right:8px;accent-color:#38f2c7;"> 요구 사항(시정 기한, 미이행 시 계약 해지 통보 등)의 구체적 명시 여부</label>
+      </div>
+      <button type="button" id="cl-check-btn" style="min-height:44px;min-width:44px;padding:10px 16px;background:#38f2c7;color:#060809;border:0;border-radius:6px;font-weight:700;cursor:pointer;font-size:0.9rem;">체크리스트 완료 상태 저장</button>
+      <div id="cl-output" style="margin-top:12px;font-size:0.85rem;color:#38f2c7;display:none;"></div>
+    </div>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const btn = document.getElementById('cl-check-btn');
+        const out = document.getElementById('cl-output');
+        if (btn && out) {
+          const c1 = document.getElementById('cl-1');
+          const c2 = document.getElementById('cl-2');
+          const c3 = document.getElementById('cl-3');
+          try {
+            const saved = localStorage.getItem('monomint_legal_checklist');
+            if (saved) {
+              const parsed = JSON.parse(saved);
+              if (c1) c1.checked = !!parsed.c1;
+              if (c2) c2.checked = !!parsed.c2;
+              if (c3) c3.checked = !!parsed.c3;
+            }
+          } catch(e){}
+          btn.addEventListener('click', function() {
+            const data = { c1: c1 ? c1.checked : false, c2: c2 ? c2.checked : false, c3: c3 ? c3.checked : false };
+            try {
+              localStorage.setItem('monomint_legal_checklist', JSON.stringify(data));
+            } catch(e){}
+            out.style.display = 'block';
+            out.textContent = '체크리스트 상태가 안전하게 저장되었습니다.';
+          });
+        }
+      });
+    </script>
       <h2 style="font-size:1rem;margin-bottom:12px;color:#38f2c7;">지연손해금 연이율 계산기</h2>
       <p style="font-size:0.85rem;color:#c9d1d9;line-height:1.6;margin-bottom:12px;">미지급 대금이나 보증금 반환 지연 시 법정 이율(연 5% 또는 연 12%)을 기준으로 지연손해금을 계산합니다.</p>
       <div style="margin-bottom:12px;">
