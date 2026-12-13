@@ -1938,7 +1938,7 @@
       '<button class="btn btn--ghost" type="button" data-full-copy style="width:100%">📋 독소조항 수정 요청용 내용 복사</button>' +
       '</div></div></details>';
 
-    html += '<details class="doc" open><summary>표시된 원문 보기</summary><div class="doc-body">' + renderMarks(rep.text, rep.marks) + "</div></details>";
+    html += '<div style="margin:16px 0;"><button class="btn btn--ghost" type="button" id="btn-toggle-raw" style="width:100%;min-height:44px;">📄 계약서 전문 보기 토글</button></div><details class="doc" id="doc-raw-wrap"><summary>표시된 원문 보기</summary><div class="doc-body">' + renderMarks(rep.text, rep.marks) + "</div></details>";
 
     resultEl.innerHTML = html;
     renderPrint(rep);
