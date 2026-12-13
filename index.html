@@ -1068,7 +1068,7 @@
 <div id="law-tooltip" style="display:none;position:fixed;z-index:9999;background:#11161a;border:1px solid #38f2c7;padding:12px;border-radius:8px;max-width:280px;font-size:0.85rem;color:#c9d1d9;box-shadow:0 4px 12px rgba(0,0,0,0.5);"></div>
 
 <script>
-// 계약서 독소조항 체크 결과 창에 관련 법령 요약 툴팁 기능 추가
+// 계약서 독소조항 체크 결과 창에 관련 법령 요약 툴팁 기능 추가 및 자주 묻는 독소조항 대처법 아코디언 메뉴 추가
 (function(){
   window.addEventListener('DOMContentLoaded', function(){
     var resArea = document.querySelector('.result-area') || document.querySelector('#resultArea') || document.querySelector('main');
@@ -1093,6 +1093,14 @@
     };
     wrap.appendChild(btn);
     resArea.appendChild(wrap);
+
+    var faqWrap = document.createElement('div');
+    faqWrap.style.cssText = 'margin-top:20px;padding:16px;background:#11161a;border:1px solid #30363d;border-radius:8px;';
+    faqWrap.innerHTML = '<h3 style="font-size:1rem;color:#38f2c7;margin-bottom:12px;">자주 묻는 독소조항 대처법</h3>' +
+      '<details style="margin-bottom:8px;"><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:#c9d1d9;">보증금 반환 거부 조항</summary><p style="margin-top:8px;font-size:0.9rem;color:#8b949e;line-height:1.5;">강행규정 위반으로 무효이며, 계약 종료 14일 이내 반환 문구로 수정하세요.</p></details>' +
+      '<details style="margin-bottom:8px;"><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:#c9d1d9;">갱신요구권 포기 특약</summary><p style="margin-top:8px;font-size:0.9rem;color:#8b949e;line-height:1.5;">주택임대차보호법에 따라 미리 포기할 수 없으므로 법정 갱신요구권을 행사할 수 있습니다.</p></details>' +
+      '<details><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:#c9d1d9;">수리비 전액 임차인 전가</summary><p style="margin-top:8px;font-size:0.9rem;color:#8b949e;line-height:1.5;">민법상 임대인 수선 의무가 있으므로 고의·과실 파손으로 한정하여 수정 요청하세요.</p></details>';
+    resArea.appendChild(faqWrap);
   });
 })();
 </script>
