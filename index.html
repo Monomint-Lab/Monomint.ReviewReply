@@ -1269,6 +1269,52 @@
       <h2 style="font-size:1rem;margin-bottom:12px;color:#38f2c7;">계약 기간 중 자동 갱신 조항 체크기</h2>
       <p style="font-size:0.9rem;line-height:1.6;color:#c9d1d9;margin-bottom:12px;">계약서에 포함된 자동 갱신(묵시적 갱신·자동 연장) 조항과 해지 통보 기한을 검사합니다.</p>
       <textarea id="auto-renew-input" placeholder="여기에 계약서 내 자동 갱신 관련 조항 문구를 입력하세요..." style="width:100%;min-height:90px;background:#0d1117;color:#c9d1d9;border:1px solid #30363d;border-radius:6px;padding:10px;font-size:0.9rem;box-sizing:border-box;margin-bottom:12px;"></textarea>
+    </div>
+    <div class="card" id="delay-calc-widget" style="margin-top:20px;padding:16px;">
+      <h2 style="font-size:1rem;margin-bottom:12px;color:#38f2c7;">지연손해금 연이율 계산기</h2>
+      <p style="font-size:0.85rem;color:#c9d1d9;line-height:1.6;margin-bottom:12px;">미지급 대금이나 보증금 반환 지연 시 법정 이율(연 5% 또는 연 12%)을 기준으로 지연손해금을 계산합니다.</p>
+      <div style="margin-bottom:12px;">
+        <label for="delay-amount" style="display:block;font-size:0.85rem;color:#c9d1d9;margin-bottom:6px;">미지급 금액 (원)</label>
+        <input type="number" id="delay-amount" placeholder="예: 10000000" style="width:100%;min-height:44px;padding:10px;background:#0d1117;border:1px solid #30363d;border-radius:6px;color:#c9d1d9;font-size:0.9rem;box-sizing:border-box;">
+      </div>
+      <div style="margin-bottom:12px;">
+        <label for="delay-days" style="display:block;font-size:0.85rem;color:#c9d1d9;margin-bottom:6px;">지연 일수 (일)</label>
+        <input type="number" id="delay-days" placeholder="예: 30" style="width:100%;min-height:44px;padding:10px;background:#0d1117;border:1px solid #30363d;border-radius:6px;color:#c9d1d9;font-size:0.9rem;box-sizing:border-box;">
+      </div>
+      <div style="margin-bottom:12px;">
+        <label for="delay-rate" style="display:block;font-size:0.85rem;color:#c9d1d9;margin-bottom:6px;">연이율 (%)</label>
+        <select id="delay-rate" style="width:100%;min-height:44px;padding:10px;background:#0d1117;border:1px solid #30363d;border-radius:6px;color:#c9d1d9;font-size:0.9rem;box-sizing:border-box;">
+          <option value="5">민사 법정 이율 (연 5%)</option>
+          <option value="12">소송촉진 등 특례법상 법정 이율 (연 12%)</option>
+        </select>
+      </div>
+      <button type="button" id="delay-calc-btn" style="min-height:44px;min-width:44px;padding:10px 16px;background:#38f2c7;color:#060809;border:0;border-radius:6px;font-weight:700;cursor:pointer;font-size:0.9rem;">지연손해금 계산하기</button>
+      <div id="delay-result-output" style="margin-top:12px;font-size:0.85rem;color:#c9d1d9;line-height:1.6;display:none;padding:12px;background:#0d1117;border:1px solid #38f2c7;border-radius:6px;"></div>
+    </div>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const calcBtn = document.getElementById('delay-calc-btn');
+        const amtInput = document.getElementById('delay-amount');
+        const daysInput = document.getElementById('delay-days');
+        const rateSelect = document.getElementById('delay-rate');
+        const outDiv = document.getElementById('delay-result-output');
+        if (calcBtn && amtInput && daysInput && rateSelect && outDiv) {
+          calcBtn.addEventListener('click', function() {
+            const amt = parseFloat(amtInput.value);
+            const days = parseInt(daysInput.value, 10);
+            const rate = parseFloat(rateSelect.value);
+            outDiv.style.display = 'block';
+            if (isNaN(amt) || amt <= 0 || isNaN(days) || days < 0) {
+              outDiv.innerHTML = '<b style="color:#f85149;">입력 오류:</b> 금액과 지연 일수를 올바르게 입력해주세요.';
+              return;
+            }
+            const interest = Math.round(amt * (rate / 100) * (days / 365));
+            const total = amt + interest;
+            outDiv.innerHTML = '<b style="color:#38f2c7;">계산 결과:</b> 지연손해금은 약 <b>' + interest.toLocaleString() + '원</b>이며, 총 청구 가능 금액은 약 <b>' + total.toLocaleString() + '원</b>입니다. (단리 기준)';
+          });
+        }
+      });
+    </script>
       <button type="button" id="auto-renew-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:10px 16px;background:#38f2c7;color:#060809;border:0;border-radius:6px;font-weight:700;cursor:pointer;font-size:0.9rem;">자동 갱신 조항 위험도 검사</button>
       <div id="auto-renew-result" style="margin-top:12px;font-size:0.9rem;color:#c9d1d9;line-height:1.6;"></div>
     </div>
