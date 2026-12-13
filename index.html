@@ -2070,11 +2070,11 @@
     resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
-  /* 결과창 하단에 독소조항별 대응 요령 팁을 아코디언 접이식으로 추가 */
+  /* 결과창 하단에 독소조항별 법적 근거 요약 툴팁 추가 */
   var tipDetails = document.createElement("details");
   tipDetails.className = "card";
   tipDetails.style.marginTop = "16px";
-  tipDetails.innerHTML = '<summary style="cursor:pointer;font-weight:700;font-size:16px;min-height:44px;display:flex;align-items:center;justify-content:space-between;padding:4px 0;"><span>주요 독소조항별 대응 요령 팁</span><span id="expected-toxin-badge" style="background:#38f2c7;color:#060809;font-weight:700;font-size:16px;padding:2px 10px;border-radius:14px;min-width:32px;min-height:32px;display:inline-flex;align-items:center;justify-content:center;">0</span></summary><div style="font-size:14px;color:#a0aec0;line-height:1.6;margin-top:12px;border-top:1px solid #1a2327;padding-top:12px;">&bull; <strong>자동 갱신 및 과도한 위약금:</strong> 계약 해지 시 과도한 위약금이나 자동 갱신 조항은 민법 제398조 및 소비자분쟁해결기준을 근거로 수정 협의를 요구하세요.<br>&bull; <strong>원상복구 범위 모호:</strong> 통상적인 손상이나 노후화까지 임차인·외주자에게 전가하는 조항은 범위를 구체적으로 명시하도록 변경해야 합니다.<br>&bull; <strong>손해배상 책임 면제 및 일방적 계약 해지:</strong> 상대방의 귀책사유로 인한 손해배상 청구권을 원천 차단하는 조항은 무효 주장이 가능하므로 주의가 필요합니다.</div>';
+  tipDetails.innerHTML = '<summary style="cursor:pointer;font-weight:700;font-size:16px;min-height:44px;display:flex;align-items:center;justify-content:space-between;padding:4px 0;"><span>독소조항별 법적 근거 요약 툴팁</span><span id="expected-toxin-badge" style="background:#38f2c7;color:#060809;font-weight:700;font-size:16px;padding:2px 10px;border-radius:14px;min-width:32px;min-height:32px;display:inline-flex;align-items:center;justify-content:center;">0</span></summary><div style="font-size:14px;color:#a0aec0;line-height:1.6;margin-top:12px;border-top:1px solid #1a2327;padding-top:12px;">&bull; <strong>자동 갱신 및 과도한 위약금:</strong> 민법 제398조 및 주택임대차보호법 등에 의거하여 과도한 위약금은 제한됩니다.<br>&bull; <strong>원상복구 범위 모호:</strong> 통상 손해를 전가하는 부당 특약은 신의성실의 원칙에 따라 무효 주장이 가능합니다.<br>&bull; <strong>손해배상 책임 면제:</strong> 고의·과실로 인한 책임 면제 조항은 민법 제750조 및 약관규제법에 따라 효력이 없습니다.</div>';
   resultEl.appendChild(tipDetails);
   $("clear").addEventListener("click", function(){
     ta.value = "";
