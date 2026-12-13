@@ -1066,6 +1066,36 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+// 지시 반영: 결과창 하단에 계약서 검사 결과 전체를 텍스트 파일로 다운로드하는 버튼 추가
+(function(){
+  window.addEventListener('DOMContentLoaded', function(){
+    var resArea = document.querySelector('.result-area') || document.querySelector('#resultArea') || document.querySelector('main');
+    if (!resArea) return;
+    var wrap = document.createElement('div');
+    wrap.style.cssText = 'margin-top:16px;text-align:right;';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = '검사 결과 텍스트 다운로드';
+    btn.style.cssText = 'min-height:44px;min-width:44px;padding:12px 20px;background:#38f2c7;color:#060809;border:0;border-radius:6px;font-weight:700;cursor:pointer;font-size:0.95rem;';
+    btn.onclick = function(){
+      var textContent = document.body.innerText || document.documentElement.innerText;
+      var blob = new Blob([textContent], {type: 'text/plain;charset=utf-8'});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'ClauseGuard_Report.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    };
+    wrap.appendChild(btn);
+    resArea.appendChild(wrap);
+  });
+})();
+</script>
+
+<script>
 (function(){
   "use strict";
 
