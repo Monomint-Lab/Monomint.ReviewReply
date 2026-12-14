@@ -2432,7 +2432,7 @@
           + (r.level === "high" ? "위험" : "주의") + "</span></p>";
         h += '<p class="p-quote">“' + esc(f.sample.replace(/\s+/g, " ").slice(0, 240)) + "”</p>";
         h += "<p><b>문제점</b> " + esc(r.why) + "</p>";
-        h += "<p><b>권장 수정 문구</b> " + esc(r.fix) + "</p>";
+        h += "<p style=\"display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;\"><span style=\"flex:1;min-width:180px;\"><b>권장 수정 문구</b> " + esc(r.fix) + "</span><button class=\"btn btn--ghost btn-copy-fix\" type=\"button\" data-fix-text=\"" + esc(r.fix).replace(/"/g, "&quot;") + "\" style=\"min-height:44px;font-size:12px;padding:0 12px;\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" style=\"vertical-align:middle;margin-right:4px\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\" ry=\"2\"></rect><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"></path></svg>복사</button></p>";
         h += '<p class="p-law">근거: ' + esc(r.law) + "</p></div>";
       });
     }
