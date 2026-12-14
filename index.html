@@ -2470,6 +2470,9 @@
       });
     }
 
+    /* kakao share button top */
+    html += '<div style="margin-bottom:16px;text-align:center;"><button class="btn btn--solid" type="button" id="btn-kakao-share" style="width:100%;min-height:44px;background:#fee500;color:#000000;font-weight:700;">💬 카카오톡 공유하기 (즉시 복사)</button></div>';
+
     /* contract risk summary text banner with badge */
     var totalClausesCount = rep.high + rep.warn + rep.safe.length;
     var toxicRatio = totalClausesCount > 0 ? Math.round(((rep.high + rep.warn) / totalClausesCount) * 100) : 0;
@@ -2533,6 +2536,24 @@
     html += '</div></div>';
 
     /* 예상 절감 비용 계산기 텍스트 위젯 추가 */
+
+    setTimeout(function(){
+      var btnKakao = document.getElementById('btn-kakao-share');
+      if (btnKakao) {
+        btnKakao.addEventListener('click', function(){
+          var shareUrl = window.location.href;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).then(function(){
+              alert('공유 링크가 클립보드에 복사되었습니다. 카카오톡 창에 붙여넣기 하세요.');
+            }).catch(function(){
+              prompt('아래 링크를 복사하여 카카오톡으로 공유하세요:', shareUrl);
+            });
+          } else {
+            prompt('아래 링크를 복사하여 카카오톡으로 공유하세요:', shareUrl);
+          }
+        });
+      }
+    }, 100);
     html += '<div style="margin-top:16px;padding:16px;background:#121820;border:1px solid #1c2630;border-radius:12px;">';
     html += '<h3 style="font-size:14px;color:#38f2c7;margin-bottom:8px;">예상 절감 비용 계산기</h3>';
     html += '<p style="font-size:12px;color:#a0b0c0;margin-bottom:10px;line-height:1.5;">독소조항 사전 차단으로 아낄 수 있는 예상 분쟁 비용과 법적 손실 방어 금액을 계산합니다.</p>';
