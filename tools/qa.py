@@ -151,6 +151,7 @@ JS_DASH = """
     lawbox: document.querySelectorAll('.lawbox').length,
     issues: document.querySelectorAll('.issue').length,
     actions: [...document.querySelectorAll('.report-actions button')].map(txt),
+    actionKinds: ['data-full-copy', 'data-print', 'data-download'].filter(a => document.querySelector('.report-actions [' + a + ']')),
   };
 }
 """
@@ -340,7 +341,7 @@ def main():
                     rep.add("v2 조항별 법적 근거 토글", dash["lawbox"] == dash["issues"] and dash["issues"] > 0,
                             f"법적근거 {dash['lawbox']}개 / 조항 {dash['issues']}개")
                     rep.add("v2 협상 톤 버튼 2종", dash["toneBtns"] == 2, f"{dash['toneBtns']}개")
-                    rep.add("v2 리포트 액션 3종", len(dash["actions"]) == 3, " | ".join(dash["actions"]))
+                    rep.add("v2 리포트 액션 3종(전체 복사·인쇄·.txt)", len(dash["actionKinds"]) == 3, " | ".join(dash["actions"]))
 
                     page.locator(".lawbox summary").first.click()
                     page.wait_for_timeout(150)
@@ -382,7 +383,7 @@ def main():
                     rep.add("v2 치환 안내 토스트", "교체" in toast_txt, toast_txt[:40])
 
                     # full corrected contract copy
-                    page.locator("[data-full-copy]").click()
+                    page.locator(".report-actions [data-full-copy]").first.click()
                     page.wait_for_timeout(250)
                     full_clip = page.evaluate("() => navigator.clipboard.readText()")
                     cur_val = page.input_value("#clause-input")
