@@ -2401,9 +2401,11 @@
       });
     }
 
-    /* contract risk summary text banner */
+    /* contract risk summary text banner with badge */
+    var totalClausesCount = rep.high + rep.warn + rep.safe.length;
+    var toxicRatio = totalClausesCount > 0 ? Math.round(((rep.high + rep.warn) / totalClausesCount) * 100) : 0;
     var riskSummaryText = rep.high > 0 ? '이 계약서는 독소조항(' + rep.high + '건)이 발견되었습니다. 서명 전 반드시 수정 협의가 필요합니다.' : (rep.warn > 0 ? '이 계약서는 주의 조항이 포함되어 있습니다. 내용을 세밀히 확인하세요.' : '이 계약서는 전반적으로 안전한 조항으로 구성되어 있습니다.');
-    html += '<div style="margin-bottom:16px;padding:14px 16px;background:#121820;border:1px solid ' + (rep.high > 0 ? '#f85149' : (rep.warn > 0 ? '#d29922' : '#38f2c7')) + ';border-radius:12px;font-size:14px;color:#e8f0f8;line-height:1.5;"><strong style="color:' + (rep.high > 0 ? '#f85149' : (rep.warn > 0 ? '#d29922' : '#38f2c7')) + ';display:block;margin-bottom:4px;">📋 계약서 전체 위험도 요약</strong>' + esc(riskSummaryText) + '</div>';
+    html += '<div style="margin-bottom:16px;padding:14px 16px;background:#121820;border:1px solid ' + (rep.high > 0 ? '#f85149' : (rep.warn > 0 ? '#d29922' : '#38f2c7')) + ';border-radius:12px;font-size:14px;color:#e8f0f8;line-height:1.5;"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;gap:8px;flex-wrap:wrap;"><strong style="color:' + (rep.high > 0 ? '#f85149' : (rep.warn > 0 ? '#d29922' : '#38f2c7')) + ';margin:0;">📋 계약서 전체 위험도 요약</strong><span style="background:' + (rep.high > 0 ? 'rgba(248,81,73,0.15)' : (rep.warn > 0 ? 'rgba(210,153,34,0.15)' : 'rgba(56,242,199,0.15)')) + ';color:' + (rep.high > 0 ? '#f85149' : (rep.warn > 0 ? '#d29922' : '#38f2c7')) + ';border:1px solid ' + (rep.high > 0 ? '#f85149' : (rep.warn > 0 ? '#d29922' : '#38f2c7')) + ';padding:2px 8px;border-radius:20px;font-size:12px;font-weight:700;">예상 독소조항 비율 ' + toxicRatio + '%</span></div>' + esc(riskSummaryText) + '</div>';
 
     /* safe clauses */
     if (rep.safe.length){
