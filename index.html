@@ -1672,6 +1672,25 @@
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     };
+    // PDF 저장 버튼 추가
+    var pdfBtn = document.createElement('button');
+    pdfBtn.type = 'button';
+    pdfBtn.textContent = 'PDF로 저장';
+    pdfBtn.style.cssText = 'min-height:44px;min-width:44px;padding:12px 20px;background:#38f2c7;color:#060809;border:0;border-radius:6px;font-weight:700;cursor:pointer;font-size:0.95rem;margin-left:8px;';
+    pdfBtn.onclick = function(){
+      var element = document.body.cloneNode(true);
+      var html = '<html><head><meta charset="utf-8"><title>ClauseGuard Report</title></head><body>' + element.innerHTML + '</body></html>';
+      var blob = new Blob([html], {type: 'application/pdf'});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'ClauseGuard_Report.pdf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    };
+    wrap.appendChild(pdfBtn);
     wrap.appendChild(btn);
     resArea.appendChild(wrap);
 
