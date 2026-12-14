@@ -1280,6 +1280,28 @@
       </details>
     </div>
     <div class="card" id="result-box" style="margin-top:20px;padding:16px;">
+      <div style="margin-bottom:16px;">
+        <button type="button" id="download-checklist-btn" style="min-height:44px;min-width:44px;padding:10px 16px;background:#38f2c7;color:#060809;border:0;border-radius:6px;font-weight:700;cursor:pointer;font-size:0.9rem;width:100%;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">핵심 체크리스트 다운로드</button>
+      </div>
+      <script>
+        document.addEventListener('DOMContentLoaded', function() {
+          const dlBtn = document.getElementById('download-checklist-btn');
+          if (dlBtn) {
+            dlBtn.addEventListener('click', function() {
+              const content = '=== MonoMint ClauseGuard 핵심 체크리스트 ===\n1. 보증금 및 대금 반환 기한 명시\n2. 부당한 위약벌 및 손해배상 예정액 상한 확인\n3. 일방적 수리비 및 비용 전가 조항 삭제\n4. 계약 갱신 및 해지 요건 명확화\n5. 개인정보 및 민감정보 보호 조항 확인';
+              const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = 'monomint-checklist.txt';
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              URL.revokeObjectURL(url);
+            });
+          }
+        });
+      </script>
       <div class="card" style="margin-bottom:16px;padding:12px;background:#0d1117;border:1px solid #38f2c7;border-radius:6px;">
         <h3 style="font-size:0.9rem;margin-bottom:6px;color:#38f2c7;">계약서 원문 붙여넣기 주의사항 팁</h3>
         <p style="font-size:0.85rem;line-height:1.6;color:#c9d1d9;margin:0;">계약서 전체 문구를 붙여넣을 때 당사자 주민등록번호나 계좌번호 등 민감한 개인정보는 제외하고 조항 위주로 검사하세요. 브라우저 안에서만 실행되어 서버로 전송되지는 않지만 안전한 이용을 권장합니다.</p>
