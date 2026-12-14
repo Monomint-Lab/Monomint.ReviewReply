@@ -1302,13 +1302,25 @@
     <div class="card" id="result-box" style="margin-top:20px;padding:16px;">
       <p style="font-size:0.8rem;color:#8b949e;line-height:1.5;margin-bottom:16px;text-align:center;">검사 기준 출처: 대한민국 민법, 주택임대차보호법, 상가건물 임대차보호법 및 공정거래위원회 표준 약관</p>
       <div style="margin-bottom:16px;">
-        <details style="background:#0d1117;border:1px solid #38f2c7;border-radius:6px;padding:12px;margin-bottom:16px;">
-          <summary style="cursor:pointer;font-weight:700;color:#38f2c7;min-height:44px;display:flex;align-items:center;">검사 결과 항목별 상세 해설 보기</summary>
-          <div style="font-size:0.9rem;line-height:1.6;color:#c9d1d9;margin-top:8px;">
-            <p style="margin:0 0 8px 0;">1. 독소조항 항목별 법적 근거와 위험도 상세 해설이 이 영역에 표시됩니다.</p>
-            <p style="margin:0;">2. 각 항목의 수정 요청 문구와 대응 가이드를 펼쳐서 확인하실 수 있습니다.</p>
-          </div>
-        </details>
+        <div style="background:#0d1117;border:1px solid #38f2c7;border-radius:6px;padding:12px;margin-bottom:16px;">
+          <h3 style="font-size:0.95rem;color:#38f2c7;margin-bottom:10px;">계약서 검사 체크리스트 항목별 상세 도움말</h3>
+          <details style="margin-bottom:8px;">
+            <summary style="cursor:pointer;font-weight:700;color:#38f2c7;min-height:44px;display:flex;align-items:center;">1. 보증금·대금 반환 및 지연손해금 조항</summary>
+            <p style="font-size:0.9rem;line-height:1.6;color:#c9d1d9;margin-top:6px;">법적 근거: 민법 제397조(금전채무불이행과 손해배상). 반환 기한과 지연이자율이 명시되지 않으면 분쟁 시 입증과 청구가 어려우므로 구체적 날짜와 법정 이율 기재를 요구해야 합니다.</p>
+          </details>
+          <details style="margin-bottom:8px;">
+            <summary style="cursor:pointer;font-weight:700;color:#38f2c7;min-height:44px;display:flex;align-items:center;">2. 위약벌 및 손해배상 예정액 상한</summary>
+            <p style="font-size:0.9rem;line-height:1.6;color:#c9d1d9;margin-top:6px;">법적 근거: 민법 제398조(손해배상액의 예정). 과도한 위약벌은 법원에서 감액될 수 있으나 소송 비용과 위험이 크므로 총액 상한을 계약서에 미리 설정하는 것이 안전합니다.</p>
+          </details>
+          <details style="margin-bottom:8px;">
+            <summary style="cursor:pointer;font-weight:700;color:#38f2c7;min-height:44px;display:flex;align-items:center;">3. 수리비 및 원상복구 비용 전가</summary>
+            <p style="font-size:0.9rem;line-height:1.6;color:#c9d1d9;margin-top:6px;">법적 근거: 민법 제623조(임대인의 의무). 통상적인 소모품 교체 범위를 넘어선 구조적 하자에 대한 일방적 원상복구 의무는 부당하므로 명확한 범위 한정을 요구하세요.</p>
+          </details>
+          <details style="margin-bottom:0;">
+            <summary style="cursor:pointer;font-weight:700;color:#38f2c7;min-height:44px;display:flex;align-items:center;">4. 계약 갱신 및 해지 요건 명확화</summary>
+            <p style="font-size:0.9rem;line-height:1.6;color:#c9d1d9;margin-top:6px;">법적 근거: 주택임대차보호법 제6조의3 및 상가건물 임대차보호법. 일방적 해지 통보 조항이나 불리한 갱신 배제 특약의 효력을 검토하고 상호 통보 기간을 명시해야 합니다.</p>
+          </details>
+        </div>
         <button type="button" id="download-checklist-btn" style="min-height:44px;min-width:44px;padding:10px 16px;background:#38f2c7;color:#060809;border:0;border-radius:6px;font-weight:700;cursor:pointer;font-size:0.9rem;width:100%;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">핵심 체크리스트 다운로드</button>
       </div>
       <script>
