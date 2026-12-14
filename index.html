@@ -602,19 +602,19 @@
         <button class="chip" type="button" data-preset="2">잘 쓴 예시</button>
       </div>
 
-      <!-- 사진·캠처 OCR (v2.1): 이미지는 이 브라우저 안에서만 읽는다 -->
+      <!-- 사진·캡처 OCR (v2.1): 이미지는 이 브라우저 안에서만 읽는다 -->
       <div class="ocr" id="ocr">
         <div class="ocr__head">
           <span class="ocr__badge">사진 OCR</span>
-          <p>계약서 사진·캠처를 올리거나 <kbd>Ctrl</kbd>+<kbd>V</kbd>로 붙여넣으면 글자를 읽어 바로 검사합니다.</p>
+          <p>계약서 사진·캡처를 올리거나 <kbd>Ctrl</kbd>+<kbd>V</kbd>로 붙여넣으면 글자를 읽어 바로 검사합니다.</p>
         </div>
         <div class="ocr__actions">
           <label class="btn btn--ghost btn--sm" for="image-input" id="ocr-pick">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2.6"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.4-2h5.2L16 6"/></svg>
-            사진·캠처 올리기
+            사진·캡처 올리기
           </label>
           <input type="file" id="image-input" accept="image/*" hidden>
-          <span class="ocr__installed" id="ocr-hint">JPG·PNG·WebP · 화면을 그대로 캠처해 붙여넣어도 됩니다</span>
+          <span class="ocr__installed" id="ocr-hint">JPG·PNG·WebP · 화면을 그대로 캡처해 붙여넣어도 됩니다</span>
         </div>
         <p class="ocr__privacy"><b>이미지는 기기에서만 읽습니다.</b> 사진은 서버로 전송되지 않고, 글자 인식도 이 브라우저에서 끝나며 저장되지 않습니다.</p>
         <div class="ocr__state" id="ocr-state" hidden>
@@ -656,7 +656,7 @@
           <li><b>지재권 일괄 양도</b> 저작권·2차적저작물작성권 포괄 이전</li>
           <li><b>관할 법원·비용</b> 상대 소재지 전속관할, 분쟁 비용 전가</li>
         </ul>
-        <p class="key-risks__n">법령은 자주 개정되지만 이 다섯 가지는 계약서에서 반복적으로 문제가 되는 촉입니다. 조항별 법적 근거는 결과 카드에서 펼처 볼 수 있습니다.</p>
+        <p class="key-risks__n">법령은 자주 개정되지만 이 다섯 가지는 계약서에서 반복적으로 문제가 되는 조항입니다. 조항별 법적 근거는 결과 카드에서 펼쳐 볼 수 있습니다.</p>
       </div>
     </div>
 
@@ -863,9 +863,9 @@
         이 도구는 ③④⑤를 돕고, ①②는 직접 확인해야 합니다.
       </div>
 
-      <h3 id="g-ocr">v2.1 — 계약서 사진·캠처 OCR</h3>
+      <h3 id="g-ocr">v2.1 — 계약서 사진·캡처 OCR</h3>
       <p>
-        계약서가 종이나 사진으로만 있을 때는 <b>사진·캠처 올리기</b>로 이미지를 고르거나, 화면을 캠처해
+        계약서가 종이나 사진으로만 있을 때는 <b>사진·캡처 올리기</b>로 이미지를 고르거나, 화면을 캡처해
         <b>Ctrl+V</b>로 붙여넣으면 됩니다. 브라우저 안에서 <b>한글·영문 OCR</b>이 글자를 읽어 입력창에 넣고
         곧바로 검사를 시작합니다.
       </p>
@@ -982,10 +982,8 @@
           });
         })();
       </script>
-      <p id="contract-review-date" style="margin-top:12px;font-size:13px;color:#8b949e;">계약서 검토 완료일: <span id="review-date-val">2026-03-31</span></p>
+      <p id="contract-review-date" style="margin-top:12px;font-size:13px;color:#8b949e;" hidden>마지막 검토일: <span id="review-date-val"></span></p>
       <p id="contract-review-duration-text" style="margin-top:8px;font-size:13px;color:#38f2c7;">계약서 전체 글자 수: <span id="contract-char-count-val">0</span>자 | 예상 검토 소요 시간: <span id="contract-duration-val">3분</span></p>
-      <p id="contract-review-complete-time" style="margin-top:8px;font-size:13px;color:#38f2c7;">계약서 검토 완료 시각: <span id="review-time-val"></span></p>
-      <p id="contract-review-completion-timestamp" style="margin-top:8px;font-size:13px;color:#38f2c7;">계약서 검토 완료 시각 표시: <span id="review-completion-time-val"></span></p>
       <div style="margin-top:16px;padding:16px;background:#111518;border:1px solid #38f2c7;border-radius:8px;">
         <h4 style="font-size:14px;color:#38f2c7;margin:0 0 8px;">계약서 서명 전 필수 확인 사항 체크리스트</h4>
         <ul style="margin:0;padding-left:20px;font-size:13px;color:#c9d1d9;line-height:1.6;">
@@ -1097,25 +1095,17 @@
   <script>
     (function(){
       try {
-        var key = 'clauseguard_history';
-        var data = localStorage.getItem(key);
         var target = document.getElementById('review-date-val');
-        if (!target) return;
-        if (data) {
-          var parsed = JSON.parse(data);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            var latest = parsed[0];
-            var dt = latest.date || latest.time || new Date().toISOString().slice(0,10);
-            target.textContent = dt;
-            return;
-          }
-        }
-        var today = new Date().toISOString().slice(0,10);
-        target.textContent = today;
-      } catch(e) {
-        var el = document.getElementById('review-date-val');
-        if (el) el.textContent = new Date().toISOString().slice(0,10);
-      }
+        var box = document.getElementById('contract-review-date');
+        if (!target || !box) return;
+        var list = JSON.parse(localStorage.getItem('clauseguard.history.v1') || '[]');
+        if (!Array.isArray(list) || !list.length || !list[0].ts) return;
+        var d = new Date(list[0].ts);
+        if (isNaN(d.getTime())) return;
+        var pad = function(n){ return (n < 10 ? '0' : '') + n; };
+        target.textContent = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+        box.hidden = false;
+      } catch (e) { /* 검토 이력이 없으면 날짜를 보여 주지 않는다 */ }
     })();
   </script>
 
@@ -1203,17 +1193,6 @@
 
   <section class="shell">
     <div class="card" style="margin-top:20px;padding:16px;">
-      <h2 style="font-size:1rem;margin-bottom:12px;color:#38f2c7;">자주 묻는 계약 분쟁 Q&A</h2>
-      <details style="margin-bottom:12px;">
-        <summary style="cursor:pointer;font-weight:700;color:#38f2c7;min-height:44px;display:flex;align-items:center;">계약서 검사 결과 점수는 어떻게 산정되나요?</summary>
-        <p style="font-size:0.9rem;line-height:1.6;color:#c9d1d9;margin-top:8px;">위험 조항의 개수와 심각도(High, Medium, Low)를 기준으로 100점 만점에서 감점하는 방식으로 산정됩니다.</p>
-      </details>
-      <details style="margin-bottom:12px;">
-        <summary style="cursor:pointer;font-weight:700;color:#38f2c7;min-height:44px;display:flex;align-items:center;">검사 결과에 나온 수정 요청 문구는 그대로 써도 되나요?</summary>
-        <p style="font-size:0.9rem;line-height:1.6;color:#c9d1d9;margin-top:8px;">네, 상대방에게 정중하면서도 법적 근거를 바탕으로 요구할 수 있도록 작성된 표준 문구입니다.</p>
-      </details>
-    </div>
-    <div class="card" style="margin-top:20px;padding:16px;">
       <h2 style="font-size:1rem;margin-bottom:12px;color:#38f2c7;">계약서 주요 독소조항 요약 리스트</h2>
       <ul style="padding-left:20px;font-size:0.9rem;line-height:1.6;color:#c9d1d9;">
         <li><b>보증금 반환 거부·면제 특약:</b> 임대차 종료 시 보증금 반환 의무를 면제하는 조항은 강행규정 위반으로 무효입니다.</li>
@@ -1263,17 +1242,6 @@
         }
       });
     </script>
-    <div class="card" style="margin-top:20px;padding:16px;">
-      <h2 style="font-size:1rem;margin-bottom:12px;color:#38f2c7;">계약서 독소조항 결과 FAQ</h2>
-      <details style="margin-bottom:12px;">
-        <summary style="cursor:pointer;font-weight:700;color:#38f2c7;min-height:44px;display:flex;align-items:center;">검사 결과 하단 조항 중 고위험 항목은 어떻게 조치해야 하나요?</summary>
-        <p style="font-size:0.9rem;line-height:1.6;color:#c9d1d9;margin-top:8px;">고위험(High) 항목은 법적 강행규정 위반 또는 치명적인 불이익을 초래할 수 있으므로, 제공되는 안전 문구 교체 가이드를 참고하여 서명 전 상대방에게 수정을 요구하는 것이 안전합니다.</p>
-      </details>
-      <details style="margin-bottom:12px;">
-        <summary style="cursor:pointer;font-weight:700;color:#38f2c7;min-height:44px;display:flex;align-items:center;">수정 요청 문구는 어떤 방식으로 전달하는 것이 좋나요?</summary>
-        <p style="font-size:0.9rem;line-height:1.6;color:#c9d1d9;margin-top:8px;">카카오톡, 문자 메시지 또는 이메일을 통해 정중하고 명확한 어조로 법적 근거와 함께 전달하는 것이 가장 효과적입니다.</p>
-      </details>
-    </div>
     <div class="card" style="margin-top:20px;padding:16px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
         <h2 style="font-size:1rem;margin:0;color:#38f2c7;">계약서 내 비밀유지(NDA) 조항 위반 시 손해배상액 검사기</h2>
@@ -1381,17 +1349,6 @@
       <div style="margin-bottom:16px;padding:12px;background:#0d1117;border:1px solid #38f2c7;border-radius:6px;">
         <h3 style="font-size:0.95rem;color:#38f2c7;margin-bottom:8px;">계약서 원본 보존 및 폐기 시점 안내</h3>
         <p style="font-size:0.85rem;color:#c9d1d9;line-height:1.6;margin:0;">서명 완료된 계약서 원본은 계약 종료 후 법적 분쟁 시효(민사 10년, 임대차 관련 3년 등) 기간 동안 안전하게 보관해야 하며, 보존 필요성이 소멸된 문서는 개인정보 보호 및 보안 유지를 위해 파기해야 합니다.</p>
-      </div>
-      <div style="margin-bottom:16px;padding:12px;background:#0d1117;border:1px solid #30363d;border-radius:6px;">
-        <h3 style="font-size:0.95rem;color:#38f2c7;margin-bottom:8px;">계약서 검토 관련 자주 묻는 질문(FAQ)</h3>
-        <details style="margin-bottom:8px;">
-          <summary style="cursor:pointer;font-weight:700;color:#c9d1d9;min-height:44px;display:flex;align-items:center;font-size:0.85rem;">결과 박스에서 바로 확인할 수 있는 주요 독소조항은 무엇인가요?</summary>
-          <p style="font-size:0.85rem;color:#c9d1d9;margin-top:4px;line-height:1.5;">보증금 반환 거부, 갱신요구권 포기, 부당한 수리비 전가 등 흔히 발생하는 불공정 조항을 우선적으로 안내합니다.</p>
-        </details>
-        <details>
-          <summary style="cursor:pointer;font-weight:700;color:#c9d1d9;min-height:44px;display:flex;align-items:center;font-size:0.85rem;">수정 요청 문구는 어떻게 활용하나요?</summary>
-          <p style="font-size:0.85rem;color:#c9d1d9;margin-top:4px;line-height:1.5;">각 항목에 제공되는 복사 버튼을 눌러 상대방에게 정중하게 내용 변경을 요구할 수 있습니다.</p>
-        </details>
       </div>
       <div style="margin-bottom:16px;">
         <label for="contract-review-date-input" style="display:block;font-size:0.85rem;color:#c9d1d9;margin-bottom:6px;">계약서 검토 완료일 기록</label>
@@ -1553,21 +1510,6 @@
     <p class="disclaimer" style="margin-top:12px;color:#38f2c7;">
       <b>계약서 분쟁 발생 시 관할 법원 설정 요령</b> — 당사자 간 합의로 관할 법원을 정할 때는 전속관할 규정에 위배되지 않는 범위 내에서 어느 한쪽의 일방적인 불이익이 발생하지 않도록 본점 소재지나 주거지 인근 법원으로 상호 동등하게 설정하는 것이 바람직합니다.
     </p>
-    <div class="card" id="contract-faq-accordion-card" style="margin-top:20px;padding:16px;">
-      <h2 style="font-size:1rem;margin-bottom:12px;color:#38f2c7;">계약서 독소조항 체크기 자주 묻는 질문</h2>
-      <details style="margin-bottom:12px;">
-        <summary style="cursor:pointer;font-weight:700;color:#38f2c7;min-height:44px;display:flex;align-items:center;">브라우저에서 검사하면 계약서 내용이 서버로 전송되나요?</summary>
-        <p style="font-size:0.9rem;line-height:1.6;color:#c9d1d9;margin-top:8px;">아니오. 계약서 사진과 텍스트는 서버로 전송되지 않고 사용자 브라우저 안에서만 안전하게 처리됩니다.</p>
-      </details>
-      <details style="margin-bottom:12px;">
-        <summary style="cursor:pointer;font-weight:700;color:#38f2c7;min-height:44px;display:flex;align-items:center;">회원가입이나 로그인 없이 무료로 쓸 수 있나요?</summary>
-        <p style="font-size:0.9rem;line-height:1.6;color:#c9d1d9;margin-top:8px;">네, 별도의 회원가입이나 로그인 절차 없이 누구나 무료로 이용할 수 있습니다.</p>
-      </details>
-      <details style="margin-bottom:12px;">
-        <summary style="cursor:pointer;font-weight:700;color:#38f2c7;min-height:44px;display:flex;align-items:center;">OCR 인식률을 높이려면 어떻게 해야 하나요?</summary>
-        <p style="font-size:0.9rem;line-height:1.6;color:#c9d1d9;margin-top:8px;">조명이 밝고 글자가 선명하게 나온 계약서 캡처나 사진을 올리시면 더 정확하게 읽어낼 수 있습니다.</p>
-      </details>
-    </div>
     <div class="card" style="margin-top:20px;padding:16px;">
       <h2 style="font-size:1rem;margin-bottom:12px;color:#38f2c7;">계약서 수정 요구 이메일 작성 예시</h2>
       <p style="font-size:0.9rem;line-height:1.6;color:#c9d1d9;margin-bottom:12px;">독소조항 발견 시 상대방에게 정중하면서도 명확하게 수정을 요구할 때 활용할 수 있는 이메일 예시입니다.</p>
@@ -2913,7 +2855,7 @@
   });
 
   /* ============================================================
-     사진·캠처 OCR (v2.1) — Tesseract.js(kor+eng)를 필요할 때만 CDN에서 불러와
+     사진·캡처 OCR (v2.1) — Tesseract.js(kor+eng)를 필요할 때만 CDN에서 불러와
      이 브라우저 안에서 글자를 읽는다. 이미지는 어디로도 전송되지 않는다.
      ============================================================ */
   var OCR_CDN = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
