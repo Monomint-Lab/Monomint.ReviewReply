@@ -15,6 +15,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: 키 유출 검사 (값은 출력하지 않음)
+        run: |
+          P='AIza[0-9A-Za-z_-]{35}|gsk_[A-Za-z0-9]{40}|sk-(or-v1-|ant-|proj-)[A-Za-z0-9_-]{30}|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{60}|(ntn_|secret_)[A-Za-z0-9]{40}|[0-9]{8,10}:AA[A-Za-z0-9_-]{32}|AKIA[0-9A-Z]{16}|sb_secret_[A-Za-z0-9_-]{20}'
+          if git grep -IlE -e "$P"; then echo "::error::위 파일에 API 키로 보이는 값이 있습니다"; exit 1; fi
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
