@@ -2544,6 +2544,9 @@
     /* 계약서 필수 체크리스트 5선 요약 박스 */
     html += '<div style="margin-bottom:16px;padding:16px;background:#121820;border:1px solid #38f2c7;border-radius:12px;"><h3 style="font-size:14px;color:#38f2c7;margin-bottom:10px;">📋 계약서 필수 체크리스트 5선 요약</h3><ul style="margin:0;padding-left:18px;font-size:13px;color:#e8f0f8;line-height:1.6;"><li><strong>1. 계약 목적물 명확성:</strong> 주소·면적·업무 범위가 구체적으로 기재되었는지 확인</li><li><strong>2. 대금 지급 조건:</strong> 지급 시기, 방법, 지연이자 규정이 명시되었는지 확인</li><li><strong>3. 계약 기간 및 해지:</strong> 갱신 조건과 중도 해지 시 위약금 조항 확인</li><li><strong>4. 책임과 손해배상:</strong> 과도한 손해배상 예정 및 면책 조항 여부 확인</li><li><strong>5. 특약 사항 우선순위:</strong> 인쇄된 본문과 수기 특약 간 충돌 여부 확인</li></ul></div>';
 
+    /* 계약서 검사 결과 하단 이번 주 최신 판례 요약 텍스트 박스 추가 */
+    html += '<div style="margin-bottom:16px;padding:16px;background:#121820;border:1px solid #38f2c7;border-radius:12px;"><h3 style="font-size:14px;color:#38f2c7;margin-bottom:8px;">⚖️ 이번 주 최신 판례 요약</h3><p style="font-size:13px;color:#e8f0f8;line-height:1.6;margin:0;">최근 대법원 판례에 따르면, 계약서 내 과도한 위약벌 및 사전 통보 없는 일방적 해지 조항은 무효로 판단될 수 있습니다. 서명 전 상대방과 조항 수정 협의를 진행하는 것이 안전합니다.</p></div>';
+
     /* safe clauses */
     if (rep.safe.length){
       html += '<div class="res-h"><h3>확인된 보호 조항 ' + rep.safe.length + '건</h3></div><div class="safe-wrap">';
