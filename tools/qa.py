@@ -135,6 +135,49 @@ JS_TAPS = """
 }
 """
 
+# 실사용 탭 영역(12-20): 높이만 보던 JS_TAPS 에 더해 너비 · 라벨 버튼 · 입력·선택 칸 · 체크박스를 감싼 라벨까지 44px.
+# 문장 속 글자 링크(display:inline)는 WCAG 2.5.8 예외라 너비는 보지 않고 높이만 본다.
+JS_TAPS_FULL = """
+() => {
+  const bad = [];
+  const seen = new Set();
+  const sel = 'a[href], button, summary, textarea, select, label.btn, [role="button"], [role="tab"],'
+            + ' input:not([type="hidden"]):not([type="file"]):not([type="checkbox"]):not([type="radio"])';
+  const push = (el, r, why) => bad.push({tag: el.tagName, cls: (el.className || '').toString().slice(0, 30),
+    w: Math.round(r.width), h: Math.round(r.height), why, txt: (el.textContent || el.id || '').trim().slice(0, 20)});
+  const visible = (el, r) => {
+    const st = getComputedStyle(el);
+    return !(r.width === 0 || r.height === 0 || st.visibility === 'hidden' || st.display === 'none' || el.classList.contains('sr'));
+  };
+  document.querySelectorAll(sel).forEach((el) => {
+    if (seen.has(el)) return; seen.add(el);
+    const r = el.getBoundingClientRect();
+    if (!visible(el, r)) return;
+    const inline = getComputedStyle(el).display === 'inline';
+    if (r.height < 43.5) push(el, r, 'h');
+    else if (!inline && r.width < 43.5) push(el, r, 'w');
+  });
+  document.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach((box) => {
+    const r0 = box.getBoundingClientRect();
+    if (!visible(box, r0)) return;
+    const lab = box.closest('label') || (box.id && document.querySelector('label[for="' + box.id + '"]'));
+    const r = lab ? lab.getBoundingClientRect() : r0;
+    if (r.height < 43.5) push(lab || box, r, 'box');
+  });
+  return bad;
+}
+"""
+
+FLOW_TEXT = (
+    "제5조(원상복구) 임차인은 퇴거 시 자연적인 마모를 포함하여 모든 비용을 부담하여 원상복구한다.\n"
+    "제6조(보증금) 임대인은 새 임차인이 들어온 후에 보증금을 반환한다.\n"
+)
+
+
+def taps_detail(bad):
+    return "; ".join(f"{b['tag']}.{b['cls']}:{b['w']}x{b['h']}px[{b['why']}]({b['txt']})" for b in bad[:8])
+
+
 # v2.0 dashboard: score gauge, grade badge, risk distribution, tone, legal-basis toggles.
 JS_DASH = """
 () => {
@@ -221,6 +264,9 @@ class Report:
         if not ok:
             self.failed += 1
         print(("PASS " if ok else "FAIL ") + name + (f" — {detail}" if detail else ""))
+        if not ok and os.environ.get("GITHUB_ACTIONS") == "true":
+            # CI 로그를 못 여는 담당도 PR 화면(체크 주석)에서 무엇이 틀렸는지 보게
+            print("::error title=QA FAIL::" + (name + (f" — {detail}" if detail else "")).replace("\n", " ")[:900])
 
 
 def main():
@@ -276,6 +322,31 @@ def main():
                     bad_taps = page.evaluate(JS_TAPS)
                     detail = "; ".join(f"{b['tag']}.{b['cls']}:{b['h']}px({b['txt']})" for b in bad_taps[:6])
                     rep.add(f"[{tag}] 탭 영역 44px 이상", not bad_taps, detail)
+                    full = page.evaluate(JS_TAPS_FULL)
+                    rep.add(f"[{tag}] 탭 영역 너비·높이 44px(라벨·입력·체크 포함)", not full, taps_detail(full))
+
+                    # 실사용: 손으로 붙여넣기 → 검사 → 결과 → 수정 요청 문구 복사까지 버튼만 눌러서
+                    page.locator('.tab[data-cat="rent"]').click()
+                    page.locator("#clause-input").fill(FLOW_TEXT)
+                    page.locator("#run").click()
+                    page.wait_for_timeout(300)
+                    got_badge = page.locator(".verdict__badge").first
+                    n_issue = page.locator(".issue__title").count()
+                    copy_btn = page.locator("[data-copy]").first
+                    flow_ok = got_badge.count() > 0 and n_issue > 0 and copy_btn.count() > 0
+                    if flow_ok:
+                        copy_btn.scroll_into_view_if_needed()
+                        copy_btn.click()
+                        page.wait_for_timeout(200)
+                        flow_ok = page.locator(".toast.on").count() > 0
+                    rep.add(f"[{tag}] 실사용 흐름(입력→검사→결과→문구 복사)", flow_ok,
+                            f"조항 {n_issue}건 / 판정={got_badge.inner_text().strip() if got_badge.count() else '없음'}")
+                    full_res = page.evaluate(JS_TAPS_FULL)
+                    rep.add(f"[{tag}] 결과 화면 탭 영역 너비·높이 44px", not full_res, taps_detail(full_res))
+                    hscroll2 = page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
+                    rep.add(f"[{tag}] 결과 화면 가로 스크롤 없음", hscroll2 <= 1, f"넘침 {hscroll2}px")
+                    page.locator("#clear").click()
+                    page.wait_for_timeout(150)
 
                 if width == 390:
                     page.screenshot(path=os.path.join(SHOTS, "monomint-reviewreply-390.png"), full_page=True)
