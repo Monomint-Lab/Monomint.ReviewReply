@@ -168,12 +168,6 @@ JS_TAPS_FULL = """
 }
 """
 
-FLOW_TEXT = (
-    "제5조(원상복구) 임차인은 퇴거 시 자연적인 마모를 포함하여 모든 비용을 부담하여 원상복구한다.\n"
-    "제6조(보증금) 임대인은 새 임차인이 들어온 후에 보증금을 반환한다.\n"
-)
-
-
 def taps_detail(bad):
     return "; ".join(f"{b['tag']}.{b['cls']}:{b['w']}x{b['h']}px[{b['why']}]({b['txt']})" for b in bad[:8])
 
@@ -326,8 +320,12 @@ def main():
                     rep.add(f"[{tag}] 탭 영역 너비·높이 44px(라벨·입력·체크 포함)", not full, taps_detail(full))
 
                     # 실사용: 손으로 붙여넣기 → 검사 → 결과 → 수정 요청 문구 복사까지 버튼만 눌러서
+                    # 붙여 넣을 글은 「위험 문구 예시」 칩의 문장을 그대로 쓰고, 칸을 비운 뒤 손으로 붙여 넣는 것처럼 채운다
                     page.locator('.tab[data-cat="rent"]').click()
-                    page.locator("#clause-input").fill(FLOW_TEXT)
+                    page.locator('.presets .chip[data-preset="0"]').click()
+                    flow_text = page.locator("#clause-input").input_value()
+                    page.locator("#clear").click()
+                    page.locator("#clause-input").fill(flow_text)
                     page.locator("#run").click()
                     page.wait_for_timeout(300)
                     got_badge = page.locator(".verdict__badge").first
