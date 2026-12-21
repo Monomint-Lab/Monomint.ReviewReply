@@ -18,10 +18,14 @@
 <meta property="og:description" content="계약서 사진·캡처 OCR로 글자를 읽어 위험 문구를 검사합니다. 안전 점수·법적 근거·안전 문구 교체·PDF 리포트까지 한 번에.">
 <meta property="og:url" content="https://monomint-lab.github.io/Monomint.ReviewReply/">
 <meta property="og:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="MonoMint 아이콘">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="계약서 독소조항 체크기 ClauseGuard | MonoMint">
 <meta name="twitter:description" content="붙여넣으면 위험 문구·위험도·수정 요청 문구를 한 번에. 입력값은 서버로 가지 않습니다.">
 <meta name="twitter:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
+<meta name="twitter:image:alt" content="MonoMint 아이콘">
 
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="apple-touch-icon" href="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-192.png">
@@ -130,6 +134,8 @@
   }
   .shell{width:100%;max-width:var(--shell);margin:0 auto;padding:0 var(--pad)}
   :where(a,button,summary,input,textarea,select):focus-visible{outline:2px solid rgba(56,242,199,.62);outline-offset:3px}
+  .skip{position:absolute;left:-9999px;top:0;z-index:100;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;background:var(--mint);color:var(--mint-ink);font-weight:800;text-decoration:none}
+  .skip:focus{left:0;top:0}
   h1,h2,h3,h4{letter-spacing:-.03em;line-height:1.25;margin:0}
   p{margin:0}
 
@@ -240,7 +246,7 @@
   .key-risks ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
   .key-risks li{display:flex;gap:7px;font-size:12px;line-height:1.5;color:var(--dim)}
   .key-risks li b{flex:0 0 auto;color:var(--soft);font-weight:800}
-  .key-risks__n{margin:8px 0 0;font-size:11px;line-height:1.55;color:#6f7c78}
+  .key-risks__n{margin:8px 0 0;font-size:11px;line-height:1.55;color:var(--dim)}
   .law-notice{
     margin:14px 0 0;padding:13px 14px;border-radius:12px;
     border:1px solid rgba(255,200,87,.34);background:rgba(255,200,87,.06);
@@ -253,7 +259,7 @@
     border:1px solid var(--line-2);border-radius:12px;background:#080c0d;color:var(--ink);
     font-family:inherit;font-size:14.5px;line-height:1.75;
   }
-  textarea::placeholder{color:#6f7c78}
+  textarea::placeholder{color:#8b9994}
   .field-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0 0;font-size:12px;color:var(--dim)}
   .actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
   .actions .btn--solid{flex:1 1 190px}
@@ -435,7 +441,7 @@
   .dist-row b{font-weight:700;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .dist-row .bar{height:8px;border-radius:4px;min-width:0}
   .dist-row em{font-style:normal;color:var(--dim);text-align:right;font-variant-numeric:tabular-nums;font-size:11.5px;font-weight:700}
-  .risk-tag{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:6px;white-space:nowrap;letter-spacing:.02em}
+  .risk-tag{font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:6px;white-space:nowrap;letter-spacing:.02em}
   .risk--balance{background:rgba(255,200,87,.13);color:var(--r-balance)}
   .risk--money{background:rgba(255,159,110,.14);color:var(--r-money)}
   .risk--rights{background:rgba(255,123,123,.13);color:var(--r-rights)}
@@ -549,6 +555,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>
 </head>
 <body>
+<a class="skip" href="#main">본문 건너뛰기</a>
 <div class="glow" aria-hidden="true"></div>
 
 <header class="top">
@@ -567,7 +574,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
   <section class="shell hero">
     <p class="eyebrow">ClauseGuard · 계약서 독소조항 체크</p>
     <h1>계약서, 서명 전에<br><em>독소조항</em>부터.</h1>
@@ -587,9 +594,9 @@
     <h2 class="sr" id="checker-title">계약서 문구 검사기</h2>
 
     <div class="tabs" role="tablist" aria-label="계약서 종류 선택">
-      <button class="tab" role="tab" id="tab-rent" aria-controls="panel-checker" aria-selected="true" data-cat="rent"><span>①</span>전·월세 특약</button>
-      <button class="tab" role="tab" id="tab-gig" aria-controls="panel-checker" aria-selected="false" data-cat="gig" tabindex="-1"><span>②</span>프리랜서·외주</button>
-      <button class="tab" role="tab" id="tab-work" aria-controls="panel-checker" aria-selected="false" data-cat="work" tabindex="-1"><span>③</span>근로·알바</button>
+      <button class="tab" type="button" role="tab" id="tab-rent" aria-controls="panel-checker" aria-selected="true" data-cat="rent"><span>①</span>전·월세 특약</button>
+      <button class="tab" type="button" role="tab" id="tab-gig" aria-controls="panel-checker" aria-selected="false" data-cat="gig" tabindex="-1"><span>②</span>프리랜서·외주</button>
+      <button class="tab" type="button" role="tab" id="tab-work" aria-controls="panel-checker" aria-selected="false" data-cat="work" tabindex="-1"><span>③</span>근로·알바</button>
     </div>
 
     <div class="panel" id="panel-checker" role="tabpanel" aria-labelledby="tab-rent">
@@ -660,22 +667,7 @@
       </div>
     </div>
 
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div id="live-clock" style="font-size:13px;color:var(--text-dim,#8a99ad);font-family:monospace">00:00:00</div></div>
     <div class="result" id="result" aria-live="polite"></div>
-    <div class="tox-links-anchor-box" id="tox-links-anchor-box" style="margin:12px 0;display:flex;flex-wrap:wrap;gap:8px"></div>
-    <script>
-      (function(){
-        function updateClock(){
-          var el = document.getElementById('live-clock');
-          if(!el) return;
-          var d = new Date();
-          var pad = function(n){ return n < 10 ? '0' + n : n; };
-          el.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
-        }
-        updateClock();
-        setInterval(updateClock, 1000);
-      })();
-    </script>
 
     <div class="law-notice">
       <p><b>일반적인 계약 리스크 1차 체크용이며 법률 자문이 아닙니다.</b> 이 도구는 계약서 문구에서 자주 문제가 되는 패턴을 찾아 주는 참고 도구로, 계약의 효력이나 손해배상 여부를 판단하지 않습니다.</p>
@@ -701,11 +693,11 @@
     <h2 id="cl-title">서명 전 필수 체크리스트</h2>
     <p class="sub">검사기가 놓치기 쉬운 <b>빠진 조항</b>은 여기서 확인하세요. 체크 상태는 이 브라우저에만 저장되고 서버로 보내지 않습니다.</p>
     <div class="cl-tabs" role="tablist" aria-label="체크리스트 종류">
-      <button class="cl-tab" role="tab" aria-selected="true" data-cl="rent">전·월세 6항목</button>
-      <button class="cl-tab" role="tab" aria-selected="false" data-cl="gig">프리랜서·외주 6항목</button>
-      <button class="cl-tab" role="tab" aria-selected="false" data-cl="work">근로·알바 6항목</button>
+      <button class="cl-tab" type="button" role="tab" id="cl-tab-rent" aria-selected="true" aria-controls="cl-panel" data-cl="rent">전·월세 6항목</button>
+      <button class="cl-tab" type="button" role="tab" id="cl-tab-gig" aria-selected="false" aria-controls="cl-panel" tabindex="-1" data-cl="gig">프리랜서·외주 6항목</button>
+      <button class="cl-tab" type="button" role="tab" id="cl-tab-work" aria-selected="false" aria-controls="cl-panel" tabindex="-1" data-cl="work">근로·알바 6항목</button>
     </div>
-    <div class="cl-panel" id="cl-panel">
+    <div class="cl-panel" id="cl-panel" role="tabpanel" aria-labelledby="cl-tab-rent">
       <div class="cl-head">
         <p id="cl-progress-text">0 / 6 확인</p>
         <div class="bar" role="progressbar" aria-labelledby="cl-progress-text" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><i id="cl-bar"></i></div>
@@ -883,8 +875,8 @@
 
       <h3 id="g-v2">v2.0 — 점수·법적 근거·자동 수정·리포트</h3>
       <p>
-        검사 결과는 이제 <b>계약서 안전 점수(100점 만점)</b>로 요약됩니다. 위험 조항 1건당 18점, 주의 조항 1건당 9점,
-        빠진 보호 조항 1건당 4점을 100점에서 빼고 남은 점수이며, 점수와 함께 <b>고위험·주의·안전</b> 등급과
+        검사 결과는 이제 <b>계약서 안전 점수(100점 만점)</b>로 요약됩니다. 위험 조항 1건당 14점, 주의 조항 1건당 7점,
+        빠진 보호 조항 1건당 3점을 100점에서 빼고 남은 점수(0점 아래로는 내려가지 않음)이며, 90점 이상 <b>안전</b>·60점 이상 <b>주의</b>·그 아래 <b>고위험</b> 등급과
         <b>카테고리별 리스크 분포</b>(법적 불균형·금전 손실·권리 침해)를 함께 보여 줍니다. 점수는 위험을 한눈에 비교하기 위한 참고 지표이고,
         점수가 높아도 금액·날짜·상대방 신분은 직접 확인해야 합니다.
       </p>
@@ -925,10 +917,10 @@
         <h4 style="font-size:15px;color:#38f2c7;margin:0 0 10px;font-weight:700">위험 조항별 법적 근거 요약 툴팁</h4>
         <p style="font-size:13px;color:#c9d1d9;margin:0 0 12px;line-height:1.6">계약서 검사 결과 박스 하단에서 각 독소조항별 관련 법률과 근거를 바로 확인할 수 있습니다.</p>
         <div style="display:flex;flex-wrap:wrap;gap:8px">
-          <span title="부당한 손해배상 예정액 및 위약금 조항은 민법 제398조에 따라 감액될 수 있습니다." style="display:inline-flex;align-items:center;min-height:44px;padding:0 12px;background:#060809;border:1px solid #232d35;border-radius:8px;font-size:13px;color:#38f2c7;cursor:help">위약금·손해배상 (민법 제398조)</span>
-          <span title="임대차 계약에서 임차인에게 불리한 특약은 주택임대차보호법 제10조 및 강행규정에 의해 효력이 없습니다." style="display:inline-flex;align-items:center;min-height:44px;padding:0 12px;background:#060809;border:1px solid #232d35;border-radius:8px;font-size:13px;color:#38f2c7;cursor:help">자동갱신·해지 (주택임대차보호법 제10조)</span>
+          <span title="부당하게 과다한 손해배상 예정액은 법원이 감액할 수 있습니다(민법 제398조 제2항)." style="display:inline-flex;align-items:center;min-height:44px;padding:0 12px;background:#060809;border:1px solid #232d35;border-radius:8px;font-size:13px;color:#38f2c7;cursor:help">위약금·손해배상 (민법 제398조)</span>
+          <span title="주택임대차보호법 제10조는 이 법에 반하는 특약 중 임차인에게 불리한 부분의 효력을 부정합니다." style="display:inline-flex;align-items:center;min-height:44px;padding:0 12px;background:#060809;border:1px solid #232d35;border-radius:8px;font-size:13px;color:#38f2c7;cursor:help">자동갱신·해지 (주택임대차보호법 제10조)</span>
           <span title="근로기준법 제23조 및 제26조에 따라 정당한 이유 없는 해고 및 예고 없는 해고는 제한됩니다." style="display:inline-flex;align-items:center;min-height:44px;padding:0 12px;background:#060809;border:1px solid #232d35;border-radius:8px;font-size:13px;color:#38f2c7;cursor:help">부당해고·지각비 (근로기준법 제23조)</span>
-          <span title="하도급거래 공정화에 관한 법률 및 저작권법에 따라 일방적인 지식재산권 양도 요구는 무효가 될 수 있습니다." style="display:inline-flex;align-items:center;min-height:44px;padding:0 12px;background:#060809;border:1px solid #232d35;border-radius:8px;font-size:13px;color:#38f2c7;cursor:help">지재권 일괄 양도 (저작권법 제45조·제22조)</span>
+          <span title="저작재산권은 양도할 수 있지만 양도 범위를 계약으로 특정하는 것이 원칙입니다(저작권법 제45조)." style="display:inline-flex;align-items:center;min-height:44px;padding:0 12px;background:#060809;border:1px solid #232d35;border-radius:8px;font-size:13px;color:#38f2c7;cursor:help">지재권 일괄 양도 (저작권법 제45조·제22조)</span>
         </div>
       </div>
       <div style="margin-top:24px;padding:16px;background:#111518;border:1px solid #232d35;border-radius:12px">
@@ -958,25 +950,28 @@
           var input = document.getElementById('contract-review-complete-date-input');
           var res = document.getElementById('contract-review-calc-result');
           if (!btn || !input || !res) return;
-          var todayStr = new Date().toISOString().slice(0,10);
-          input.value = todayStr;
+          var p2 = function(n){ return (n < 10 ? '0' : '') + n; };
+          var now = new Date();
+          input.value = now.getFullYear() + '-' + p2(now.getMonth() + 1) + '-' + p2(now.getDate());
           btn.addEventListener('click', function(){
             var val = input.value;
             if (!val) {
               res.textContent = '기준 날짜를 선택해주세요.';
               return;
             }
+            var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(val);
+            if (!m) {
+              res.textContent = '올바른 날짜를 입력해주세요.';
+              return;
+            }
             try {
-              var d = new Date(val);
-              if (isNaN(d.getTime())) {
+              var d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+              if (isNaN(d.getTime()) || d.getUTCFullYear() !== Number(m[1]) || d.getUTCMonth() !== Number(m[2]) - 1 || d.getUTCDate() !== Number(m[3])) {
                 res.textContent = '올바른 날짜를 입력해주세요.';
                 return;
               }
-              d.setDate(d.getDate() + 3);
-              var year = d.getFullYear();
-              var month = ('0' + (d.getMonth() + 1)).slice(-2);
-              var day = ('0' + d.getDate()).slice(-2);
-              res.textContent = '예상 계약서 검토 완료일: ' + year + '-' + month + '-' + day + ' (소요기간 3일 반영)';
+              d.setUTCDate(d.getUTCDate() + 3);
+              res.textContent = '예상 계약서 검토 완료일: ' + d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate()) + ' (소요기간 3일 반영)';
             } catch(e) {
               res.textContent = '계산 중 오류가 발생했습니다.';
             }
@@ -1099,15 +1094,15 @@
     <p class="sub">검색으로 가장 많이 들어오는 질문 및 추가 FAQ 아코디언입니다.</p>
     <div class="faq">
       <details open>
-        <summary style="min-height:44px;display:flex;align-items:center;">계약서 특약이 불리하면 무효인가요? (예: 보증금 면제 특약 → '계약 종료일로부터 14일 이내 반환 요청')</summary>
+        <summary style="min-height:44px;display:flex;align-items:center;">계약서 특약이 불리하면 무효인가요?</summary>
         <p class="a">불리하다는 이유만으로 무효는 아닙니다. 다만 강행규정을 피해 가거나 임차인·근로자에게 불리하게 정한 특약은 효력이 없습니다. 주택임대차보호법 제10조는 이 법에 반하는 특약 중 임차인에게 불리한 부분의 효력을 부정하고, 근로기준법 제15조는 최저기준보다 낮은 근로조건을 무효로 봅니다. 프리랜서 계약에는 약관의 규제에 관한 법률과 민법 제103조·제104조가 적용될 수 있습니다. 다만 무효를 주장하려면 분쟁 절차를 거쳐야 하므로 서명 전에 문구를 고치는 편이 훨씬 적은 비용으로 끝납니다.<br><br><b>복사 가능한 수정 계약서 문구 템플릿:</b><br><code>&quot;임대차 종료 시 임대인은 임차인에게 보증금 전액을 지체 없이 반환하며, 반환 기한은 계약 종료일 또는 목적물 반환일 중 빠른 날로부터 14일 이내로 한다. 기한 내 미반환 시 연 15%의 지연이자 및 이에 따른 손해배상을 청구할 수 있다.&quot;</code><br>※ 연 15%는 양쪽이 합의해 계약서에 적는 약정 이율 예시입니다. 약정이 없으면 민법상 연 5%이고, 소송을 내면 소장이 송달된 다음 날부터 소송촉진법상 연 12%가 적용됩니다.</p>
       </details>
       <details>
-        <summary>전세 계약에서 꼭 넣어야 하는 특약은 무엇인가요? (예: 선순위 권리 포기 문구 → '보증금과 선순위 채권 합이 시세 90%(선순위 60%) 초과 시 계약 해제 요청')</summary>
+        <summary>전세 계약에서 꼭 넣어야 하는 특약은 무엇인가요?</summary>
         <p class="a">보증금 반환 기한과 방법(법정 기한은 없고 계약으로 정합니다. 예: 계약 종료일부터 14일 이내 계좌 이체), 선순위 근저당과 채권최고액 고지 및 이를 넘을 때의 해제권, 수선·보수 부담 주체, 전입신고와 확정일자 협조, 전세보증금반환보증 가입 협조, 관리비 항목과 인상 기준을 넣습니다. 잔금과 동시에 근저당을 말소한다는 조건도 함께 적어 두면 좋습니다.<br><br><b>구체적인 계약서 수정 요청 예시:</b><br>&quot;임대인은 계약 체결일 현재 선순위 근저당권 등 권리관계를 서면으로 고지한다. 보증금과 선순위 채권최고액의 합이 주택 시세의 90%를 넘거나 선순위 채권최고액이 시세의 60%를 넘는 경우 임차인은 계약을 해제할 수 있다.&quot;</p>
       </details>
       <details>
-        <summary>외주 계약에서 저작권은 어디까지 넘겨야 하나요? (예: 모든 저작권 영구 양도 → '최종 납품물 한정 및 포트폴리오 허용 수정 요청')</summary>
+        <summary>외주 계약에서 저작권은 어디까지 넘겨야 하나요?</summary>
         <p class="a">기본은 최종 납품물에 한정하는 것입니다. 저작권법 제45조에 따라 저작재산권은 양도할 수 있지만 범위를 적지 않으면 다툼이 생깁니다. 납품물의 사용 범위(매체·기간·지역), 2차적저작물작성권 포함 여부, 작업 과정의 소스·프레임워크·사전 제작물의 권리, 포트폴리오 게시 허용 여부, 양도 대가를 따로 적으세요. 모든 결과물의 모든 권리를 영구히 넘기는 문구는 피하는 편이 좋습니다.</p>
       </details>
       <details>
@@ -1140,7 +1135,7 @@
       </details>
       <details>
         <summary>계약서 수정 예시 카드나 결과 화면은 어떻게 읽어야 하나요?</summary>
-        <p class="a">검사 결과 화면은 위험도(high, medium, low)에 따라 독소조항을 분류하고, 법적 근거와 '안전 문구 교체' 가이드를 함께 제시합니다. 각 카드에 있는 '수정 요청 메시지 복사' 버튼을 누르면 상대방(임대인·외주사·고용주)에게 바로 보낼 수 있는 정중한 카카오톡·문자 메시지가 클립보드에 복사됩니다.</p>
+        <p class="a">검사 결과 화면은 위험도(high, medium, low)에 따라 독소조항을 분류하고, 법적 근거와 '안전 문구 교체' 가이드를 함께 제시합니다. 각 카드에 있는 '문구 복사' 버튼을 누르면 상대방(임대인·외주사·고용주)에게 바로 보낼 수 있는 정중한 카카오톡·문자 메시지가 클립보드에 복사됩니다.</p>
       </details>
       <details>
         <summary>어떤 계약서 양식들을 검사할 수 있나요?</summary>
@@ -1153,10 +1148,10 @@
     <div class="card" style="margin-top:20px;padding:16px;">
       <h2 style="font-size:1rem;margin-bottom:12px;color:#38f2c7;">계약서 주요 독소조항 요약 리스트</h2>
       <ul style="padding-left:20px;font-size:0.9rem;line-height:1.6;color:#c9d1d9;">
-        <li><b>보증금 반환 거부·면제 특약:</b> 임대차 종료 시 보증금 반환 의무를 면제하는 조항은 강행규정 위반으로 무효입니다.</li>
-        <li><b>계약갱신요구권 포기 특약:</b> 주택임대차보호법에 따른 갱신요구권을 미리 포기하는 약정은 효력이 없습니다.</li>
+        <li><b>보증금 반환 거부·면제 특약:</b> 임대차 종료 시 보증금 반환 의무를 면제하는 조항은 효력을 인정받기 어렵습니다.</li>
+        <li><b>계약갱신요구권 포기 특약:</b> 주택임대차보호법에 따른 갱신요구권은 미리 포기할 수 없습니다(같은 법 제6조의3·제10조).</li>
         <li><b>선순위 권리 이의 제기 금지:</b> 근저당 채권최고액과 보증금의 합이 시세를 초과할 위험을 방치하는 독소조항입니다.</li>
-        <li><b>전입신고·확정일자 제한:</b> 대항력과 우선변제권을 확보하지 못하게 막는 부당한 제안입니다.</li>
+        <li><b>전입신고·확정일자 제한:</b> 대항력과 우선변제권을 확보하지 못하게 막는 조항으로, 임차인에게 불리한 특약에 해당할 수 있습니다.</li>
         <li><b>수리비용 전액 임차인 전가:</b> 노후 설비 등 구조적 하자에 대한 수선 의무를 임차인에게 떠넘기는 조항입니다.</li>
       </ul>
     </div>
@@ -1178,7 +1173,7 @@
       </div>
       <div style="margin-top:8px;padding-top:8px;border-top:1px solid #30363d;font-size:0.8rem;color:#c9d1d9;">
         <div style="font-weight:700;color:#38f2c7;margin-bottom:4px;">자주 묻는 독소조항 유형별 대처법</div>
-        <p style="margin:0;line-height:1.5;">1. 보증금 반환 거부: 종료일부터 14일 내(계약으로 정하는 기한) 전액 반환 특약으로 수정 요청<br>2. 갱신요구권 포기: 주택임대차보호법 제6조의3에 따라 무효 주장<br>3. 수리비 전가: 노후 설비 등 구조적 하자는 임대인 부담으로 한정</p>
+        <p style="margin:0;line-height:1.5;">1. 보증금 반환 거부: 종료일부터 14일 내(계약으로 정하는 기한) 전액 반환 특약으로 수정 요청<br>2. 갱신요구권 포기: 주택임대차보호법 제6조의3·제10조에 따라 미리 포기할 수 없음<br>3. 수리비 전가: 노후 설비 등 구조적 하자는 임대인 부담으로 한정</p>
       </div>
       <div style="margin-top:12px;padding-top:12px;border-top:1px solid #30363d;font-size:0.85rem;color:#c9d1d9;line-height:1.5;">
         <div style="font-weight:700;color:#38f2c7;margin-bottom:8px;">계약서 검토 시 자주 묻는 질문 Q&A</div>
@@ -1187,19 +1182,6 @@
         <div><b>Q3. 입력한 계약서 내용이 서버에 저장되나요?</b><br>A3. 모든 검사는 사용자의 브라우저 내부에서만 이루어지며 입력하신 내용은 서버로 전송되지 않습니다.</div>
       </div>
     </div>
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        const riskCountEl = document.getElementById('summary-risk-count');
-        const keywordsEl = document.getElementById('summary-keywords');
-        const badgeEl = document.getElementById('contract-risk-badge');
-        if (riskCountEl && keywordsEl) {
-          window.updateSummaryBadge = function(count, keywords) {
-            riskCountEl.textContent = count + '건';
-            keywordsEl.textContent = keywords ? keywords : '없음';
-          };
-        }
-      });
-    </script>
     <div class="card" id="result-faq" style="margin-top:20px;padding:16px;">
       <h2 style="font-size:1rem;margin-bottom:12px;color:#38f2c7;">계약서 검토 시 자주 묻는 질문(FAQ)</h2>
       <details style="margin-bottom:12px;">
@@ -1260,10 +1242,10 @@
       </div>
       <div style="margin-bottom:16px;padding:12px;background:#0d1117;border:1px solid #38f2c7;border-radius:6px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <h3 style="font-size:0.95rem;color:#38f2c7;margin:0;">계약서 분쟁 시 입증 책임 배분 안내</h3>
-          <button type="button" class="share-clause-btn" data-text="계약서 분쟁 시 입증 책임 배분 안내: 약관의 규제에 관한 법률 및 민법 일반 원칙에 따라 명확하지 않은 조항은 작성자에게 불리하게 해석되며, 특약 사항의 유효성 및 귀책 사유에 대한 입증 책임은 이를 주장하는 측에 있습니다." style="min-height:44px;min-width:44px;padding:6px 10px;background:#38f2c7;color:#060809;border:0;border-radius:4px;font-weight:700;cursor:pointer;font-size:0.75rem;flex-shrink:0;">공유</button>
+          <h3 style="font-size:0.95rem;color:#38f2c7;margin:0;">계약서 분쟁 시 증거와 조항 해석 안내</h3>
+          <button type="button" class="share-clause-btn" data-text="계약서 분쟁 시에는 계약서 원문, 문자·이메일, 이체 내역 등 증거가 중요합니다. 조항의 뜻이 명확하지 않으면 사안의 사실관계에 따라 해석되며, 약관에 해당하는 조항은 작성자에게 불리하게 해석될 수 있습니다(약관의 규제에 관한 법률 제5조)." style="min-height:44px;min-width:44px;padding:6px 10px;background:#38f2c7;color:#060809;border:0;border-radius:4px;font-weight:700;cursor:pointer;font-size:0.75rem;flex-shrink:0;">공유</button>
         </div>
-        <p style="font-size:0.85rem;color:#c9d1d9;line-height:1.6;margin:0;">계약 내용 해석 및 분쟁 발생 시, 약관의 규제에 관한 법률 및 민법 일반 원칙에 따라 명확하지 않은 조항은 작성자에게 불리하게 해석되며, 특약 사항의 유효성 및 귀책 사유에 대한 입증 책임은 이를 주장하는 측(임대인·외주사 등)에 있습니다.</p>
+        <p style="font-size:0.85rem;color:#c9d1d9;line-height:1.6;margin:0;">계약 내용의 해석과 귀책 사유는 사안별 사실관계와 증거에 따라 판단됩니다. 계약서 원문과 문자·이메일·이체 내역을 남겨 두세요. 약관에 해당하는 조항은 뜻이 명확하지 않을 때 작성자에게 불리하게 해석될 수 있습니다(약관의 규제에 관한 법률 제5조).</p>
       </div>
       <div style="margin-bottom:16px;padding:12px;background:#0d1117;border:1px solid #38f2c7;border-radius:6px;">
         <h3 style="font-size:0.95rem;color:#38f2c7;margin-bottom:8px;">내용증명 발송 절차 안내</h3>
@@ -1295,16 +1277,14 @@
       </div>
     </div>
     <div class="card" id="delay-calc-widget" style="margin-top:20px;padding:16px;">
-    <div class="card" style="margin-top:20px;padding:16px;">
-      <h2 style="font-size:1rem;margin-bottom:12px;color:#38f2c7;">구두 합의 녹취 요령 안내</h2>
+      <h3 style="font-size:1rem;margin-bottom:12px;color:#38f2c7;">구두 합의 녹취 요령 안내</h3>
       <p style="font-size:0.85rem;color:#c9d1d9;line-height:1.6;margin-bottom:8px;">중요한 계약 조건 변경이나 특약 사항을 구두로 합의할 때는 향후 분쟁 방지를 위해 반드시 녹취나 문자·이메일 등 객관적 증거를 남겨야 합니다.</p>
       <ul style="padding-left:20px;font-size:0.85rem;line-height:1.6;color:#c9d1d9;margin:0;">
         <li><b>녹음 시 고지:</b> 대화 당사자 간의 녹음은 합법이나, 상대방에게 미리 고지하면 신뢰를 높일 수 있습니다.</li>
         <li><b>핵심 내용 포함:</b> 계약 당사자의 성명, 합의 일시, 변경된 특약 내용을 명확하게 육성으로 진술하게 하세요.</li>
         <li><b>백업 보관:</b> 녹음 파일은 안전한 별도 저장소에 백업하고 일자별로 기록해 두세요.</li>
       </ul>
-    </div>
-      <h2 style="font-size:1rem;margin-bottom:12px;color:#38f2c7;">내용증명 발송 전 체크리스트</h2>
+      <h3 style="font-size:1rem;margin:20px 0 12px;color:#38f2c7;">내용증명 발송 전 체크리스트</h3>
       <p style="font-size:0.85rem;color:#c9d1d9;line-height:1.6;margin-bottom:12px;">계약 위반 및 불공정 조항에 대해 내용증명을 발송하기 전 필수 확인 사항을 점검합니다.</p>
       <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
         <label style="display:flex;align-items:center;min-height:44px;font-size:0.85rem;color:#c9d1d9;cursor:pointer;"><input type="checkbox" id="cl-1" style="width:20px;height:20px;margin-right:8px;accent-color:#38f2c7;"> 계약서 원본 및 관련 증빙 자료(문자, 통화녹음 등) 확보 여부</label>
@@ -1312,38 +1292,23 @@
         <label style="display:flex;align-items:center;min-height:44px;font-size:0.85rem;color:#c9d1d9;cursor:pointer;"><input type="checkbox" id="cl-3" style="width:20px;height:20px;margin-right:8px;accent-color:#38f2c7;"> 요구 사항(시정 기한, 미이행 시 계약 해지 통보 등)의 구체적 명시 여부</label>
       </div>
       <button type="button" id="cl-check-btn" style="min-height:44px;min-width:44px;padding:10px 16px;background:#38f2c7;color:#060809;border:0;border-radius:6px;font-weight:700;cursor:pointer;font-size:0.9rem;">체크리스트 완료 상태 저장</button>
-      <div id="cl-output" style="margin-top:12px;font-size:0.85rem;color:#38f2c7;display:none;"></div>
-    </div>
+      <div id="cl-output" role="status" aria-live="polite" style="margin-top:12px;font-size:0.85rem;color:#38f2c7;display:none;"></div>
     <script>
       document.addEventListener('DOMContentLoaded', function() {
         const btn = document.getElementById('cl-check-btn');
         const out = document.getElementById('cl-output');
         if (btn && out) {
-          const c1 = document.getElementById('cl-1');
-          const c2 = document.getElementById('cl-2');
-          const c3 = document.getElementById('cl-3');
-          try {
-            const saved = localStorage.getItem('monomint_legal_checklist');
-            if (saved) {
-              const parsed = JSON.parse(saved);
-              if (c1) c1.checked = !!parsed.c1;
-              if (c2) c2.checked = !!parsed.c2;
-              if (c3) c3.checked = !!parsed.c3;
-            }
-          } catch(e){}
+          const boxes = ['cl-1', 'cl-2', 'cl-3'].map(function(id){ return document.getElementById(id); });
           btn.addEventListener('click', function() {
-            const data = { c1: c1 ? c1.checked : false, c2: c2 ? c2.checked : false, c3: c3 ? c3.checked : false };
-            try {
-              localStorage.setItem('monomint_legal_checklist', JSON.stringify(data));
-            } catch(e){}
+            const done = boxes.filter(function(b){ return b && b.checked; }).length;
             out.style.display = 'block';
-            out.textContent = '체크리스트 상태가 안전하게 저장되었습니다.';
+            out.textContent = done + ' / ' + boxes.length + ' 항목을 확인했습니다. (이 화면에서만 유지하며 브라우저에 저장하지 않습니다)';
           });
         }
       });
     </script>
-      <h2 style="font-size:1rem;margin-bottom:12px;color:#38f2c7;">지연손해금 연이율 계산기</h2>
-      <p style="font-size:0.85rem;color:#c9d1d9;line-height:1.6;margin-bottom:12px;">미지급 대금이나 보증금 반환 지연 시 법정 이율(연 5% 또는 연 12%)을 기준으로 지연손해금을 계산합니다. 연 5%는 민법상 이율(상거래는 상법상 연 6%), 연 12%는 소송을 낸 뒤 소장이 송달된 다음 날부터 적용되는 소송촉진법상 이율이라 그 전 기간에는 쓰지 않습니다. 계약서에 약정 이율이 있으면 그 이율이 우선합니다.</p>
+      <h3 style="font-size:1rem;margin:20px 0 12px;color:#38f2c7;">지연손해금 연이율 계산기</h3>
+      <p style="font-size:0.85rem;color:#c9d1d9;line-height:1.6;margin-bottom:12px;">미지급 대금이나 보증금 반환 지연 시 법정 이율(연 5%, 상거래 연 6%, 또는 연 12%)을 기준으로 지연손해금을 계산합니다. 연 5%는 민법상 이율(상거래는 상법상 연 6%), 연 12%는 소송을 낸 뒤 소장이 송달된 다음 날부터 적용되는 소송촉진법상 이율이라 그 전 기간에는 쓰지 않습니다. 계약서에 약정 이율이 있으면 그 이율이 우선합니다.</p>
       <div style="margin-bottom:12px;">
         <label for="delay-amount" style="display:block;font-size:0.85rem;color:#c9d1d9;margin-bottom:6px;">미지급 금액 (원)</label>
         <input type="number" id="delay-amount" placeholder="예: 10000000" style="width:100%;min-height:44px;padding:10px;background:#0d1117;border:1px solid #30363d;border-radius:6px;color:#c9d1d9;font-size:0.9rem;box-sizing:border-box;">
@@ -1356,12 +1321,12 @@
         <label for="delay-rate" style="display:block;font-size:0.85rem;color:#c9d1d9;margin-bottom:6px;">연이율 (%)</label>
         <select id="delay-rate" style="width:100%;min-height:44px;padding:10px;background:#0d1117;border:1px solid #30363d;border-radius:6px;color:#c9d1d9;font-size:0.9rem;box-sizing:border-box;">
           <option value="5">민사 법정 이율 (연 5%)</option>
+          <option value="6">상사 법정 이율 (연 6%, 상거래)</option>
           <option value="12">소송촉진법상 이율 (연 12%, 소장 송달 다음 날부터)</option>
         </select>
       </div>
       <button type="button" id="delay-calc-btn" style="min-height:44px;min-width:44px;padding:10px 16px;background:#38f2c7;color:#060809;border:0;border-radius:6px;font-weight:700;cursor:pointer;font-size:0.9rem;">지연손해금 계산하기</button>
-      <div id="delay-result-output" style="margin-top:12px;font-size:0.85rem;color:#c9d1d9;line-height:1.6;display:none;padding:12px;background:#0d1117;border:1px solid #38f2c7;border-radius:6px;"></div>
-    </div>
+      <div id="delay-result-output" role="status" aria-live="polite" style="margin-top:12px;font-size:0.85rem;color:#c9d1d9;line-height:1.6;display:none;padding:12px;background:#0d1117;border:1px solid #38f2c7;border-radius:6px;"></div>
     <script>
       document.addEventListener('DOMContentLoaded', function() {
         const calcBtn = document.getElementById('delay-calc-btn');
@@ -1371,16 +1336,20 @@
         const outDiv = document.getElementById('delay-result-output');
         if (calcBtn && amtInput && daysInput && rateSelect && outDiv) {
           calcBtn.addEventListener('click', function() {
-            const amt = parseFloat(amtInput.value);
-            const days = parseInt(daysInput.value, 10);
-            const rate = parseFloat(rateSelect.value);
+            const amt = Number(amtInput.value);
+            const days = Number(daysInput.value);
+            const rate = Number(rateSelect.value);
             outDiv.style.display = 'block';
-            if (isNaN(amt) || amt <= 0 || isNaN(days) || days < 0) {
-              outDiv.innerHTML = '<b style="color:#f85149;">입력 오류:</b> 금액과 지연 일수를 올바르게 입력해주세요.';
+            if (!isFinite(amt) || amt <= 0 || amt > 1e12 || !isFinite(days) || days < 0 || days > 36500 || !isFinite(rate)) {
+              outDiv.innerHTML = '<b style="color:#ff7b7b;">입력 오류:</b> 금액(1조 원 이하)과 지연 일수(36,500일 이하)를 올바르게 입력해주세요.';
               return;
             }
             const interest = Math.round(amt * (rate / 100) * (days / 365));
             const total = amt + interest;
+            if (!isFinite(interest) || !isFinite(total)) {
+              outDiv.innerHTML = '<b style="color:#ff7b7b;">입력 오류:</b> 계산할 수 없는 크기입니다. 금액을 줄여 주세요.';
+              return;
+            }
             outDiv.innerHTML = '<b style="color:#38f2c7;">계산 결과:</b> 지연손해금은 약 <b>' + interest.toLocaleString() + '원</b>이며, 총 청구 가능 금액은 약 <b>' + total.toLocaleString() + '원</b>입니다. (단리 기준)';
           });
         }
@@ -1422,7 +1391,7 @@
     <p class="disclaimer" style="margin-top:12px;color:#38f2c7;">
       <b>계약서 분쟁 발생 시 관할 법원 설정 요령</b> — 당사자 간 합의로 관할 법원을 정할 때는 전속관할 규정에 위배되지 않는 범위 내에서 어느 한쪽의 일방적인 불이익이 발생하지 않도록 본점 소재지나 주거지 인근 법원으로 상호 동등하게 설정하는 것이 바람직합니다.
     </p>
-    <div class="card" style="margin-top:20px;padding:16px;">
+    <div class="card" id="risk-email" style="margin-top:20px;padding:16px;">
       <h2 style="font-size:1rem;margin-bottom:12px;color:#38f2c7;">계약서 수정 요구 이메일 작성 예시</h2>
       <p style="font-size:0.9rem;line-height:1.6;color:#c9d1d9;margin-bottom:12px;">독소조항 발견 시 상대방에게 정중하면서도 명확하게 수정을 요구할 때 활용할 수 있는 이메일 예시입니다.</p>
       <div style="background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:12px;font-size:0.85rem;line-height:1.6;color:#c9d1d9;word-break:break-all;">
@@ -1441,51 +1410,39 @@
 
   <script>
   (function(){
-    var STORAGE_KEY = 'clauseguard_recent_items';
+    var recentItems = [];
     function saveRecentItem(title) {
       if (!title) return;
-      try {
-        var list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-        list = list.filter(function(item) { return item !== title; });
-        list.unshift(title);
-        if (list.length > 5) list = list.slice(0, 5);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-        renderRecentItems();
-      } catch(e) {}
+      recentItems = recentItems.filter(function(item) { return item !== title; });
+      recentItems.unshift(title);
+      if (recentItems.length > 5) recentItems = recentItems.slice(0, 5);
+      renderRecentItems();
     }
     function renderRecentItems() {
       var card = document.getElementById('recent-history-card');
       var listEl = document.getElementById('recent-history-list');
       if (!card || !listEl) return;
-      try {
-        var list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-        if (list.length === 0) {
-          card.style.display = 'none';
-          return;
-        }
-        card.style.display = 'block';
-        listEl.innerHTML = '';
-        list.forEach(function(item) {
-          var li = document.createElement('li');
-          li.textContent = item;
-          listEl.appendChild(li);
-        });
-      } catch(e) {
+      if (recentItems.length === 0) {
         card.style.display = 'none';
+        return;
       }
+      card.style.display = 'block';
+      listEl.innerHTML = '';
+      recentItems.forEach(function(item) {
+        var li = document.createElement('li');
+        li.textContent = item;
+        listEl.appendChild(li);
+      });
     }
     window.addEventListener('DOMContentLoaded', function() {
       renderRecentItems();
       var clearBtn = document.getElementById('clear-history-btn');
       if (clearBtn) {
         clearBtn.onclick = function() {
-          try {
-            localStorage.removeItem(STORAGE_KEY);
-            renderRecentItems();
-          } catch(e) {}
+          recentItems = [];
+          renderRecentItems();
         };
       }
-      // Hook into tab or preset clicks to record recent inspected items
       var tabs = document.querySelectorAll('.tab, button[data-tab], select, .preset-btn');
       tabs.forEach(function(el) {
         el.addEventListener('click', function() {
@@ -1504,7 +1461,7 @@
       <div>
         <p><b>MonoMint</b> — 설치 없이 바로 쓰는 무료 웹 도구함 · by Carpe.diem</p>
         <p style="margin-top:6px">ClauseGuard v2.1 · 사진 OCR·안전 점수·자동 수정·PDF 리포트 · 입력한 계약 문구와 사진은 서버로 전송되지 않습니다.</p>
-        <p style="margin-top:8px"><a href="terms.html" style="color:#38f2c7;text-decoration:underline;min-height:44px;display:inline-block;line-height:44px;">표준 계약서 다운로드 링크 안내</a></p>
+        <p style="margin-top:8px"><a href="#standard-forms" style="color:#38f2c7;text-decoration:underline;min-height:44px;display:inline-block;line-height:44px;">표준 계약서 안내</a></p>
       </div>
       <div class="foot-links">
         <a href="https://monomint-lab.github.io/">MonoMint 허브</a>
@@ -1517,13 +1474,13 @@
     </div>
   </footer>
 
-  <section class="shell card" style="margin-top:24px;margin-bottom:24px;">
-    <h2 style="font-size:1.1rem;color:#38f2c7;margin-bottom:12px;">표준 계약서 다운로드 및 법률 용어 사전</h2>
-    <p style="font-size:0.9rem;color:#8b949e;margin-bottom:16px;">공정거래위원회 및 고용노동부에서 제공하는 공식 표준 계약서 양식을 다운로드하고 주요 법률 용어를 확인하세요.</p>
+  <section class="shell card" id="standard-forms" style="margin-top:24px;margin-bottom:24px;">
+    <h2 style="font-size:1.1rem;color:#38f2c7;margin-bottom:12px;">표준 계약서 안내 및 법률 용어 사전</h2>
+    <p style="font-size:0.9rem;color:#8b949e;margin-bottom:16px;">표준계약서 양식은 아래 공식 기관 사이트에서 내려받을 수 있습니다. 이 도구는 각 기관과 별개이며, 양식의 최신 버전은 기관 사이트에서 확인하세요.</p>
     <div style="margin-bottom:20px;display:flex;flex-wrap:wrap;gap:10px;">
-      <a href="terms.html" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 16px;background:#11161a;border:1px solid #38f2c7;color:#38f2c7;border-radius:6px;text-decoration:none;font-weight:700;font-size:0.9rem;">주택임대차 표준계약서 다운로드</a>
-      <a href="terms.html" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 16px;background:#11161a;border:1px solid #38f2c7;color:#38f2c7;border-radius:6px;text-decoration:none;font-weight:700;font-size:0.9rem;">외주·용역 표준계약서 다운로드</a>
-      <a href="terms.html" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 16px;background:#11161a;border:1px solid #38f2c7;color:#38f2c7;border-radius:6px;text-decoration:none;font-weight:700;font-size:0.9rem;">근로기준 표준계약서 다운로드</a>
+      <a href="https://www.molit.go.kr/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 16px;background:#11161a;border:1px solid #38f2c7;color:#38f2c7;border-radius:6px;text-decoration:none;font-weight:700;font-size:0.9rem;">국토교통부 표준계약서 안내 ↗</a>
+      <a href="https://www.ftc.go.kr/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 16px;background:#11161a;border:1px solid #38f2c7;color:#38f2c7;border-radius:6px;text-decoration:none;font-weight:700;font-size:0.9rem;">공정거래위원회 표준약관 안내 ↗</a>
+      <a href="https://www.moel.go.kr/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 16px;background:#11161a;border:1px solid #38f2c7;color:#38f2c7;border-radius:6px;text-decoration:none;font-weight:700;font-size:0.9rem;">고용노동부 표준근로계약서 안내 ↗</a>
     </div>
     <div style="border-top:1px solid #30363d;padding-top:16px;">
       <h3 style="font-size:1rem;color:#c9d1d9;margin-bottom:12px;">법률 용어 사전</h3>
@@ -1546,50 +1503,6 @@
 <div id="print-doc"></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<div id="law-tooltip" style="display:none;position:fixed;z-index:9999;background:#11161a;border:1px solid #38f2c7;padding:12px;border-radius:8px;max-width:280px;font-size:0.85rem;color:#c9d1d9;box-shadow:0 4px 12px rgba(0,0,0,0.5);"></div>
-
-<script>
-// 계약서 독소조항 체크 결과 창에 관련 법령 요약 툴팁 기능 추가 및 자주 묻는 독소조항 대처법 아코디언 메뉴 추가
-(function(){
-  window.addEventListener('DOMContentLoaded', function(){
-    var resArea = document.querySelector('.result-area') || document.querySelector('#resultArea') || document.querySelector('main');
-    if (!resArea) return;
-    var wrap = document.createElement('div');
-    wrap.style.cssText = 'margin-top:16px;text-align:right;';
-    var timeEl = document.createElement('div');
-    timeEl.style.cssText = 'margin-bottom:8px;font-size:0.85rem;color:#8b949e;';
-    timeEl.textContent = '예상 소요 읽기 시간: 약 2분';
-    wrap.appendChild(timeEl);
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.textContent = '검사 결과 텍스트 다운로드';
-    btn.style.cssText = 'min-height:44px;min-width:44px;padding:12px 20px;background:#38f2c7;color:#060809;border:0;border-radius:6px;font-weight:700;cursor:pointer;font-size:0.95rem;';
-    btn.onclick = function(){
-      var textContent = document.body.innerText || document.documentElement.innerText;
-      var blob = new Blob([textContent], {type: 'text/plain;charset=utf-8'});
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url;
-      a.download = 'ClauseGuard_Report.txt';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    };
-    wrap.appendChild(btn);
-    resArea.appendChild(wrap);
-
-    var faqWrap = document.createElement('div');
-    faqWrap.style.cssText = 'margin-top:20px;padding:16px;background:#11161a;border:1px solid #30363d;border-radius:8px;';
-    faqWrap.innerHTML = '<h3 style="font-size:1rem;color:#38f2c7;margin-bottom:12px;">자주 묻는 독소조항 대처법</h3>' +
-      '<details style="margin-bottom:8px;"><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:#c9d1d9;">보증금 반환 거부 조항</summary><p style="margin-top:8px;font-size:0.9rem;color:#8b949e;line-height:1.5;">보증금 반환 의무를 면제하는 특약은 효력을 인정받기 어렵습니다. 종료일부터 14일 이내처럼 반환 기한(계약으로 정하는 값)과 방법을 적은 문구로 수정하세요.</p></details>' +
-      '<details style="margin-bottom:8px;"><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:#c9d1d9;">갱신요구권 포기 특약</summary><p style="margin-top:8px;font-size:0.9rem;color:#8b949e;line-height:1.5;">주택임대차보호법에 따라 미리 포기할 수 없으므로 법정 갱신요구권을 행사할 수 있습니다. 계약 만료 6개월 전부터 2개월 전까지 요구해야 합니다.</p></details>' +
-      '<details><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:#c9d1d9;">수리비 전액 임차인 전가</summary><p style="margin-top:8px;font-size:0.9rem;color:#8b949e;line-height:1.5;">민법상 임대인 수선 의무가 있으므로 고의·과실 파손으로 한정하여 수정 요청하세요.</p></details>';
-    resArea.appendChild(faqWrap);
-  });
-})();
-</script>
 
 <script>
 (function(){
@@ -1978,6 +1891,25 @@
   var resultEl = $("result");
   var toastEl = $("toast");
   var toastTimer = null;
+  var REDUCE_MOTION = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function scrollToResult(){ if (resultEl) resultEl.scrollIntoView({ behavior: REDUCE_MOTION ? "auto" : "smooth", block: "start" }); }
+  function updateSummary(rep){
+    var countEl = $("summary-risk-count"), kwEl = $("summary-keywords"), badgeEl = $("contract-risk-badge");
+    if (countEl) countEl.textContent = (rep ? rep.found.length : 0) + "건";
+    if (kwEl) kwEl.textContent = (rep && rep.found.length)
+      ? rep.found.slice(0, 3).map(function(f){ return f.rule.title; }).join(", ") : "없음";
+    if (badgeEl) badgeEl.textContent = rep ? (GRADE[rep.grade].label + " · " + rep.score + "점") : "검사 대기 중";
+    var tox = $("expected-toxin-badge");
+    if (tox) tox.textContent = rep ? String(rep.found.length) : "0";
+    if (rep){
+      var rv = $("review-date-val"), box = $("contract-review-date");
+      if (rv && box){
+        var d = new Date();
+        rv.textContent = d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+        box.hidden = false;
+      }
+    }
+  }
 
   function esc(s){
     return String(s).replace(/[&<>"']/g, function(c){
@@ -2089,6 +2021,33 @@
   function messageOf(rule, tone){
     if (tone === "firm" && rule.demand) return rule.demand;
     return rule.ask;
+  }
+
+  function buildEmailDraft(rep){
+    var lines = [];
+    lines.push("제목: [수정 요청] 계약서 일부 조항 검토 및 수정 요청의 건");
+    lines.push("");
+    lines.push("안녕하세요. 보내주신 계약서 초안을 검토했습니다.");
+    if (rep.found.length || rep.missing.length){
+      lines.push("아래 사항의 검토와 수정을 요청드리고자 합니다.");
+    } else {
+      lines.push("검토 결과, 특별히 수정을 요청드릴 만한 조항은 발견되지 않았습니다.");
+    }
+    lines.push("");
+    rep.found.forEach(function(f, i){
+      var r = f.rule;
+      lines.push((i + 1) + ". " + r.title + " (" + r.law + ")");
+      lines.push("   - 요청: " + messageOf(r, state.tone));
+      lines.push("   - 수정 제안: " + r.fix);
+      lines.push("");
+    });
+    if (rep.missing.length){
+      lines.push("함께 추가를 요청드리는 보호 조항:");
+      rep.missing.forEach(function(m, i){ lines.push(" " + (i + 1) + ". " + m.label + " — " + m.tip); });
+      lines.push("");
+    }
+    lines.push("확인 후 회신 부탁드립니다. 감사합니다.");
+    return lines.join("\n");
   }
 
   function analyze(raw){
@@ -2268,42 +2227,13 @@
       html += "</div>";
     }
 
-    /* corrected-document actions */
-    html += '<div style="margin-bottom:16px;text-align:center;"><button class="btn btn--solid" type="button" id="btn-copy-corrected-clause" style="width:100%;min-height:44px;background:#38f2c7;color:#060809;font-weight:700;">📋 수정된 계약서 조항 바로 복사</button></div>';
-    html += '<div style="margin-bottom:16px;text-align:center;"><button class="btn btn--solid" type="button" id="btn-copy-full-contract" style="width:100%;min-height:44px;background:#38f2c7;color:#060809;font-weight:700;">📋 수정된 계약서 전체 문장 한 번에 복사</button></div>';
-    html += '<div style="margin-bottom:16px;text-align:center;"><button class="btn btn--solid" type="button" id="btn-copy-modified-contract-bottom" style="width:100%;min-height:44px;background:#38f2c7;color:#060809;font-weight:700;">📋 수정된 계약서 전체 복사</button></div>';
-    html += '<div style="margin-bottom:16px;text-align:center;"><button class="btn btn--solid" type="button" id="btn-copy-result-bottom" data-full-copy style="width:100%;min-height:44px;background:#38f2c7;color:#060809;font-weight:700;">📋 계약서 검사 결과 복사</button></div>';
-    html += '<div style="margin-bottom:16px;text-align:center;"><button class="btn btn--solid" type="button" data-full-copy style="width:100%;min-height:44px;background:#283442;color:#38f2c7;font-weight:700;border:1px solid #38f2c7;">📋 계약서 검토 결과 요약 텍스트 복사</button></div>';
-    html += '<div style="margin-bottom:16px;text-align:center;"><button class="btn btn--solid" type="button" data-full-copy style="width:100%;min-height:44px;background:#283442;color:#38f2c7;font-weight:700;border:1px solid #38f2c7;">🔗 계약서 검토 완료 공유용 링크 복사</button></div>';
+    /* report actions (canonical: one button per action) */
     html += '<div class="report-actions">';
-    html += '<button class="btn btn--solid" type="button" data-full-copy style="min-height:44px;">📄 수정 요청 이메일 초안 복사</button>';
+    html += '<button class="btn btn--solid" type="button" data-email-copy style="min-height:44px;">📄 수정 요청 이메일 초안 복사</button>';
     html += '<button class="btn btn--solid" type="button" data-full-copy style="min-height:44px;">📄 수정 완료된 계약서 전체 복사</button>';
     html += '<button class="btn btn--ghost" type="button" data-print style="min-height:44px;">인쇄 / PDF 저장</button>';
     html += '<button class="btn btn--ghost" type="button" data-download style="min-height:44px;">수정본 .txt 저장</button>';
-    html += '<button class="btn btn--ghost" type="button" data-raw-copy style="min-height:44px;">📋 계약서 원문 복사</button>';
     html += '</div>';
-
-    /* 복사 방지 계약서 요약 메모장 영역 */
-    html += '<div style="margin-top:16px;padding:16px;background:#121820;border:1px solid #1c2630;border-radius:12px;">';
-    html += '<h3 style="font-size:14px;color:#38f2c7;margin-bottom:8px;">복사 방지 계약서 요약 메모장</h3>';
-    html += '<p style="font-size:12px;color:#a0b0c0;margin-bottom:10px;line-height:1.5;">외부 복사 방지 처리된 계약서의 핵심 내용을 직접 타이핑하거나 요약하여 안전하게 보관하세요.</p>';
-    html += '<textarea id="clause-memo-pad" placeholder="여기에 계약서 핵심 내용이나 특약을 요약해 적어두세요 (브라우저 내에만 임시 저장됩니다)." style="width:100%;height:90px;background:#060809;color:#e8f0f8;border:1px solid #283442;border-radius:8px;padding:10px;font-size:13px;resize:vertical;"></textarea>';
-    html += '<div style="margin-top:8px;display:flex;gap:8px;">';
-    html += '<button class="btn btn--solid" type="button" id="btn-save-memo" style="flex:1;min-height:44px;font-size:13px;">메모 저장</button>';
-    html += '<button class="btn btn--ghost" type="button" id="btn-clear-memo" style="min-height:44px;font-size:13px;">지우기</button>';
-    html += '</div>';
-    html += '</div>';
-
-    /* 계약서 검토 완료일 계산기 위젯 */
-    html += '<div style="margin-top:16px;padding:16px;background:#121820;border:1px solid #1c2630;border-radius:12px;">';
-    html += '<h3 style="font-size:14px;color:#38f2c7;margin-bottom:8px;">계약서 검토 완료일 계산기</h3>';
-    html += '<p style="font-size:12px;color:#a0b0c0;margin-bottom:10px;line-height:1.5;">계약 검토 시작일과 협의 소요 기간을 입력해 최종 완료 예정일을 확인하세요.</p>';
-    html += '<div style="display:flex;flex-direction:column;gap:8px;">';
-    html += '<div><label style="display:block;font-size:11px;color:#a0b0c0;margin-bottom:4px;">검토 시작일</label><input type="date" id="calc-start-date" style="width:100%;min-height:44px;background:#060809;color:#e8f0f8;border:1px solid #283442;border-radius:8px;padding:0 10px;font-size:13px;"></div>';
-    html += '<div><label style="display:block;font-size:11px;color:#a0b0c0;margin-bottom:4px;">예상 협의 소요 일수</label><input type="number" id="calc-days" value="3" min="1" max="30" style="width:100%;min-height:44px;background:#060809;color:#e8f0f8;border:1px solid #283442;border-radius:8px;padding:0 10px;font-size:13px;"></div>';
-    html += '<button class="btn btn--solid" type="button" id="btn-calc-deadline" style="width:100%;min-height:44px;font-size:13px;margin-top:4px;">완료일 계산하기</button>';
-    html += '<div id="calc-result-box" style="margin-top:8px;padding:10px;background:#060809;border-radius:8px;font-size:13px;color:#38f2c7;display:none;"></div>';
-    html += '</div></div>';
 
     /* 계약서 검토 중 자주 발생하는 분쟁 사례 요약 위젯 */
     html += '<div style="margin-top:16px;padding:16px;background:#121820;border:1px solid #1c2630;border-radius:12px;">';
@@ -2316,43 +2246,40 @@
     html += '</div></div>';
 
     /* contract review tips accordion with practical checklist */
-    html += '<details class="doc" style="margin-top:16px"><summary>계약서 검토 실전 체크리스트</summary><div class="doc-body" style="font-size:14px; line-height:1.6; color:#a0b0c0;">' +
-      '<p><b>1. 구두 약속 방지</b>: 구두 약속은 법적 효력이 없습니다. 특약 사항은 반드시 계약서 서면 공백에 자필로 적고 서명하세요.</p>' +
+    html += '<details class="doc" style="margin-top:16px"><summary>계약서 검토 실전 체크리스트</summary><div class="doc-body" id="doc-checklist" style="font-size:14px; line-height:1.6; color:#a0b0c0;">' +
+      '<p><b>1. 구두 약속 주의</b>: 구두 약속도 효력이 있을 수 있지만, 나중에 다툼이 생기면 증명이 어렵습니다. 특약 사항은 반드시 계약서 서면에 적고 서명하세요.</p>' +
       '<p style="margin-top:8px"><b>2. 증거 확보</b>: 상대방이 조항 수정을 거부하면 거부 사유를 문자나 이메일 등 기록으로 남겨두세요.</p>' +
       '<p style="margin-top:8px"><b>3. 현장 대조</b>: 등기부등본 및 상대방 신분증 원본은 계약 당일 현장에서 직접 확인하세요.</p>' +
       '<p style="margin-top:8px"><b>4. 보증금·계좌 확인</b>: 임대차 계약 시 등기부등본 갑·을구 최종 소유자와 송금 계좌 명의가 일치하는지 확인하세요.</p>' +
       '<p style="margin-top:8px"><b>5. 위약금 조항</b>: 계약 해지 시 과도한 위약금이나 손해배상 예정액이 설정되어 있지 않은지 점검하세요.</p>' +
-      '<div style="margin-top:14px; padding-top:12px; border-top:1px solid #1c2630; display:flex; flex-direction:column; gap:8px;"><button class="btn btn--solid" type="button" data-full-copy style="width:100%; min-height:44px;">🖨️ 계약서 검토 항목별 체크리스트 인쇄</button><button class="btn btn--solid" type="button" id="btn-download-checklist" style="width:100%; min-height:44px; background:#38f2c7; color:#060809; font-weight:700;">📥 계약서 검토 체크리스트 다운로드</button></div>' +
+      '<div style="margin-top:14px; padding-top:12px; border-top:1px solid #1c2630; display:flex; flex-wrap:wrap; gap:8px;"><button class="btn btn--ghost" type="button" data-print style="flex:1 1 140px; min-height:44px;">🖨️ 체크리스트 인쇄</button><button class="btn btn--solid" type="button" data-copy-el="doc-checklist" style="flex:1 1 140px; min-height:44px;">📋 체크리스트 복사</button></div>' +
       '</div></details>';
 
-    /* 독소조항별 수정 예시 및 실무 대응 템플릿 복사 버튼 추가 */
-    html += '<details class="doc" style="margin-top:12px"><summary>독소조항별 구체적 수정 예시 및 실무 대응 템플릿</summary><div class="doc-body" style="font-size:14px; line-height:1.6; color:#a0b0c0;">' +
+    /* 독소조항별 수정 예시 및 실무 대응 템플릿 */
+    html += '<details class="doc" style="margin-top:12px"><summary>독소조항별 구체적 수정 예시 및 실무 대응 템플릿</summary><div class="doc-body" id="doc-fix-examples" style="font-size:14px; line-height:1.6; color:#a0b0c0;">' +
       '<p><b>1. 원상복구 특약</b>: (원문) "임차인은 퇴거 시 집안의 모든 파손 및 오염을 원상복구한다" → (수정 예시) "임차인은 입주 시 현 상태를 확인하고, 통상적인 노후화 및 기존 파손을 제외한 고의·과실 파손에 한하여 원상복구한다."</p>' +
       '<p style="margin-top:8px"><b>2. 일방적 해지 특약</b>: (원문) "임대인은 언제든지 계약을 해지할 수 있다" → (수정 예시) "임대인 또는 임차인이 계약을 해지하고자 할 때는 최소 1개월 전에 상대방에게 서면으로 통지하여야 한다."</p>' +
       '<p style="margin-top:8px"><b>3. 과도한 위약금 특약</b>: (원문) "계약 위반 시 총 보증금의 30%를 위약금으로 한다" → (수정 예시) "계약 위반 시 위약금은 계약금 총액의 10%를 초과하지 않는다."</p>' +
-      '<div style="margin-top:14px; padding-top:12px; border-top:1px solid #1c2630; display:flex; flex-direction:column; gap:8px;">' +
-      '<button class="btn btn--solid" type="button" data-full-copy style="width:100%">📋 예상 독소조항 수정 문구 복사</button>' +
-      '<button class="btn btn--ghost" type="button" data-full-copy style="width:100%">📋 독소조항 수정 요청용 내용 복사</button>' +
-      '<button class="btn btn--solid" type="button" id="btn-copy-contract-email" style="width:100%;min-height:44px;background:#38f2c7;color:#060809;font-weight:700;">📋 계약서 수정을 위한 이메일 템플릿 복사</button>' +
-      '<button class="btn btn--solid" type="button" data-full-copy style="width:100%;min-height:44px;background:#38f2c7;color:#060809;font-weight:700;margin-top:4px;">✉️ 독소조항 수정 요청 메일 템플릿 복사</button>' +
+      '<div style="margin-top:14px; padding-top:12px; border-top:1px solid #1c2630; display:flex; flex-wrap:wrap; gap:8px;">' +
+      '<button class="btn btn--solid" type="button" data-copy-el="doc-fix-examples" style="width:100%; min-height:44px;">📋 수정 예시 문구 복사</button>' +
       '</div></div></details>';
 
-    /* 계약서 검토 후 다운로드 가능한 표준 수정 요청 이메일 템플릿 */
-    html += '<details class="doc" style="margin-top:12px"><summary>계약서 검토 후 표준 수정 요청 이메일 템플릿</summary><div class="doc-body" style="font-size:14px; line-height:1.6; color:#a0b0c0;">' +
+    /* 계약서 검토 후 표준 수정 요청 이메일 템플릿 */
+    html += '<details class="doc" style="margin-top:12px"><summary>계약서 검토 후 표준 수정 요청 이메일 템플릿</summary><div class="doc-body" id="doc-email-template" style="font-size:14px; line-height:1.6; color:#a0b0c0;">' +
       '<p><b>제목</b>: [수정 요청] 계약서 검토 내용 확인 및 특약 조항 협의 요청의 건</p>' +
       '<p style="margin-top:8px"><b>본문</b>:<br>안녕하세요, 수신자님.<br>보내주신 계약서 초안을 세밀히 검토한 결과, 상호 공정하고 원만한 계약 이행을 위해 일부 특약 및 조항에 대한 합리적인 조정을 정중히 요청드립니다.<br><br>1. <b>검토 배경</b>: 당사 간 권리·의무의 균형을 맞추고 향후 발생할 수 있는 분쟁을 예방하기 위함입니다.<br>2. <b>주요 요청 사항</b>: 상세 검토 리포트의 권장 수정 문구 및 법적 근거를 참고하여 주시기 바랍니다.<br><br>첨부된 검토 리포트를 확인하시어 긍정적인 검토와 회신을 부탁드립니다. 감사합니다.</p>' +
       '<div style="margin-top:14px; padding-top:12px; border-top:1px solid #1c2630;">' +
-      '<button class="btn btn--solid" type="button" data-full-copy style="width:100%; min-height:44px;">📋 표준 수정 요청 이메일 템플릿 복사</button>' +
+      '<button class="btn btn--solid" type="button" data-copy-el="doc-email-template" style="width:100%; min-height:44px;">📋 이메일 템플릿 복사</button>' +
       '</div></div></details>';
 
-    /* 독소조항 수정 요청용 카카오톡 메시지 템플릿 영역 추가 */
-    html += '<details class="doc" style="margin-top:12px"><summary>독소조항 수정 요청용 카카오톡 메시지 템플릿</summary><div class="doc-body" style="font-size:14px; line-height:1.6; color:#a0b0c0;">' +
+    /* 독소조항 수정 요청용 카카오톡 메시지 템플릿 */
+    html += '<details class="doc" style="margin-top:12px"><summary>독소조항 수정 요청용 카카오톡 메시지 템플릿</summary><div class="doc-body" id="doc-kakao-template" style="font-size:14px; line-height:1.6; color:#a0b0c0;">' +
       '<p><b>카카오톡 템플릿</b>:<br>안녕하세요! 보내주신 계약서 잘 확인했습니다. 몇 가지 조항에 대해 서로 안전하게 조율하면 좋을 것 같아 연락드립니다.<br><br>• <b>검토 내용</b>: 첨부드린 ClauseGuard 검토 리포트 참고<br>• <b>요청 사항</b>: 일방적으로 불리한 특약 및 책임 제한 조항에 대한 합리적 수정 협의<br><br>편하신 시간에 확인 부탁드립니다!</p>' +
       '<div style="margin-top:14px; padding-top:12px; border-top:1px solid #1c2630;">' +
-      '<button class="btn btn--solid" type="button" data-full-copy style="width:100%; min-height:44px; background:#38f2c7; color:#060809; font-weight:700;">💬 독소조항 수정 요청용 카카오톡 템플릿 복사</button>' +
+      '<button class="btn btn--solid" type="button" data-copy-el="doc-kakao-template" style="width:100%; min-height:44px;">💬 카카오톡 템플릿 복사</button>' +
       '</div></div></details>';
 
-    html += '<div style="margin:16px 0;"><button class="btn btn--ghost" type="button" id="btn-toggle-raw" style="width:100%;min-height:44px;">📄 계약서 전문 보기 토글</button></div><details class="doc" id="doc-raw-wrap"><summary>표시된 원문 보기</summary><div class="doc-body">' + renderMarks(rep.text, rep.marks) + "</div></details>";
+    html += '<details class="doc" id="doc-raw-wrap" style="margin-top:12px"><summary>표시된 원문 보기</summary><div class="doc-body">' + renderMarks(rep.text, rep.marks) + "</div></details>";
 
     resultEl.innerHTML = html;
     renderPrint(rep);
@@ -2410,10 +2337,12 @@
     if (!rep){
       resultEl.innerHTML = '<p class="empty">검사할 문구가 없습니다. 계약서 특약을 붙여넣거나 위의 예시 문구를 눌러 보세요.</p>';
       state.last = null;
+      updateSummary(null);
       renderPrint(null);
       return;
     }
     renderReport(rep);
+    updateSummary(rep);
     state.last = { verdict: rep.grade, high: rep.high, warn: rep.warn, score: rep.score };
     if (save) pushHist(rep);
     track("clause_check", { category: state.cat, verdict: rep.grade, score: rep.score, high: rep.high, warn: rep.warn, missing: rep.missing.length });
@@ -2576,6 +2505,7 @@
     resultEl.innerHTML = "";
     state.last = null;
     state.report = null;
+    updateSummary(null);
     renderPrint(null);
     document.getElementById("panel-checker").setAttribute("aria-labelledby", "tab-" + cat);
     ta.placeholder = DB[cat].presets[0].split("\n")[0] + "\n" + (DB[cat].presets[0].split("\n")[1] || "");
@@ -2606,30 +2536,37 @@
       updateCount();
       runCheck(true);
       track("select_preset", { category: state.cat, preset: b.getAttribute("data-preset") });
-      resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      scrollToResult();
     });
   });
 
-  function updateCount(){ $("char-count").textContent = ta.value.length.toLocaleString("ko-KR") + "자"; }
+  function updateCount(){
+    var n = ta.value.length.toLocaleString("ko-KR") + "자";
+    $("char-count").textContent = n;
+    var g = $("contract-char-count-val");
+    if (g) g.textContent = ta.value.length.toLocaleString("ko-KR");
+  }
   ta.addEventListener("input", updateCount);
   $("run").addEventListener("click", function(){
     runCheck(true);
     if (state.last) track("run_click", { category: state.cat, verdict: state.last.verdict });
-    resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollToResult();
   });
 
   /* 결과창 하단에 독소조항별 법적 근거 요약 툴팁 추가 */
   var tipDetails = document.createElement("details");
   tipDetails.className = "card";
+  tipDetails.id = "tox-tip-details";
   tipDetails.style.marginTop = "16px";
-  tipDetails.innerHTML = '<summary style="cursor:pointer;font-weight:700;font-size:16px;min-height:44px;display:flex;align-items:center;justify-content:space-between;padding:4px 0;"><span>독소조항별 법적 근거 요약 툴팁</span><span id="expected-toxin-badge" style="background:#38f2c7;color:#060809;font-weight:700;font-size:16px;padding:2px 10px;border-radius:14px;min-width:32px;min-height:32px;display:inline-flex;align-items:center;justify-content:center;">0</span></summary><div style="font-size:14px;color:#a0aec0;line-height:1.6;margin-top:12px;border-top:1px solid #1a2327;padding-top:12px;">&bull; <strong>자동 갱신 및 과도한 위약금:</strong> 민법 제398조 및 주택임대차보호법 등에 의거하여 과도한 위약금은 제한됩니다.<br>&bull; <strong>원상복구 범위 모호:</strong> 통상 손해를 전가하는 부당 특약은 신의성실의 원칙에 따라 무효 주장이 가능합니다.<br>&bull; <strong>손해배상 책임 면제:</strong> 고의·과실로 인한 책임 면제 조항은 민법 제750조 및 약관규제법에 따라 효력이 없습니다.</div>';
-  resultEl.appendChild(tipDetails);
+  tipDetails.innerHTML = '<summary style="cursor:pointer;font-weight:700;font-size:16px;min-height:44px;display:flex;align-items:center;justify-content:space-between;padding:4px 0;"><span>독소조항별 법적 근거 요약 툴팁</span><span id="expected-toxin-badge" style="background:#38f2c7;color:#060809;font-weight:700;font-size:16px;padding:2px 10px;border-radius:14px;min-width:32px;min-height:32px;display:inline-flex;align-items:center;justify-content:center;">0</span></summary><div style="font-size:14px;color:#a0aec0;line-height:1.6;margin-top:12px;border-top:1px solid #1a2327;padding-top:12px;">&bull; <strong>자동 갱신 및 과도한 위약금:</strong> 민법 제398조 및 주택임대차보호법 등에 의거하여 과도한 위약금은 제한됩니다.<br>&bull; <strong>원상복구 범위 모호:</strong> 통상적인 마모까지 임차인에게 전가하는 특약은 다툼의 대상이 될 수 있습니다(민법 제615조).<br>&bull; <strong>손해배상 책임 면제:</strong> 고의 또는 중대한 과실로 인한 책임을 미리 면제하는 약정은 효력이 제한될 수 있습니다(민법 제103조).</div>';
+  resultEl.insertAdjacentElement("afterend", tipDetails);
   $("clear").addEventListener("click", function(){
     ta.value = "";
     updateCount();
     resultEl.innerHTML = "";
     state.last = null;
     state.report = null;
+    updateSummary(null);
     renderPrint(null);
     ta.focus();
   });
@@ -2649,7 +2586,7 @@
       runCheck(true);
       toast(f.name + " 불러왔습니다" + (cut ? " (20,000자까지만 검사)" : ""));
       track("load_file", { category: state.cat, size: f.size });
-      resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      scrollToResult();
     };
     reader.onerror = function(){ toast("파일을 읽지 못했습니다. 인코딩(UTF-8)을 확인해 주세요."); };
     reader.readAsText(f, "utf-8");
@@ -2661,9 +2598,21 @@
     if (toneBtn){ applyTone(toneBtn.getAttribute("data-tone")); return; }
     var rep = e.target.closest("[data-replace]");
     if (rep){ replaceIssue(Number(rep.getAttribute("data-replace"))); return; }
+    var emailBtn = e.target.closest("[data-email-copy]");
+    if (emailBtn){
+      if (!state.report){ toast("복사할 검토 결과가 없습니다."); return; }
+      copyText(buildEmailDraft(state.report), emailBtn, "copy_email", "수정 요청 이메일 초안을 복사했습니다.");
+      return;
+    }
+    var copyElBtn = e.target.closest("[data-copy-el]");
+    if (copyElBtn){
+      var src = $(copyElBtn.getAttribute("data-copy-el"));
+      if (src) copyText(src.innerText.replace(/\n{3,}/g, "\n\n").trim(), copyElBtn, "copy_template", "문구를 복사했습니다.");
+      return;
+    }
     if (e.target.closest("[data-full-copy]")){
       if (!ta.value.trim()){ toast("복사할 계약서가 없습니다."); return; }
-      copyText(ta.value, null, "copy_full", "수정된 계약서 전체를 복사했습니다. 문서에 붙여넣으세요.");
+      copyText(ta.value, e.target.closest("[data-full-copy]"), "copy_full", "수정 완료된 계약서 전체를 복사했습니다. 문서에 붙여넣으세요.");
       return;
     }
     if (e.target.closest("[data-print]")){
@@ -2693,7 +2642,7 @@
     renderHist();
     toast("이전 검토 이력을 불러왔습니다.");
     track("history_load", { category: it.cat });
-    resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollToResult();
   });
   $("hist-clear").addEventListener("click", function(){
     saveHist([]);
@@ -2712,8 +2661,12 @@
   function renderCl(cat){
     state.cl = cat;
     document.querySelectorAll(".cl-tab").forEach(function(t){
-      t.setAttribute("aria-selected", t.getAttribute("data-cl") === cat ? "true" : "false");
+      var on = t.getAttribute("data-cl") === cat;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
     });
+    var cp = $("cl-panel");
+    if (cp) cp.setAttribute("aria-labelledby", "cl-tab-" + cat);
     var list = DB[cat].checklist;
     var saved = loadCl()[cat] || [];
     var ul = $("cl-list");
@@ -2757,6 +2710,20 @@
   });
   document.querySelectorAll(".cl-tab").forEach(function(t){
     t.addEventListener("click", function(){ renderCl(t.getAttribute("data-cl")); });
+    t.addEventListener("keydown", function(e){
+      var keys = ["ArrowLeft", "ArrowRight", "Home", "End"];
+      if (keys.indexOf(e.key) === -1) return;
+      var order = ["rent", "gig", "work"];
+      var i = order.indexOf(state.cl);
+      if (e.key === "ArrowRight") i = (i + 1) % 3;
+      if (e.key === "ArrowLeft") i = (i + 2) % 3;
+      if (e.key === "Home") i = 0;
+      if (e.key === "End") i = 2;
+      e.preventDefault();
+      renderCl(order[i]);
+      var next = document.querySelector('.cl-tab[data-cl="' + order[i] + '"]');
+      if (next) next.focus();
+    });
   });
   $("cl-reset").addEventListener("click", function(){
     var all = loadCl();
@@ -2838,7 +2805,7 @@
     ocrSetProgress(100, "<b>" + text.length.toLocaleString("ko-KR") + "자를 읽어 바로 검사했습니다.</b> 결과에서 위험 조항과 수정 문구를 확인하세요." + (cut ? " (20,000자까지만 검사)" : ""));
     toast("사진에서 " + text.length.toLocaleString("ko-KR") + "자를 읽었습니다.");
     track("ocr_done", { category: state.cat, chars: text.length, appended: prev ? 1 : 0 });
-    resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollToResult();
     return text.length;
   }
 
@@ -2972,6 +2939,19 @@
       if (f) handleImageFile(f, "drop");
     });
   }
+
+  /* static share button + review date input */
+  document.querySelectorAll(".share-clause-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var text = btn.getAttribute("data-text") || "";
+      if (text) copyText(text, btn, "share_clause", "공유용 문구를 복사했습니다.");
+    });
+  });
+  var crDate = $("contract-review-date-input");
+  if (crDate) crDate.addEventListener("change", function(){
+    var rv = $("review-date-val"), box = $("contract-review-date");
+    if (crDate.value && rv && box){ rv.textContent = crDate.value; box.hidden = false; }
+  });
 
   /* ============ boot ============ */
   setCat("rent");
