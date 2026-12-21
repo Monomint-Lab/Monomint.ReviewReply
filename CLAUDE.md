@@ -105,6 +105,9 @@ terms.html        이용약관 (AdSense 심사용, 같은 두 CSS)
 assets/brand.css  MonoMint 디자인 시스템 사본 — 법적 문서 페이지만 쓴다
 assets/legal.css  법적 문서 레이아웃 (Monomint.Services와 동일 파일)
 tools/qa.py       배포 전 검증 (Playwright, 사진 OCR 실제 인식 포함)
+README.md         제품 설명(ClauseGuard) — 버전 규칙의 셋 중 하나
+HANDOFF.md        인계 8칸
+.github/workflows/ci.yml  PR·main push마다 tools/qa.py
 robots.txt · sitemap.xml · .gitignore
 ```
 `guide.html`은 **없습니다** — 가이드·FAQ는 `index.html` 안의 아코디언 절(`#g-…`)입니다. 새 페이지를 만들지 않습니다.
