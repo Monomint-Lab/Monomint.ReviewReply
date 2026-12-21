@@ -172,6 +172,48 @@ def taps_detail(bad):
     return "; ".join(f"{b['tag']}.{b['cls']}:{b['w']}x{b['h']}px[{b['why']}]({b['txt']})" for b in bad[:8])
 
 
+# WCAG contrast: visible text nodes below 4.5:1 (3:1 for large text). Solid background
+# colours are composited up the tree over the page colour #060809.
+JS_CONTRAST = """
+() => {
+  const parse = (c) => { const m = c.match(/rgba?\\(([^)]+)\\)/); if (!m) return null;
+    const p = m[1].split(',').map((x) => parseFloat(x)); return {r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1}; };
+  const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
+  const bgOf = (el) => { let e = el; const layers = [];
+    while (e && e.nodeType === 1) { const c = parse(getComputedStyle(e).backgroundColor); if (c && c.a > 0) layers.push(c); e = e.parentElement; }
+    let base = {r: 6, g: 8, b: 9};
+    for (let i = layers.length - 1; i >= 0; i--) { const c = layers[i];
+      base = {r: c.r * c.a + base.r * (1 - c.a), g: c.g * c.a + base.g * (1 - c.a), b: c.b * c.a + base.b * (1 - c.a)}; }
+    return base; };
+  const out = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const seen = new Set();
+  while (walker.nextNode()) {
+    const n = walker.currentNode; const t = n.nodeValue.trim(); if (!t) continue;
+    const el = n.parentElement; if (!el || seen.has(el)) continue; seen.add(el);
+    const st = getComputedStyle(el);
+    if (st.visibility === 'hidden' || st.display === 'none' || parseFloat(st.opacity) === 0) continue;
+    if (el.closest('.sr') || el.closest('[hidden]') || el.closest('#print-doc')) continue;
+    const r = el.getBoundingClientRect(); if (r.width === 0 || r.height === 0) continue;
+    const fg = parse(st.color); if (!fg) continue;
+    const bg = bgOf(el);
+    const f = {r: fg.r * fg.a + bg.r * (1 - fg.a), g: fg.g * fg.a + bg.g * (1 - fg.a), b: fg.b * fg.a + bg.b * (1 - fg.a)};
+    const L1 = lum(f), L2 = lum(bg); const ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
+    const fs = parseFloat(st.fontSize); const bold = parseInt(st.fontWeight || '400', 10) >= 700;
+    const need = (fs >= 24 || (fs >= 18.66 && bold)) ? 3 : 4.5;
+    if (ratio < need - 0.02) out.push({ratio: Math.round(ratio * 100) / 100, need, fs,
+      txt: t.slice(0, 30), cls: (el.className || '').toString().slice(0, 30)});
+  }
+  return out;
+}
+"""
+
+
+def contrast_detail(bad):
+    return "; ".join(f"{b['cls']}:{b['ratio']}<{b['need']}({b['txt']})" for b in bad[:6])
+
+
 # v2.0 dashboard: score gauge, grade badge, risk distribution, tone, legal-basis toggles.
 JS_DASH = """
 () => {
@@ -311,6 +353,10 @@ def main():
                 hscroll = page.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
                 rep.add(f"[{tag}] 가로 스크롤 없음", hscroll["sw"] <= hscroll["iw"] + 1,
                         f"scrollWidth={hscroll['sw']} innerWidth={hscroll['iw']}")
+
+                if width == 390:
+                    bad_contrast = page.evaluate(JS_CONTRAST)
+                    rep.add("초기 화면 텍스트 대비 4.5:1(큰 글씨 3:1) 이상", not bad_contrast, contrast_detail(bad_contrast))
 
                 if width in MOBILE:
                     bad_taps = page.evaluate(JS_TAPS)
@@ -610,6 +656,49 @@ def main():
                     page.wait_for_timeout(400)
                     rep.add("체크리스트 localStorage 유지", page.locator(".cl-item input[type=checkbox]").first.is_checked())
                     page.locator(".cl-item input[type=checkbox]").first.uncheck()
+
+                    # ---------- 1222-2 품질 보강 회귀 ----------
+                    page.evaluate(JS_CASE, ["rent", 0])
+                    page.wait_for_timeout(300)
+                    bad_contrast = page.evaluate(JS_CONTRAST)
+                    rep.add("텍스트 대비 4.5:1(큰 글씨 3:1) 이상", not bad_contrast, contrast_detail(bad_contrast))
+
+                    # 내부 앵커(#...) 대상 id가 모두 있는지
+                    anchors = page.evaluate("""() => [...document.querySelectorAll('a[href^="#"]')]
+                        .map(a => a.getAttribute('href').slice(1))
+                        .filter(id => id && !document.getElementById(id))""")
+                    rep.add("내부 앵커 대상 존재", not anchors, ", ".join(anchors[:5]))
+
+                    # 점수 계산 설명(가이드)과 실제 감점 기준(SCORE_W)이 같은지
+                    w_ok = page.evaluate("""() => {
+                        const guide = document.querySelector('.guide').innerText;
+                        const note = document.querySelector('.score-note p');
+                        return guide.includes('위험 조항 1건당 14점') && guide.includes('주의 조항 1건당 7점')
+                          && guide.includes('빠진 보호 조항 1건당 3점')
+                          && !!note && note.textContent.includes('14점') && note.textContent.includes('7점') && note.textContent.includes('3점');
+                    }""")
+                    rep.add("점수 감점 기준 문구 일치(14·7·3점)", w_ok)
+
+                    # 수정 요청 이메일 초안은 계약서 원문과 다른 내용을 복사해야 한다
+                    page.locator("[data-email-copy]").first.click()
+                    page.wait_for_timeout(250)
+                    email_clip = page.evaluate("() => navigator.clipboard.readText()")
+                    cur_val = page.input_value("#clause-input")
+                    rep.add("수정 요청 이메일 초안 복사(계약서 원문과 구분)",
+                            email_clip.strip() != cur_val.strip() and "제목:" in email_clip and "수정 제안:" in email_clip,
+                            f"{len(email_clip)}자")
+
+                    # data-full-copy 버튼은 모두 '전체 복사' 라벨이어야 한다(라벨·동작 불일치 방지)
+                    bad_labels = page.evaluate("""() => [...document.querySelectorAll('#result [data-full-copy]')]
+                        .map(b => b.textContent.trim()).filter(t => !t.includes('전체 복사'))""")
+                    rep.add("계약서 전체 복사 버튼 라벨 일치", not bad_labels, " | ".join(bad_labels[:3]))
+
+                    # 법적 근거 요약 툴팁은 검사·비우기 뒤에도 남아 있고 발견 조항 수를 보여 준다
+                    tip_n = page.locator("#expected-toxin-badge").inner_text()
+                    page.click("#clear")
+                    page.wait_for_timeout(150)
+                    tip_ok = page.locator("#tox-tip-details").count() == 1 and page.locator("#tox-tip-details").is_visible()
+                    rep.add("법적 근거 요약 툴팁 유지·건수 표시", tip_ok and tip_n.isdigit() and int(tip_n) > 0, f"조항 {tip_n}건")
 
                     page.screenshot(path=os.path.join(SHOTS, "monomint-reviewreply-result-390.png"), full_page=False)
 

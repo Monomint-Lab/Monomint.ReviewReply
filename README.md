@@ -38,7 +38,7 @@
 ## 검증
 
 ```bash
-python3 tools/qa.py           # 로컬 서버로 390·320·1280px 검사 (72개 체크, 사진 OCR 실제 인식 포함)
+python3 tools/qa.py           # 로컬 서버로 390·320·1280px 검사 (89개 체크, 사진 OCR 실제 인식 포함)
 python3 tools/qa.py --live    # 배포본 검사
 ```
 
