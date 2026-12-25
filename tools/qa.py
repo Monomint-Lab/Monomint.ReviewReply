@@ -2,7 +2,7 @@
 """ClauseGuard (Monomint.ReviewReply) — one reusable verification run.
 
     python3 tools/qa.py            # serve this folder locally and test
-    python3 tools/qa.py --live     # test https://monomint-lab.github.io/Monomint.ReviewReply/
+    python3 tools/qa.py --live     # test https://monomint-lab.github.io/Monomint.Tools-1/
     python3 tools/qa.py --json     # machine-readable summary
 
 Exit codes: 0 = all P0 checks pass, 1 = a P0 violation, 2 = the observation itself failed.
@@ -23,7 +23,7 @@ import urllib.request
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LIVE_BASE = "https://monomint-lab.github.io/Monomint.ReviewReply/"
+LIVE_BASE = "https://monomint-lab.github.io/Monomint.Tools-1/"
 SHOTS = os.path.join(os.path.dirname(ROOT), "..", "downloads")
 VIEWPORTS = ((390, 844), (320, 640), (1280, 900))
 MOBILE = (390, 320)
@@ -403,7 +403,7 @@ def main():
                     rep.add("GA4 G-SLP33NQ8TS", "G-SLP33NQ8TS" in page.content())
                     rep.add("루트 허브 링크", page.locator('a[href="https://monomint-lab.github.io/"]').count() > 0)
                     canonical = page.evaluate("() => document.querySelector('link[rel=canonical]')?.href || ''")
-                    ok_can = (canonical.rstrip("/") == base.rstrip("/")) if args.live else canonical.startswith("https://monomint-lab.github.io/Monomint.ReviewReply")
+                    ok_can = (canonical.rstrip("/") == base.rstrip("/")) if args.live else canonical.startswith("https://monomint-lab.github.io/Monomint.Tools-1")
                     rep.add("canonical", ok_can, canonical)
 
                     ld = page.evaluate("""() => [...document.querySelectorAll('script[type="application/ld+json"]')].map(s => s.textContent)""")
